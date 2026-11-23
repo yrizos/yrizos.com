@@ -210,7 +210,7 @@ def process_book(book: Book) -> tuple[bool, str]:
             return False, "skipped"
 
         front_matter = build_front_matter(book, image_path_relative)
-        existing_file.write_text(f"{front_matter}\n\n", encoding="utf-8")
+        existing_file.write_text(f"{front_matter}\n", encoding="utf-8")
         print(f"Updated: {book.title}")
         return True, "updated"
 
@@ -221,7 +221,7 @@ def process_book(book: Book) -> tuple[bool, str]:
 
     book_file = BOOKS_DIR / f"{book.slug}.md"
     front_matter = build_front_matter(book, image_path_relative)
-    book_file.write_text(f"{front_matter}\n\n", encoding="utf-8")
+    book_file.write_text(f"{front_matter}\n", encoding="utf-8")
     print(f"Created: {book.title}")
     return True, "created"
 

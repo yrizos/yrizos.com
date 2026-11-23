@@ -106,6 +106,11 @@ def test_cli_download_and_write_post(monkeypatch, tmp_path: Path) -> None:
     assert "# Header" in rendered
 
 
+def test_normalize_markdown() -> None:
+    raw = "a \r\nb  \r\n\r\nc\t\n\n\n"
+    assert cli_mod.normalize_markdown(raw) == "a\nb  \n\nc\n"
+
+
 def test_cli_prompt_and_process_posts(monkeypatch) -> None:
     captured = []
 

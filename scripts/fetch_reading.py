@@ -135,7 +135,7 @@ def process_book(book: Book) -> bool:
     image_path_relative = f"images/books/currently-reading/{image_filename}"
 
     front_matter = build_front_matter(book, image_path_relative)
-    book_path.write_text(f"{front_matter}\n\n", encoding="utf-8")
+    book_path.write_text(f"{front_matter}\n", encoding="utf-8")
     print(f"Saved: {book.title}")
     return True
 

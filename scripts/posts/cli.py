@@ -138,6 +138,16 @@ def determine_image_filename(slug: str, image_url: str) -> str:
     return f"{slug}{suffix}"
 
 
+def normalize_markdown(text: str) -> str:
+    """Match the pre-commit hooks: LF endings, no trailing spaces, one final newline."""
+    lines = text.replace("\r\n", "\n").replace("\r", "\n").split("\n")
+    out = []
+    for line in lines:
+        stripped = line.rstrip()
+        out.append(stripped + "  " if stripped and line.endswith("  ") else stripped)
+    return "\n".join(out).rstrip("\n") + "\n"
+
+
 def write_post(post: BlogPost) -> None:
     """Write the Hugo content file and download the post image if available."""
     POSTS_DIR.mkdir(parents=True, exist_ok=True)
@@ -152,7 +162,9 @@ def write_post(post: BlogPost) -> None:
         image_web_path = WEB_IMAGE_PREFIX / image_filename
 
     front_matter = build_front_matter(post, image_web_path)
-    post_path.write_text(f"{front_matter}\n\n{post.markdown_body}\n", encoding="utf-8")
+    post_path.write_text(
+        normalize_markdown(f"{front_matter}\n\n{post.markdown_body}"), encoding="utf-8"
+    )
 
 
 def prompt_for_post(post: BlogPost) -> str:

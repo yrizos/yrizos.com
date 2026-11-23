@@ -95,7 +95,8 @@ def test_fetch_books_feed_and_process(monkeypatch, tmp_path: Path) -> None:
     success, action = fetch_books_mod.process_book(books[0])
     assert success is True
     assert action in {"created", "updated"}
-    assert (tmp_path / "books" / "the-pragmatic-programmer-andrew-hunt.md").exists()
+    written = (tmp_path / "books" / "the-pragmatic-programmer-andrew-hunt.md").read_text(encoding="utf-8")
+    assert written.endswith("+++\n")
 
     monkeypatch.setattr(fetch_books_mod, "BOOKS_DIR", tmp_path / "books")
     monkeypatch.setattr(fetch_books_mod, "IMAGES_DIR", tmp_path / "images")
