@@ -1,19 +1,22 @@
 # Hugo Blog Makefile
-
 # Provides convenient Docker-based commands for Hugo development
+
+MAKEFLAGS += --warn-undefined-variables --no-builtin-rules
+.DEFAULT_GOAL := help
+.DELETE_ON_ERROR:
 
 # Variables
 HUGO_VERSION := v0.151.2
 HUGO_IMAGE := ghcr.io/gohugoio/hugo:$(HUGO_VERSION)
-DOCKER_RUN := docker run --rm -v $(PWD):/app -w /app
+DOCKER_RUN := docker run --rm -v $(CURDIR):/app -w /app
 PYTHON_IMAGE := python-scripts:latest
-PYTHON_RUN := docker run --rm -it -v $(PWD):/app -w /app -e PYTHONUNBUFFERED=1 -e TERM=$(TERM) -e FORCE_COLOR=1 $(PYTHON_IMAGE)
+PYTHON_STAMP := .cache/python-image.stamp
+PYTHON_RUN := docker run --rm -it -v $(CURDIR):/app -w /app -e PYTHONUNBUFFERED=1 -e TERM=$(TERM) -e FORCE_COLOR=1 $(PYTHON_IMAGE)
 
 # Colors
 RESET := \033[0m
 BOLD := \033[1m
 GREEN := \033[32m
-BLUE := \033[34m
 CYAN := \033[36m
 YELLOW := \033[33m
 
@@ -21,121 +24,95 @@ YELLOW := \033[33m
 PORT ?= 1313
 ENV ?= development
 DRAFTS ?= true
+PDF ?=
+ARGS ?=
 
-# Help target (default)
 .PHONY: help
-help:
-	@echo "$(BOLD)$(CYAN)Hugo Blog Development Commands$(RESET)"
-	@echo "$(CYAN)=============================$(RESET)"
-	@echo ""
-	@echo "$(BOLD)Development:$(RESET)"
-	@echo "  $(GREEN)serve$(RESET)            - Start development server with drafts (default port 1313)"
-	@echo "  $(GREEN)serve-future$(RESET)     - Start development server with drafts and future posts"
-	@echo "  $(GREEN)serve-prod$(RESET)       - Start production-like server"
-	@echo "  $(GREEN)serve-clean$(RESET)      - Start server without drafts"
-	@echo ""
-	@echo "$(BOLD)Building:$(RESET)"
-	@echo "  $(GREEN)build$(RESET)            - Build site for development"
-	@echo "  $(GREEN)build-prod$(RESET)       - Build site for production"
-	@echo ""
-	@echo "$(BOLD)Utilities:$(RESET)"
-	@echo "  $(GREEN)hugo$(RESET)             - Run any hugo command (usage: make hugo -- --help)"
-	@echo "  $(GREEN)clean$(RESET)            - Clean build artifacts"
-	@echo "  $(GREEN)shell$(RESET)            - Open shell in hugo container"
-	@echo ""
-	@echo "Scripts:"
-	@echo "  python-build     - Build Python Docker image with dependencies"
-	@echo "  fetch-medium     - Fetch posts from Medium"
-	@echo "  fetch-devto      - Fetch posts from Dev.to"
-	@echo "  fetch-books      - Fetch favorite books from Goodreads RSS"
-	@echo "  fetch-reading    - Fetch currently-reading books from Goodreads"
-	@echo "  pdf-to-images    - Convert PDF slides to images"
-	@echo "  test             - Run Python tests"
-	@echo ""
-	@echo "$(BOLD)Parameters:$(RESET)"
-	@echo "  $(YELLOW)PORT=8080$(RESET)        - Change server port (default: 1313)"
-	@echo "  $(YELLOW)ENV=production$(RESET)   - Change environment (default: development)"
-	@echo "  $(YELLOW)DRAFTS=false$(RESET)     - Disable drafts in serve commands"
-	@echo "  $(YELLOW)PDF=path/to.pdf$(RESET)  - PDF file to convert (for pdf-to-images)"
+help: ## Show this help
+	@printf "$(BOLD)$(CYAN)Hugo Blog Development Commands$(RESET)\n\n"
+	@grep -hE '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  $(GREEN)%-16s$(RESET) %s\n", $$1, $$2}'
+	@printf "\n$(BOLD)Parameters:$(RESET)\n"
+	@printf "  $(YELLOW)PORT=8080$(RESET)        Change server port (default: 1313)\n"
+	@printf "  $(YELLOW)ENV=production$(RESET)   Change environment (default: development)\n"
+	@printf "  $(YELLOW)DRAFTS=false$(RESET)     Disable drafts in serve commands\n"
+	@printf "  $(YELLOW)PDF=path/to.pdf$(RESET)  PDF file to convert (for pdf-to-images)\n"
+	@printf "  $(YELLOW)ARGS=\"--help\"$(RESET)    Arguments for the hugo target\n"
 
 # Development servers
 .PHONY: serve
-serve:
+serve: ## Start development server with drafts
 	$(DOCKER_RUN) -p $(PORT):$(PORT) $(HUGO_IMAGE) serve --source blog --buildDrafts --bind 0.0.0.0 --port $(PORT) --environment $(ENV)
 
 .PHONY: serve-future
-serve-future:
+serve-future: ## Start development server with drafts and future posts
 	$(DOCKER_RUN) -p $(PORT):$(PORT) $(HUGO_IMAGE) serve --source blog --buildDrafts --buildFuture --bind 0.0.0.0 --port $(PORT) --environment $(ENV)
 
 .PHONY: serve-prod
-serve-prod:
+serve-prod: ## Start production-like server
 	$(DOCKER_RUN) -p $(PORT):$(PORT) $(HUGO_IMAGE) serve --source blog --environment production --bind 0.0.0.0 --port $(PORT)
 
 .PHONY: serve-clean
-serve-clean:
+serve-clean: ## Start server without drafts
 	$(DOCKER_RUN) -p $(PORT):$(PORT) $(HUGO_IMAGE) serve --source blog --environment $(ENV) --bind 0.0.0.0 --port $(PORT)
 
 # Building
 .PHONY: build
-build:
+build: ## Build site for development
 	$(DOCKER_RUN) $(HUGO_IMAGE) --source blog --minify --cleanDestinationDir --gc --environment $(ENV)
 
 .PHONY: build-prod
-build-prod:
+build-prod: ## Build site for production
 	$(DOCKER_RUN) $(HUGO_IMAGE) --source blog --minify --cleanDestinationDir --gc --environment production
 
-# Generic hugo command runner
-.PHONY: hugo
-hugo:
-	$(DOCKER_RUN) -it $(HUGO_IMAGE) --source blog $(filter-out $@,$(MAKECMDGOALS))
-
-# Prevent make from interpreting hugo arguments as targets
-%:
-	@:
-
 # Utilities
+.PHONY: hugo
+hugo: ## Run any hugo command (usage: make hugo ARGS="--help")
+	$(DOCKER_RUN) -it $(HUGO_IMAGE) --source blog $(ARGS)
+
 .PHONY: clean
-clean:
+clean: ## Clean build artifacts
 	rm -rf blog/public blog/resources
 
 .PHONY: shell
-shell:
+shell: ## Open shell in hugo container
 	$(DOCKER_RUN) -it --entrypoint /bin/sh $(HUGO_IMAGE)
 
-# Show hugo version
 .PHONY: version
-version:
+version: ## Show hugo version
 	$(DOCKER_RUN) $(HUGO_IMAGE) version
 
-# Validate hugo installation and config
 .PHONY: check
-check:
+check: ## Validate hugo installation and config
 	$(DOCKER_RUN) $(HUGO_IMAGE) config --source blog
 
-# Python Docker image
+# Python Docker image, rebuilt only when its inputs change
 .PHONY: python-build
-python-build:
+python-build: $(PYTHON_STAMP) ## Build Python Docker image with dependencies
+
+$(PYTHON_STAMP): Dockerfile.python requirements.txt
 	docker build -f Dockerfile.python -t $(PYTHON_IMAGE) .
+	@mkdir -p $(@D)
+	@touch $@
 
 # Python scripts
-
-.PHONY: fetch-medium fetch-devto
-fetch-medium: python-build
+.PHONY: fetch-medium
+fetch-medium: $(PYTHON_STAMP) ## Fetch posts from Medium
 	$(PYTHON_RUN) python scripts/fetch_posts.py medium
 
-fetch-devto: python-build
+.PHONY: fetch-devto
+fetch-devto: $(PYTHON_STAMP) ## Fetch posts from Dev.to
 	$(PYTHON_RUN) python scripts/fetch_posts.py devto
 
 .PHONY: fetch-books
-fetch-books: python-build
+fetch-books: $(PYTHON_STAMP) ## Fetch favorite books from Goodreads RSS
 	$(PYTHON_RUN) python scripts/fetch_books.py
 
 .PHONY: fetch-reading
-fetch-reading: python-build
+fetch-reading: $(PYTHON_STAMP) ## Fetch currently-reading books from Goodreads
 	$(PYTHON_RUN) python scripts/fetch_reading.py
 
 .PHONY: pdf-to-images
-pdf-to-images: python-build
+pdf-to-images: $(PYTHON_STAMP) ## Convert PDF slides to images (PDF=path/to.pdf)
 	@if [ -z "$(PDF)" ]; then \
 		echo "Error: PDF parameter is required"; \
 		echo "Usage: make pdf-to-images PDF=path/to/presentation.pdf"; \
@@ -144,5 +121,5 @@ pdf-to-images: python-build
 	$(PYTHON_RUN) python scripts/pdf_to_images.py $(PDF)
 
 .PHONY: test
-test: python-build
-	docker run --rm -v $(PWD):/app -w /app $(PYTHON_IMAGE) python -m pytest tests/
+test: $(PYTHON_STAMP) ## Run Python tests
+	docker run --rm -v $(CURDIR):/app -w /app $(PYTHON_IMAGE) python -m pytest tests/
