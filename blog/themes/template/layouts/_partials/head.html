@@ -122,10 +122,8 @@
 <link rel="alternate" type="{{ .MediaType }}" href="{{ .Permalink | absURL }}" title="{{ site.Title }}">
 {{- end }}
 {{ partial "structured-data.html" . }}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Domine:wght@400..700&family=Inclusive+Sans:ital,wght@0,300..700;1,300..700&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&display=swap" as="style">
-<link href="https://fonts.googleapis.com/css2?family=Domine:wght@400..700&family=Inclusive+Sans:ital,wght@0,300..700;1,300..700&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+<link rel="preload" href="{{ "fonts/inclusive-sans-latin-wght-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/domine-latin-wght-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 {{- if and (or (eq .Type "talk") (eq .Params.type "talk")) .Params.slides_dir -}}
 {{- range slice "vendor/glide/glide.core.min.css" "vendor/glide/glide.theme.min.css" }}
   {{- with resources.Get . }}

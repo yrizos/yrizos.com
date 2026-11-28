@@ -1,0 +1,26 @@
+// ============================================
+// FONTS
+// ============================================
+
+// Local font files live in blog/themes/template/static/fonts/.
+// The CSS is served from /css/, so the path is relative to it.
+$fonts-path: '../fonts/';
+
+// Fonts: one entry per file
+$fonts: (
+  (family: 'Domine', style: normal, weight: 400 700, file: 'domine-latin-wght-normal.woff2'),
+  (family: 'Inclusive Sans', style: normal, weight: 300 700, file: 'inclusive-sans-latin-wght-normal.woff2'),
+  (family: 'Inclusive Sans', style: italic, weight: 300 700, file: 'inclusive-sans-latin-wght-italic.woff2'),
+  (family: 'Source Code Pro', style: normal, weight: 200 900, file: 'source-code-pro-latin-wght-normal.woff2'),
+  (family: 'Source Code Pro', style: italic, weight: 200 900, file: 'source-code-pro-latin-wght-italic.woff2')
+);
+
+@each $font in $fonts {
+  @font-face {
+    font-family: map-get($font, family);
+    font-style: map-get($font, style);
+    font-weight: map-get($font, weight);
+    font-display: swap;
+    src: url('#{$fonts-path}#{map-get($font, file)}') format('woff2');
+  }
+}

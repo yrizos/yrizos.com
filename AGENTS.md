@@ -26,6 +26,7 @@ Never:
 - Never rewrite runtime markup strings in `main.js` for state changes — toggle classes or swap icon names instead.
 - Never put a global SCSS token or a literal value directly in a component rule body — use component variables (see SCSS component system).
 - Never do arithmetic on a `_config.scss` global inside a component rule body (e.g. `$space-normal * 2`).
+- Never load fonts from Google Fonts or any other third-party host. Fonts are local files in `blog/themes/template/static/fonts/`.
 
 Always:
 - Always check both `blog/layouts/` and `blog/themes/template/layouts/` before assuming a layout is single-sourced. `blog/layouts/` overrides the theme copy for site-specific behavior; edit the theme copy for the general case.
