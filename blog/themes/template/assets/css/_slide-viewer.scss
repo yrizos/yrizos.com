@@ -83,7 +83,7 @@ $motion-slide-easing: $motion-easing-normal;
 }
 
 // Rounded corners on desktop (matching post-cover)
-@media (min-width: $layout-slide-picture-max-width) {
+@include breakpoint('desktop') {
   .slide-viewer-picture {
     border-radius: $border-slide-picture-radius;
   }

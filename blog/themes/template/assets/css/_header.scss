@@ -7,7 +7,7 @@ $space-header-gap: $space-small;
 $space-nav-gap: $space-separator;
 
 // Header typography
-$font-header-title-scale: $font-scale-brand;
+$font-header-title-size: $font-size-brand;
 $font-header-weight: $font-weight-bold;
 $font-header-family: $font-family-heading;
 $line-header-height: $line-height-tight;
@@ -31,7 +31,7 @@ $size-header-separator: $size-divider-dot;
 }
 
 .site-title a {
-  font-size: #{$font-header-title-scale}em;
+  font-size: $font-header-title-size;
   font-weight: $font-header-weight;
   color: $color-header-text;
   font-family: $font-header-family;

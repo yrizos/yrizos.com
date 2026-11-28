@@ -138,7 +138,7 @@ Every component file must follow this order:
 2. Variable values reference `_config.scss` globals only, or `lighten()`/`darken()` of them.
 3. Rule bodies use component variables only (see Boundaries).
 
-Exception: media-query breakpoints may reference global layout variables directly.
+Media queries use the `breakpoint` mixin (see "Breakpoints, font sizes and gaps").
 
 Naming: `$component-element-property` — e.g. `$series-number-bg`, `$series-items-gap`, `$series-number-font-size`, `$series-font-weight`, `$series-transition-duration`.
 
@@ -177,6 +177,38 @@ $widget-transition-easing: $motion-easing-normal;
 When adding a partial, register its import in `main.scss` or it never renders.
 
 Before finishing an SCSS change, verify: component variables are declared at the top; every one traces to a `_config.scss` global; rule bodies contain no raw literals or direct global references; naming follows `$component-element-property`.
+
+### Breakpoints, font sizes and gaps
+
+Breakpoints, the base font size and the base gap are defined once in `_config.scss`. Everything else is derived from them.
+
+| Name | Starts at | Query |
+|---|---|---|
+| mobile | default | none, it is the base style |
+| tablet-portrait | 600px | `min-width: 37.5em` |
+| tablet-landscape | 900px | `min-width: 56.25em` |
+| desktop | 1200px | `min-width: 75em` |
+
+Breakpoint rules:
+- Write styles mobile first. The base rule is the mobile style.
+- Override upward with `@include breakpoint('tablet-portrait' | 'tablet-landscape' | 'desktop')`.
+- Never write a raw `@media` width. The mixin in `_config.scss` is the only place that emits a media query.
+- Never use `max-width` queries.
+- To change a breakpoint, change it in the `$breakpoints` map in `_config.scss` only.
+
+Font size rules:
+- `$font-size-base` is the one base font size. It is `1rem`.
+- `main.scss` sets the root `html` size per breakpoint from the `$font-size-root-*` percentages. Percentages respect the reader's browser font setting.
+- Every other font size is `$font-size-base` times a factor, defined in `_config.scss` (`$font-size-xs` up to `$font-size-brand`).
+- A new size is added to `_config.scss` as a factor of the base. Never use a literal font size.
+- Font sizes are `rem` tokens. Do not use `em` scales for font sizes.
+
+Gap rules:
+- `$space-base` is the one base gap. It is `1rem`.
+- Every margin, padding and gap is a `$space-*` token, defined in `_config.scss` as `$space-base` times a factor.
+- A new gap is added to `_config.scss` as a factor of the base. Never use a literal gap.
+
+Exception: `em` is allowed only for sizes that must follow the surrounding text, such as icon sizes and alignment offsets.
 
 ## Front matter
 

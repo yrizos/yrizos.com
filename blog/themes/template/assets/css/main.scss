@@ -39,13 +39,26 @@ html {
   background-color: $color-background-primary;
   height: 100%;
   scrollbar-gutter: stable;
+  font-size: $font-size-root-mobile;
+
+  @include breakpoint('tablet-portrait') {
+    font-size: $font-size-root-tablet-portrait;
+  }
+
+  @include breakpoint('tablet-landscape') {
+    font-size: $font-size-root-tablet-landscape;
+  }
+
+  @include breakpoint('desktop') {
+    font-size: $font-size-root-desktop;
+  }
 }
 
 body {
   background-color: $color-background-primary;
   color: $color-text-primary;
   font-family: $font-family-primary;
-  font-size: $font-size-base-desktop;
+  font-size: $font-size-base;
   font-weight: $font-weight-light;
   margin: 0;
 }
@@ -71,37 +84,37 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 h1 {
-  font-size: #{$font-scale-3xl}em;
+  font-size: $font-size-3xl;
   margin-top: 0;
   margin-bottom: $space-normal;
 }
 
 h2 {
-  font-size: #{$font-scale-2xl}em;
+  font-size: $font-size-2xl;
   margin-top: $space-extra-large;
   margin-bottom: $space-normal;
 }
 
 h3 {
-  font-size: #{$font-scale-lg}em;
+  font-size: $font-size-lg;
   margin-top: $space-extra-large;
   margin-bottom: $space-normal;
 }
 
 h4 {
-  font-size: #{$font-scale-md}em;
+  font-size: $font-size-md;
   margin-top: $space-extra-large;
   margin-bottom: $space-normal;
 }
 
 h5 {
-  font-size: #{$font-scale-sm}em;
+  font-size: $font-size-base;
   margin-top: $space-extra-large;
   margin-bottom: $space-normal;
 }
 
 h6 {
-  font-size: #{$font-scale-sm}em;
+  font-size: $font-size-base;
   margin-top: $space-extra-large;
   margin-bottom: $space-normal;
 }
@@ -182,10 +195,4 @@ hr {
 .site-footer {
   margin-top: 0;
   padding-top: 0;
-}
-
-@media (max-width: $layout-content-max-width) {
-  body {
-    font-size: $font-size-base-mobile;
-  }
 }

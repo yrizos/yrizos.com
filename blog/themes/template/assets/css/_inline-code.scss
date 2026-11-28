@@ -8,12 +8,12 @@ $inline-code-text: $color-text-primary;
 $inline-code-border: darken($color-background-primary, 10%);
 
 // Spacing
-$inline-code-padding-vertical: 0.2em;
-$inline-code-padding-horizontal: 0.5em;
+$inline-code-padding-vertical: $space-extra-small;
+$inline-code-padding-horizontal: $space-small;
 
 // Typography
 $inline-code-font-family: 'Source Code Pro', 'Monaco', 'Menlo', 'Consolas', monospace;
-$inline-code-font-size: $font-size-base-desktop * 0.9;
+$inline-code-font-size: $font-size-sm;
 
 // Border
 $inline-code-border-width: 1px;

@@ -11,7 +11,7 @@ $space-books-list-item-gap: $space-normal;
 $space-books-list-details-gap: $space-tiny;
 
 // Books list typography
-$font-books-list-heading-scale: $font-scale-3xl;
+$font-books-list-heading-size: $font-size-3xl;
 $font-books-list-heading-bottom: $space-large;
 
 // Books list colors
@@ -33,7 +33,7 @@ $motion-books-list-cover-duration: 0.3s;
 $motion-books-list-cover-easing: ease-in;
 
 .page-content h2:has(+ section) {
-  font-size: #{$font-books-list-heading-scale}em;
+  font-size: $font-books-list-heading-size;
   margin-top: 0;
   margin-bottom: $font-books-list-heading-bottom;
 }
@@ -43,23 +43,23 @@ $motion-books-list-cover-easing: ease-in;
 }
 
 .page-content > section h2:has(+ .books-list) {
-  font-size: #{$font-books-list-heading-scale}em;
+  font-size: $font-books-list-heading-size;
 }
 
 .books-list {
   display: grid;
-  grid-template-columns: repeat($size-books-list-grid-columns-desktop, 1fr);
+  grid-template-columns: repeat($size-books-list-grid-columns-mobile, 1fr);
   gap: $space-books-list-gap;
   align-items: start;
   margin-top: $space-books-list-margin-top;
   margin-bottom: $space-books-list-margin-bottom;
 
-  @media (max-width: $layout-content-max-width) {
+  @include breakpoint('tablet-portrait') {
     grid-template-columns: repeat($size-books-list-grid-columns-tablet, 1fr);
   }
 
-  @media (max-width: $layout-mobile-max-width) {
-    grid-template-columns: repeat($size-books-list-grid-columns-mobile, 1fr);
+  @include breakpoint('tablet-landscape') {
+    grid-template-columns: repeat($size-books-list-grid-columns-desktop, 1fr);
   }
 }
 

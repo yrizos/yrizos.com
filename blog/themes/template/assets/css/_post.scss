@@ -76,7 +76,7 @@ $motion-post-cover-easing: ease-in;
     opacity: $opacity-post-cover-image-visible;
 }
 
-@media (min-width: $layout-post-cover-max-width) {
+@include breakpoint('desktop') {
   .post-cover-picture {
     border-radius: $border-post-cover-radius;
   }
