@@ -28,6 +28,10 @@ ENV ?= development
 DRAFTS ?= true
 PDF ?=
 FILE ?=
+TITLE ?=
+AUTHOR ?=
+ISBN ?=
+ORDER ?= 1000
 ARGS ?=
 SINCE ?=
 SINCE_ARG = $(if $(SINCE),--since $(SINCE))
@@ -122,6 +126,10 @@ fetch-devto: $(PYTHON_STAMP) ## Fetch posts from Dev.to
 book: $(PYTHON_STAMP) ## Fill a book's missing isbn and cover (FILE=blog/content/reading/x.md)
 	@printf "$(GRAY)%s$(RESET)\n" '$(PYTHON_RUN) python scripts/book.py --file "$(FILE)"'
 	@$(PYTHON_RUN) python scripts/book.py --file "$(FILE)"
+
+.PHONY: book-add
+book-add: $(PYTHON_STAMP) ## Add a book (TITLE=... AUTHOR=... ISBN=... ORDER=1000)
+	@$(subst -it ,,$(PYTHON_RUN)) python scripts/book.py --title "$$TITLE" --author "$$AUTHOR" --isbn "$$ISBN" --order "$$ORDER"
 
 .PHONY: books
 books: ## Fill the missing isbn and cover of every book

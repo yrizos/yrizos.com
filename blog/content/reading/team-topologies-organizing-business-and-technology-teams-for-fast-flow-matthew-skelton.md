@@ -1,6 +1,6 @@
 +++
 title = "Team Topologies: Organizing Business and Technology Teams for Fast Flow"
-author = "Matthew    Skelton"
+author = "Matthew Skelton"
 order = 80
 draft = false
 goodreads_url = "https://www.goodreads.com/book/show/44649332"

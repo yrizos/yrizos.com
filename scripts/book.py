@@ -1,6 +1,11 @@
-"""Fill a book file's missing isbn and cover: `python scripts/book.py --file blog/content/reading/BOOK.md`."""
+"""Add a book or fill a book file's missing fields.
+
+Add: `python scripts/book.py --title T --author A --isbn I --order 1000`
+Fill: `python scripts/book.py --file blog/content/reading/BOOK.md`
+"""
 
 import argparse
+import html
 import json
 import pathlib
 import re
@@ -18,6 +23,8 @@ def _say(message: str, style: str = "") -> None:
 
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+BOOKS = ROOT / "blog" / "content" / "reading"
+DEFAULT_ORDER = 1000
 LOOKUP_TIMEOUT = 5
 DOWNLOAD_TIMEOUT = 30
 # A missing cover comes back as a small "no image available" placeholder (1.7 KB seen), so a real cover is far larger.
@@ -88,6 +95,36 @@ def fetch_isbn(title: str, author: str) -> str:
         isbn = next(iter(_open_library_doc(query).get("isbn", [])), "")
     _say(f"    found {isbn}" if isbn else "    no ISBN listed")
     return isbn
+
+
+def fetch_goodreads(isbn: str) -> tuple[str, str]:
+    """Return the Goodreads url and book id for an ISBN, or two empty strings."""
+    _say(f"  Goodreads by ISBN {isbn}")
+    try:
+        response = requests.get(
+            f"https://www.goodreads.com/book/isbn/{isbn}",
+            headers={"User-Agent": HEADERS["User-Agent"]},
+            timeout=DOWNLOAD_TIMEOUT,
+        )
+    except requests.RequestException as err:
+        _say(f"    lookup failed: {err}")
+        return "", ""
+    match = re.search(r"/book/show/(\d+)", response.url)
+    if not match:
+        _say("    no book page found")
+        return "", ""
+    _say(f"    found book {match.group(1)}")
+    return f"https://www.goodreads.com/book/show/{match.group(1)}", match.group(1)
+
+
+def fetch_description(isbn: str, title: str, author: str) -> str:
+    """Return the Google Books description of a book with its markup removed, or an empty string."""
+    _say("  Google Books")
+    query = f"isbn:{isbn}" if isbn else _query(title, author)
+    text = _google_volume(query).get("description", "")
+    description = html.unescape(re.sub(r"<[^>]+>", " ", text)).strip()
+    _say("    found a description" if description else "    no description listed")
+    return description
 
 
 @cache
@@ -166,9 +203,44 @@ def _set(text: str, key: str, value: str) -> str:
 
 HEADER_STYLE = "bold yellow"
 
+NEW_BOOK = """+++
+title = {title}
+author = {author}
+order = {order}
+draft = false
+goodreads_url = ""
+goodreads_book_id = ""
+isbn = {isbn}
+image = ""
+description = ""
++++
+"""
+
+
+def _slug(title: str, author: str) -> str:
+    text = re.sub(r"['\u2019]", "", f"{title} {author}".lower())
+    return re.sub(r"\W+", "-", text).strip("-")
+
+
+def add_book(title: str, author: str, isbn: str, order: int) -> pathlib.Path:
+    """Create the book file with the details given, ready for fill_book to complete."""
+    file = BOOKS / f"{_slug(title, author)}.md"
+    if file.exists():
+        raise SystemExit(f"{file} already exists")
+    file.write_text(
+        NEW_BOOK.format(
+            title=json.dumps(title, ensure_ascii=False),
+            author=json.dumps(author, ensure_ascii=False),
+            order=order,
+            isbn=json.dumps(isbn),
+        ),
+        encoding="utf-8",
+    )
+    return file
+
 
 def fill_book(file: pathlib.Path) -> None:
-    """Add the isbn and cover the book file lacks, leaving what it has untouched."""
+    """Add the isbn, goodreads link, cover and description the book file lacks, leaving what it has untouched."""
     text = file.read_text(encoding="utf-8")
     title, author = _get(text, "title"), _get(text, "author")
     isbn = _get(text, "isbn")
@@ -181,6 +253,14 @@ def fill_book(file: pathlib.Path) -> None:
         isbn = fetch_isbn(title, author)
         if isbn:
             text = _set(text, "isbn", isbn)
+
+    if _get(text, "goodreads_url"):
+        _say("I already have the Goodreads link", HEADER_STYLE)
+    elif isbn:
+        _say("I'm trying to fetch the Goodreads link", HEADER_STYLE)
+        url, book_id = fetch_goodreads(isbn)
+        if url:
+            text = _set(_set(text, "goodreads_url", url), "goodreads_book_id", book_id)
 
     if _get(text, "image"):
         _say("I already have the cover", HEADER_STYLE)
@@ -195,15 +275,36 @@ def fill_book(file: pathlib.Path) -> None:
             ROOT / "blog" / "assets" / image,
         ):
             text = _set(text, "image", image)
+
+    if _get(text, "description"):
+        _say("I already have the description", HEADER_STYLE)
+    else:
+        _say("I'm trying to fetch the description", HEADER_STYLE)
+        description = fetch_description(isbn, title, author)
+        if description:
+            text = _set(text, "description", description)
     file.write_text(text, encoding="utf-8")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Fill a book file's missing isbn and cover"
+        description="Add a book, or fill an existing book file's missing fields"
     )
-    parser.add_argument("--file", type=pathlib.Path, required=True)
-    fill_book(parser.parse_args().file)
+    parser.add_argument("--file", type=pathlib.Path)
+    parser.add_argument("--title")
+    parser.add_argument("--author")
+    parser.add_argument("--isbn", default="")
+    parser.add_argument("--order", type=int, default=DEFAULT_ORDER)
+    args = parser.parse_args()
+    if args.title:
+        if not args.author:
+            parser.error("--author is required with --title")
+        file = add_book(args.title, args.author, args.isbn, args.order)
+    elif args.file:
+        file = args.file
+    else:
+        parser.error("--title or --file is required")
+    fill_book(file)
 
 
 if __name__ == "__main__":
