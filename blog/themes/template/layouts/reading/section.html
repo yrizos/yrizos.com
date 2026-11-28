@@ -7,7 +7,6 @@
         <div class="books-list">
           {{- $allBooks := where .Site.RegularPages "Section" "books" -}}
           {{- $allBooks = where $allBooks "File.Dir" "books/recommendations/" -}}
-          {{- $allBooks = where $allBooks "Params.date_read" "!=" "" -}}
           {{- $sortedBooks := slice }}
           {{- range $allBooks }}
             {{- $hasNonFiction := false }}
