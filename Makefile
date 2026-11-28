@@ -106,7 +106,7 @@ $(PYTHON_STAMP): Dockerfile.python requirements.txt | docker-check
 # Python scripts
 .PHONY: fetch
 fetch: YES_ARG := --yes
-fetch: fetch-medium fetch-devto fetch-books fetch-reading ## Run every fetch command without asking (SINCE=YYYY-MM-DD limits posts)
+fetch: fetch-medium fetch-devto ## Run every fetch command without asking (SINCE=YYYY-MM-DD limits posts)
 
 .PHONY: fetch-medium
 fetch-medium: $(PYTHON_STAMP) ## Fetch posts from Medium
@@ -115,14 +115,6 @@ fetch-medium: $(PYTHON_STAMP) ## Fetch posts from Medium
 .PHONY: fetch-devto
 fetch-devto: $(PYTHON_STAMP) ## Fetch posts from Dev.to
 	$(PYTHON_RUN) python -m scripts posts devto $(SINCE_ARG) $(YES_ARG)
-
-.PHONY: fetch-books
-fetch-books: $(PYTHON_STAMP) ## Fetch favorite books from Goodreads RSS
-	$(PYTHON_RUN) python -m scripts books favorites
-
-.PHONY: fetch-reading
-fetch-reading: $(PYTHON_STAMP) ## Fetch currently-reading books from Goodreads
-	$(PYTHON_RUN) python -m scripts books reading
 
 .PHONY: pdf-to-images
 pdf-to-images: $(PYTHON_STAMP) ## Convert PDF slides to images (PDF=path/to.pdf)

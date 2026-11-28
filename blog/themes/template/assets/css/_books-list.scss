@@ -7,17 +7,12 @@ $space-books-list-margin-top: $space-normal;
 $space-books-list-margin-bottom: $space-normal;
 $space-books-list-margin-bottom-content: $space-large;
 $space-books-list-gap: $space-normal;
-$space-books-list-rating-top: $space-small;
-$space-books-list-rating-gap: $space-tiny;
 
 // Books list typography
 $font-books-list-heading-scale: $font-scale-3xl;
 $font-books-list-heading-bottom: $space-large;
-$font-books-list-rating-size: $font-size-rating;
 
 // Books list colors
-$color-books-list-rating-filled: $color-text-accent;
-$color-books-list-rating-empty: $color-border-primary;
 $color-books-list-shadow: $color-shadow-primary;
 
 // Books list sizes
@@ -81,30 +76,6 @@ $motion-books-list-cover-transform-easing: $motion-easing-normal;
 .book-item {
   margin: 0;
   padding: 0;
-}
-
-.book-rating {
-  margin-top: $space-books-list-rating-top;
-  display: flex;
-  gap: $space-books-list-rating-gap;
-  justify-content: center;
-
-  i {
-    color: $color-books-list-rating-filled;
-    font-size: $font-books-list-rating-size;
-  }
-
-  .fa-regular {
-    color: $color-books-list-rating-empty;
-  }
-
-  .icon {
-    color: $color-books-list-rating-filled;
-  }
-
-  .icon.icon-empty {
-    color: $color-books-list-rating-empty;
-  }
 }
 
 .book-cover {

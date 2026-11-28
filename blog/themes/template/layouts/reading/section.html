@@ -4,44 +4,6 @@
       {{ .Content }}
 
       <section>
-        <h2>Currently Reading</h2>
-        <div class="books-list">
-          {{- $currentlyReading := where .Site.RegularPages "Section" "books" -}}
-          {{- $currentlyReading = where $currentlyReading "File.Dir" "books/currently-reading/" -}}
-          {{- $currentlyReading = sort $currentlyReading "Date" "desc" -}}
-          {{- $currentlyReading = first 5 $currentlyReading -}}
-          {{- range $currentlyReading }}
-          {{- if .Params.goodreads_url }}
-          <div class="book-item" itemscope itemtype="https://schema.org/Book">
-            {{- if .Params.image }}
-            {{- $imagePath := .Params.image }}
-            {{- $imageResource := resources.Get $imagePath }}
-            {{- if $imageResource }}
-            {{- $webp := $imageResource.Resize (printf "%dx webp" $imageResource.Width) }}
-            {{- $placeholder := $imageResource.Resize "20x webp q20" }}
-            {{- $placeholderBase64 := $placeholder.Content | base64Encode }}
-            {{- $altText := printf "Cover of the book %s by %s" .Title .Params.author }}
-            <a href="{{ .Params.goodreads_url }}" target="_blank" rel="noopener noreferrer" class="book-cover" style="background-image: url('data:image/webp;base64,{{ $placeholderBase64 }}'); background-size: cover; background-position: center;">
-              <img src="{{ $webp.RelPermalink }}" alt="{{ $altText }}" loading="lazy" itemprop="image" class="book-cover-img">
-            </a>
-            {{- end }}
-            {{- end }}
-            <meta itemprop="name" content="{{ .Title }}">
-            {{- if .Params.author }}
-            <meta itemprop="author" content="{{ .Params.author }}">
-            {{- end }}
-            {{- if .Params.isbn }}
-            <meta itemprop="isbn" content="{{ .Params.isbn }}">
-            {{- end }}
-            <link itemprop="url" href="{{ .Params.goodreads_url }}">
-          </div>
-          {{- end }}
-          {{- end }}
-        </div>
-      </section>
-
-      <section>
-        <h2>Recommendations</h2>
         <div class="books-list">
           {{- $allBooks := where .Site.RegularPages "Section" "books" -}}
           {{- $allBooks = where $allBooks "File.Dir" "books/recommendations/" -}}
@@ -96,23 +58,6 @@
               <img src="{{ $webp.RelPermalink }}" alt="{{ $altText }}" loading="lazy" itemprop="image" class="book-cover-img">
             </a>
             {{- end }}
-            {{- end }}
-            {{- if .page.Params.rating }}
-            <div class="book-rating" aria-label="Rating: {{ .page.Params.rating }} out of 5 stars">
-              {{- $rating := int .page.Params.rating }}
-              {{- range seq 5 }}
-                {{- if le . $rating }}
-                  {{ partial "icon" (dict "icon" "star" "style" "solid") }}
-                {{- else }}
-                  {{ partial "icon" (dict "icon" "star" "style" "regular" "class" "icon-empty") }}
-                {{- end }}
-              {{- end }}
-            </div>
-            <div itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">
-              <meta itemprop="ratingValue" content="{{ .page.Params.rating }}">
-              <meta itemprop="bestRating" content="5">
-              <meta itemprop="worstRating" content="1">
-            </div>
             {{- end }}
             <meta itemprop="name" content="{{ .page.Title }}">
             {{- if .page.Params.author }}

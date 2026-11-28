@@ -25,8 +25,6 @@ Hugo-powered personal blog, built and served entirely through Docker so no local
 │   │   ├── cli.py              # Common utilities and CLI
 │   │   ├── fetch_medium.py     # Medium-specific fetching logic
 │   │   └── fetch_devto.py      # Dev.to-specific fetching logic
-│   ├── fetch_books.py          # Goodreads favorites import
-│   ├── fetch_reading.py        # Goodreads currently-reading import
 │   └── pdf_to_images.py        # PDF slide conversion to images
 ├── tests/                       # Pytest suite for the Python scripts
 ├── Dockerfile.python            # Docker image for Python scripts with dependencies
@@ -128,28 +126,6 @@ make fetch-devto
 ```
 
 Fetches from: https://dev.to/feed/yrizos
-
-### Goodreads Books
-
-#### Favorite Books
-
-Fetches favorite books from Goodreads RSS feed and creates Hugo content files.
-
-```bash
-make fetch-books
-```
-
-Fetches from: https://www.goodreads.com/review/list_rss/68793210?key=Q5sTrEOdYsUhUSrXK0J7wg9adkkcAuTFlIKN8-TetPnEWK2-&shelf=favorites
-
-#### Currently Reading
-
-Fetches currently-reading books from Goodreads RSS feed.
-
-```bash
-make fetch-reading
-```
-
-Fetches from: https://www.goodreads.com/review/list_rss/68793210?key=Q5sTrEOdYsUhUSrXK0J7wg9adkkcAuTFlIKN8-TetPnEWK2-&shelf=currently-reading
 
 ### PDF to Images
 

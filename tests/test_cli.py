@@ -6,7 +6,6 @@ import pytest
 
 from scripts import __main__ as cli
 from scripts import slides
-from scripts.books import shelves
 from scripts.common import ScriptError
 from scripts.posts import devto, importer, medium
 
@@ -76,21 +75,6 @@ def test_posts_accepts_yes(monkeypatch: pytest.MonkeyPatch, source: str) -> None
 
 
 @pytest.mark.parametrize(
-    ("name", "shelf"),
-    [("favorites", shelves.FAVORITES), ("reading", shelves.CURRENTLY_READING)],
-)
-def test_books_syncs_the_named_shelf(
-    monkeypatch: pytest.MonkeyPatch, name: str, shelf: shelves.Shelf
-) -> None:
-    synced = []
-    monkeypatch.setattr(shelves, "sync", synced.append)
-
-    assert cli.main(["books", name]) == 0
-
-    assert synced == [shelf]
-
-
-@pytest.mark.parametrize(
     "argv",
     [
         ["posts", "medium", "--since", "yesterday"],
@@ -156,9 +140,7 @@ def test_script_errors_print_a_message_and_exit_with_one(
     assert "Error: feed is down" in capsys.readouterr().out
 
 
-@pytest.mark.parametrize(
-    "argv", [[], ["posts"], ["books"], ["books", "unknown"], ["unknown"]]
-)
+@pytest.mark.parametrize("argv", [[], ["posts"], ["unknown"]])
 def test_invalid_arguments_exit_with_usage_error(
     argv: list[str], capsys: pytest.CaptureFixture[str]
 ) -> None:

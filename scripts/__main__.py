@@ -6,7 +6,6 @@ from collections.abc import Sequence
 from datetime import date
 
 from . import slides
-from .books import shelves
 from .common import ROOT_DIR, ScriptError, console
 from .posts import devto, importer, medium
 
@@ -14,19 +13,11 @@ POST_SOURCES = {
     "medium": (medium.fetch_posts, medium.DEFAULT_FEED),
     "devto": (devto.fetch_posts, devto.DEFAULT_FEED),
 }
-SHELVES = {
-    "favorites": shelves.FAVORITES,
-    "reading": shelves.CURRENTLY_READING,
-}
 
 
 def _run_posts(args: argparse.Namespace) -> None:
     fetch_posts, _ = POST_SOURCES[args.source]
     importer.run(fetch_posts, args.feed_url, args.since, args.yes)
-
-
-def _run_books(args: argparse.Namespace) -> None:
-    shelves.sync(SHELVES[args.shelf])
 
 
 def _run_slides(args: argparse.Namespace) -> None:
@@ -64,10 +55,6 @@ def build_parser() -> argparse.ArgumentParser:
             "--yes", action="store_true", help="Import every post without asking"
         )
         source.set_defaults(handler=_run_posts)
-
-    books = commands.add_parser("books", help="Sync a Goodreads shelf")
-    books.add_argument("shelf", choices=SHELVES, help="Shelf to sync")
-    books.set_defaults(handler=_run_books)
 
     slide_parser = commands.add_parser(
         "slides", help="Convert PDF presentation pages to PNG images"

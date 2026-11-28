@@ -7,7 +7,6 @@ from types import SimpleNamespace
 
 import requests
 
-from scripts.books.model import Book
 from scripts.posts.model import BlogPost
 
 
@@ -48,20 +47,3 @@ def make_post(**overrides: object) -> BlogPost:
         "markdown_body": "body",
     }
     return BlogPost(**(fields | overrides))
-
-
-def make_book(**overrides: object) -> Book:
-    fields: dict[str, object] = {
-        "title": "The Pragmatic Programmer",
-        "author": "Andrew Hunt",
-        "slug": "the-pragmatic-programmer-andrew-hunt",
-        "goodreads_url": "https://www.goodreads.com/book/show/123",
-        "book_id": "123",
-        "isbn": "9780201616224",
-        "image_url": "https://example.com/book.jpg",
-        "rating": "5",
-        "date_read": "2024-01-02",
-        "date_added": "2024-01-03",
-        "tags": ("software", "engineering"),
-    }
-    return Book(**(fields | overrides))

@@ -21,8 +21,7 @@ Never:
 - Never edit generated output directly: `blog/public/`, `blog/resources/`, `.ruff_cache/`.
 - Never mix TOML and YAML front matter within one content section.
 - Never invent front matter fields.
-- Never hand-list books in `blog/content/reading/_index.md` — it is generated live from `currently-reading/`.
-- Never automate, bypass, or auto-answer the yes/no/exit confirmation prompt in `make fetch-medium`, `make fetch-devto`, `make fetch-books`, or `make fetch-reading` — it is the only guard against duplicate or unwanted content.
+- Never automate, bypass, or auto-answer the yes/no/exit confirmation prompt in `make fetch-medium` or `make fetch-devto` — it is the only guard against duplicate or unwanted content.
 - Never redeclare the HTML skeleton in a page template — `baseof.html` owns `header`/`main`/`footer`; page templates fill blocks only.
 - Never rewrite runtime markup strings in `main.js` for state changes — toggle classes or swap icon names instead.
 - Never put a global SCSS token or a literal value directly in a component rule body — use component variables (see SCSS component system).
@@ -75,7 +74,7 @@ The filesystem is the source of truth, not the chat history.
 
 - Run `make test` after any change touching `scripts/` and before declaring that work complete, to confirm nothing broke.
 - Every new function or behavior change in `scripts/` needs a corresponding new or updated test in `tests/`.
-- Tests must never make real network/API calls (Goodreads, Medium, Dev.to, or any HTTP request) — mock them (e.g. `monkeypatch`, fakes/stubs), so the suite is deterministic and offline.
+- Tests must never make real network/API calls (Medium, Dev.to, or any HTTP request) — mock them (e.g. `monkeypatch`, fakes/stubs), so the suite is deterministic and offline.
 
 ### Commit messages
 
@@ -194,12 +193,9 @@ Use exactly the format and fields defined for each section. Do not mix TOML and 
   - `slides_pdf` must already exist under `blog/static/slides/`
 - `blog/content/books/recommendations/*.md`
   - TOML
-  - required: `title`, `author`, `draft`, `goodreads_url`, `book_id`, `isbn`, `rating`, `image`, `date_read`, `tags`
-- `blog/content/books/currently-reading/*.md`
-  - TOML
-  - required: same as recommendations except no `rating`; use `date` instead of `date_read`
+  - required: `title`, `author`, `draft`, `goodreads_url`, `book_id`, `isbn`, `image`, `date_read`, `tags`
 - `blog/content/reading/_index.md`
-  - only `title` (see Boundaries — never hand-list books here)
+  - only `title`
 
 ## Fast execution checklist
 
