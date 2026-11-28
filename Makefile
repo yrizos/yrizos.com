@@ -17,6 +17,7 @@ PYTHON_RUN := docker run --rm -it -v $(CURDIR):/app -w /app -e PYTHONUNBUFFERED=
 RESET := \033[0m
 BOLD := \033[1m
 GREEN := \033[32m
+RED := \033[31m
 CYAN := \033[36m
 YELLOW := \033[33m
 
@@ -38,35 +39,39 @@ help: ## Show this help
 	@printf "  $(YELLOW)PDF=path/to.pdf$(RESET)  PDF file to convert (for pdf-to-images)\n"
 	@printf "  $(YELLOW)ARGS=\"--help\"$(RESET)    Arguments for the hugo target\n"
 
+.PHONY: docker-check
+docker-check: ## Fail if the Docker daemon is not available
+	@docker info >/dev/null 2>&1 || { printf "$(BOLD)$(RED)ERROR: Docker daemon is not available. Start Docker and retry.$(RESET)\n" >&2; exit 1; }
+
 # Development servers
 .PHONY: serve
-serve: ## Start development server with drafts
+serve: docker-check ## Start development server with drafts
 	$(DOCKER_RUN) -p $(PORT):$(PORT) $(HUGO_IMAGE) serve --source blog --buildDrafts --bind 0.0.0.0 --port $(PORT) --environment $(ENV)
 
 .PHONY: serve-future
-serve-future: ## Start development server with drafts and future posts
+serve-future: docker-check ## Start development server with drafts and future posts
 	$(DOCKER_RUN) -p $(PORT):$(PORT) $(HUGO_IMAGE) serve --source blog --buildDrafts --buildFuture --bind 0.0.0.0 --port $(PORT) --environment $(ENV)
 
 .PHONY: serve-prod
-serve-prod: ## Start production-like server
+serve-prod: docker-check ## Start production-like server
 	$(DOCKER_RUN) -p $(PORT):$(PORT) $(HUGO_IMAGE) serve --source blog --environment production --bind 0.0.0.0 --port $(PORT)
 
 .PHONY: serve-clean
-serve-clean: ## Start server without drafts
+serve-clean: docker-check ## Start server without drafts
 	$(DOCKER_RUN) -p $(PORT):$(PORT) $(HUGO_IMAGE) serve --source blog --environment $(ENV) --bind 0.0.0.0 --port $(PORT)
 
 # Building
 .PHONY: build
-build: ## Build site for development
+build: docker-check ## Build site for development
 	$(DOCKER_RUN) $(HUGO_IMAGE) --source blog --minify --cleanDestinationDir --gc --environment $(ENV)
 
 .PHONY: build-prod
-build-prod: ## Build site for production
+build-prod: docker-check ## Build site for production
 	$(DOCKER_RUN) $(HUGO_IMAGE) --source blog --minify --cleanDestinationDir --gc --environment production
 
 # Utilities
 .PHONY: hugo
-hugo: ## Run any hugo command (usage: make hugo ARGS="--help")
+hugo: docker-check ## Run any hugo command (usage: make hugo ARGS="--help")
 	$(DOCKER_RUN) -it $(HUGO_IMAGE) --source blog $(ARGS)
 
 .PHONY: clean
@@ -74,22 +79,22 @@ clean: ## Clean build artifacts
 	rm -rf blog/public blog/resources
 
 .PHONY: shell
-shell: ## Open shell in hugo container
+shell: docker-check ## Open shell in hugo container
 	$(DOCKER_RUN) -it --entrypoint /bin/sh $(HUGO_IMAGE)
 
 .PHONY: version
-version: ## Show hugo version
+version: docker-check ## Show hugo version
 	$(DOCKER_RUN) $(HUGO_IMAGE) version
 
 .PHONY: check
-check: ## Validate hugo installation and config
+check: docker-check ## Validate hugo installation and config
 	$(DOCKER_RUN) $(HUGO_IMAGE) config --source blog
 
 # Python Docker image, rebuilt only when its inputs change
 .PHONY: python-build
 python-build: $(PYTHON_STAMP) ## Build Python Docker image with dependencies
 
-$(PYTHON_STAMP): Dockerfile.python requirements.txt
+$(PYTHON_STAMP): Dockerfile.python requirements.txt | docker-check
 	docker build -f Dockerfile.python -t $(PYTHON_IMAGE) .
 	@mkdir -p $(@D)
 	@touch $@
@@ -123,3 +128,7 @@ pdf-to-images: $(PYTHON_STAMP) ## Convert PDF slides to images (PDF=path/to.pdf)
 .PHONY: test
 test: $(PYTHON_STAMP) ## Run Python tests
 	docker run --rm -v $(CURDIR):/app -w /app $(PYTHON_IMAGE) python -m pytest tests/
+
+.PHONY: fix
+fix: docker-check ## Run all pre-commit hooks, applying every autofix
+	pre-commit run --all-files

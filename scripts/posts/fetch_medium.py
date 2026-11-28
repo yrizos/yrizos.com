@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 
 import feedparser
 from bs4 import BeautifulSoup
-from markdownify import markdownify as html_to_markdown
+from markdownify import MarkdownConverter, abstract_inline_conversion
 from rich.console import Console
 from rich.theme import Theme
 
@@ -23,6 +23,12 @@ ORIGINAL_DATE_PATTERN = re.compile(
 TRACKING_IMAGE_PATTERNS = [
     re.compile(r"medium\.com/_/stat", re.IGNORECASE),
 ]
+
+
+class UnderscoreEmConverter(MarkdownConverter):
+    """Emit _italic_ while keeping **bold**, which markdownify ties to one symbol."""
+
+    convert_em = convert_i = abstract_inline_conversion(lambda self: "_")
 
 
 def normalize_headings(soup: BeautifulSoup) -> None:
@@ -141,7 +147,9 @@ def parse_medium_entry(entry) -> BlogPost:
     remove_tracking_images(soup)
 
     normalize_headings(soup)
-    markdown_body = html_to_markdown(str(soup), heading_style="ATX").strip()
+    markdown_body = (
+        UnderscoreEmConverter(heading_style="ATX").convert(str(soup)).strip()
+    )
 
     original_url = override_url or entry.get("link")
     if not original_url:
