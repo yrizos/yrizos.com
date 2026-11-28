@@ -12,6 +12,9 @@ DOCKER_RUN := docker run --rm -v $(CURDIR):/app -w /app
 PYTHON_IMAGE := python-scripts:latest
 PYTHON_STAMP := .cache/python-image.stamp
 PYTHON_RUN := docker run --rm -it -v $(CURDIR):/app -w /app -e PYTHONUNBUFFERED=1 -e TERM=$(TERM) -e FORCE_COLOR=1 $(PYTHON_IMAGE)
+E2E_IMAGE := e2e-tests:latest
+E2E_STAMP := .cache/e2e-image.stamp
+E2E_SITE := .cache/e2e/public
 
 # Colors
 RESET := \033[0m
@@ -150,6 +153,17 @@ pdf-to-images: $(PYTHON_STAMP) ## Convert PDF slides to images (PDF=path/to.pdf)
 .PHONY: test
 test: $(PYTHON_STAMP) ## Run Python tests
 	docker run --rm -v $(CURDIR):/app -w /app $(PYTHON_IMAGE) python -m pytest tests/
+
+# E2E Docker image, rebuilt only when its inputs change
+$(E2E_STAMP): Dockerfile.e2e requirements-e2e.txt | docker-check
+	docker build -f Dockerfile.e2e -t $(E2E_IMAGE) .
+	@mkdir -p $(@D)
+	@touch $@
+
+.PHONY: e2e
+e2e: docker-check $(E2E_STAMP) ## Run e2e tests against a production build
+	$(DOCKER_RUN) $(HUGO_IMAGE) --source blog --minify --gc --cleanDestinationDir --environment production --baseURL http://localhost:8000/ --destination /app/$(E2E_SITE)
+	docker run --rm --ipc=host -v $(CURDIR):/app -w /app -e E2E_SITE=$(E2E_SITE) $(E2E_IMAGE)
 
 .PHONY: fix
 fix: docker-check ## Run all pre-commit hooks, applying every autofix

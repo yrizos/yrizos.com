@@ -17,7 +17,7 @@
     <lastBuildDate>{{ .Format "Mon, 02 Jan 2006 15:04:05 MST" }}</lastBuildDate>
     {{- end }}
     {{- end }}
-    <atom:link href="{{ with .Permalink }}{{ . }}{{ else }}{{ .Site.BaseURL }}{{ end }}" rel="self" type="application/rss+xml" />
+    <atom:link href="{{ (.OutputFormats.Get "Feed").Permalink }}" rel="self" type="application/rss+xml" />
     {{- range $posts }}
     <item>
       <title>{{ .Title }}</title>

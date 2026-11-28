@@ -8,20 +8,20 @@
 <link rel="apple-touch-icon" sizes="180x180" href="{{ "images/avatar/avatar-180x180-rounded.png" | relURL }}">
 {{- if .IsHome }}
   {{- $description := site.Params.description | default site.Title -}}
-  <meta name="description" content="{{ $description | htmlEscape }}">
-  <meta name="author" content="{{ site.Title | htmlEscape }}">
+  <meta name="description" content="{{ $description }}">
+  <meta name="author" content="{{ site.Title }}">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="{{ site.Title | htmlEscape }}">
-  <meta property="og:site_name" content="{{ site.Title | htmlEscape }}">
+  <meta property="og:title" content="{{ site.Title }}">
+  <meta property="og:site_name" content="{{ site.Title }}">
   <meta property="og:url" content="{{ .Permalink }}">
-  <meta property="og:description" content="{{ $description | htmlEscape }}">
+  <meta property="og:description" content="{{ $description }}">
   <meta property="og:locale" content="{{ site.LanguageCode | replace "-" "_" | default "en_US" }}">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="{{ site.Title | htmlEscape }}">
-  <meta name="twitter:description" content="{{ $description | htmlEscape }}">
+  <meta name="twitter:title" content="{{ site.Title }}">
+  <meta name="twitter:description" content="{{ $description }}">
   {{- with site.Params.social.twitter }}
-  <meta name="twitter:site" content="{{ . | htmlEscape }}">
-  <meta name="twitter:creator" content="{{ . | htmlEscape }}">
+  <meta name="twitter:site" content="{{ . }}">
+  <meta name="twitter:creator" content="{{ . }}">
   {{- end }}
 {{- else if .IsSection }}
   {{- $rawDescription := .Params.description | default .Summary | default .Content -}}
@@ -34,41 +34,41 @@
   {{- end }}
   {{- $description := strings.TrimSpace (truncate 200 (plainify $rawDescription)) -}}
   {{- if $description }}
-    <meta name="description" content="{{ $description | htmlEscape }}">
+    <meta name="description" content="{{ $description }}">
   {{- end }}
-  <meta name="author" content="{{ site.Title | htmlEscape }}">
+  <meta name="author" content="{{ site.Title }}">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="{{ .Title | htmlEscape }}">
-  <meta property="og:site_name" content="{{ site.Title | htmlEscape }}">
+  <meta property="og:title" content="{{ .Title }}">
+  <meta property="og:site_name" content="{{ site.Title }}">
   <meta property="og:url" content="{{ .Permalink }}">
   <meta property="og:locale" content="{{ site.LanguageCode | replace "-" "_" | default "en_US" }}">
   {{- if $description }}
-    <meta property="og:description" content="{{ $description | htmlEscape }}">
+    <meta property="og:description" content="{{ $description }}">
   {{- end }}
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="{{ .Title | htmlEscape }}">
+  <meta name="twitter:title" content="{{ .Title }}">
   {{- if $description }}
-    <meta name="twitter:description" content="{{ $description | htmlEscape }}">
+    <meta name="twitter:description" content="{{ $description }}">
   {{- end }}
   {{- with site.Params.social.twitter }}
-  <meta name="twitter:site" content="{{ . | htmlEscape }}">
-  <meta name="twitter:creator" content="{{ . | htmlEscape }}">
+  <meta name="twitter:site" content="{{ . }}">
+  <meta name="twitter:creator" content="{{ . }}">
   {{- end }}
 {{- else if .IsPage }}
   {{- $rawDescription := .Params.description | default .Params.summary | default .Summary | default .Content -}}
   {{- $description := strings.TrimSpace (truncate 200 (plainify $rawDescription)) -}}
   {{- if $description }}
-    <meta name="description" content="{{ $description | htmlEscape }}">
+    <meta name="description" content="{{ $description }}">
   {{- end }}
-  <meta name="author" content="{{ site.Title | htmlEscape }}">
+  <meta name="author" content="{{ site.Title }}">
   {{- $isArticle := or (eq .Section "writing") (eq .Params.type "posts") (eq .Params.type "talk") -}}
   <meta property="og:type" content="{{ if $isArticle }}article{{ else }}website{{ end }}">
-  <meta property="og:title" content="{{ .Title | htmlEscape }}">
-  <meta property="og:site_name" content="{{ site.Title | htmlEscape }}">
+  <meta property="og:title" content="{{ .Title }}">
+  <meta property="og:site_name" content="{{ site.Title }}">
   <meta property="og:url" content="{{ .Permalink }}">
   <meta property="og:locale" content="{{ site.LanguageCode | replace "-" "_" | default "en_US" }}">
   {{- if $description }}
-    <meta property="og:description" content="{{ $description | htmlEscape }}">
+    <meta property="og:description" content="{{ $description }}">
   {{- end }}
   {{- if $isArticle }}
     {{- with .PublishDate | default .Date }}
@@ -77,13 +77,13 @@
     {{- with .Lastmod }}
       <meta property="article:modified_time" content="{{ .Format "2006-01-02T15:04:05Z07:00" }}">
     {{- end }}
-    <meta property="article:author" content="{{ site.Title | htmlEscape }}">
+    <meta property="article:author" content="{{ site.Title }}">
     {{- if .Section }}
-      <meta property="article:section" content="{{ .Section | title | htmlEscape }}">
+      <meta property="article:section" content="{{ .Section | title }}">
     {{- end }}
     {{- with .Params.tags }}
       {{- range first 10 . }}
-        <meta property="article:tag" content="{{ . | htmlEscape }}">
+        <meta property="article:tag" content="{{ . }}">
       {{- end }}
     {{- end }}
   {{- end }}
@@ -94,14 +94,14 @@
       <meta property="og:image:width" content="{{ $imageResource.Width }}">
       <meta property="og:image:height" content="{{ $imageResource.Height }}">
       {{- with $.Params.imageAlt | default $.Title }}
-        <meta property="og:image:alt" content="{{ . | plainify | htmlEscape }}">
+        <meta property="og:image:alt" content="{{ . | plainify }}">
       {{- end }}
       <meta name="twitter:card" content="summary_large_image">
       <meta name="twitter:image" content="{{ $imageResource | absURL }}">
     {{- else }}
       <meta property="og:image" content="{{ . | absURL }}">
       {{- with $.Params.imageAlt | default $.Title }}
-        <meta property="og:image:alt" content="{{ . | plainify | htmlEscape }}">
+        <meta property="og:image:alt" content="{{ . | plainify }}">
       {{- end }}
       <meta name="twitter:card" content="summary_large_image">
       <meta name="twitter:image" content="{{ . | absURL }}">
@@ -109,13 +109,13 @@
   {{- else }}
     <meta name="twitter:card" content="summary">
   {{- end }}
-  <meta name="twitter:title" content="{{ .Title | htmlEscape }}">
+  <meta name="twitter:title" content="{{ .Title }}">
   {{- if $description }}
-    <meta name="twitter:description" content="{{ $description | htmlEscape }}">
+    <meta name="twitter:description" content="{{ $description }}">
   {{- end }}
   {{- with site.Params.social.twitter }}
-  <meta name="twitter:site" content="{{ . | htmlEscape }}">
-  <meta name="twitter:creator" content="{{ . | htmlEscape }}">
+  <meta name="twitter:site" content="{{ . }}">
+  <meta name="twitter:creator" content="{{ . }}">
   {{- end }}
 {{- end }}
 {{- with site.Home.OutputFormats.Get "Feed" }}
@@ -124,15 +124,29 @@
 {{ partial "structured-data.html" . }}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-{{- if and (or (eq .Type "talk") (eq .Params.type "talk")) .Params.slides_dir -}}
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-{{- end -}}
 <link rel="preload" href="https://fonts.googleapis.com/css2?family=Domine:wght@400..700&family=Inclusive+Sans:ital,wght@0,300..700;1,300..700&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&display=swap" as="style">
 <link href="https://fonts.googleapis.com/css2?family=Domine:wght@400..700&family=Inclusive+Sans:ital,wght@0,300..700;1,300..700&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
 {{- if and (or (eq .Type "talk") (eq .Params.type "talk")) .Params.slides_dir -}}
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@glidejs/glide@3.6.0/dist/css/glide.core.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@glidejs/glide@3.6.0/dist/css/glide.theme.min.css">
-<script src="https://cdn.jsdelivr.net/npm/@glidejs/glide@3.6.0"></script>
+{{- range slice "vendor/glide/glide.core.min.css" "vendor/glide/glide.theme.min.css" }}
+  {{- with resources.Get . }}
+    {{- if hugo.IsDevelopment }}
+<link rel="stylesheet" href="{{ .RelPermalink }}">
+    {{- else }}
+      {{- with . | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
+      {{- end }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{- with resources.Get "vendor/glide/glide.min.js" }}
+  {{- if hugo.IsDevelopment }}
+<script src="{{ .RelPermalink }}"></script>
+  {{- else }}
+    {{- with . | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous"></script>
+    {{- end }}
+  {{- end }}
+{{- end }}
 {{- end -}}
 {{ partialCached "head/css.html" . }}
 {{ partialCached "head/js.html" . }}

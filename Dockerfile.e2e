@@ -1,0 +1,9 @@
+FROM mcr.microsoft.com/playwright/python:v1.65.2-noble
+
+WORKDIR /app
+ENV PYTHONPATH=/app/e2e
+
+COPY requirements-e2e.txt .
+RUN pip install --no-cache-dir -r requirements-e2e.txt
+
+CMD ["python", "-m", "pytest", "e2e/"]
