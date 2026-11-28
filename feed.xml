@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Yannis Rizos</title><link>https://yrizos.com/</link><description>Writing about building systems meant to last, the trade-offs that come with them, and the organizational forces that shape them. Exploring software architecture, engineering leadership, system failures, and the decisions that matter when building for the long term.</description><language>en-us</language><ttl>1209600</ttl><lastBuildDate>Wed, 12 Aug 2026 14:25:51 UTC</lastBuildDate><atom:link href="https://yrizos.com/" rel="self" type="application/rss+xml"/><item><title>Turn the Ship Around!</title><link>https://yrizos.com/writing/turn-the-ship-around/</link><guid>https://yrizos.com/writing/turn-the-ship-around/</guid><author>Yannis Rizos (https://yrizos.com/)</author><pubDate>Wed, 12 Aug 2026 14:25:51 UTC</pubDate><category>david-marquet</category><category>engineering-leadership</category><category>engineering-management</category><category>book-review</category><description>&lt;p>The part of &lt;em>The Hunt for Red October&lt;/em> that stayed with me was not the defection plot or the torpedo in the final act. It was the control room. A dozen people reading the ocean through sound alone, making calls in seconds that the surface world would have spent a month of meetings on. I did not follow the Cold War politics at all as a child. I followed the room.&lt;/p></description><content:encoded><![CDATA[<p>The part of <em>The Hunt for Red October</em> that stayed with me was not the defection plot or the torpedo in the final act. It was the control room. A dozen people reading the ocean through sound alone, making calls in seconds that the surface world would have spent a month of meetings on. I did not follow the Cold War politics at all as a child. I followed the room.</p>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Yannis Rizos</title><link>https://yrizos.com/</link><description>Writing about building systems meant to last, the trade-offs that come with them, and the organizational forces that shape them. Exploring software architecture, engineering leadership, system failures, and the decisions that matter when building for the long term.</description><language>en-us</language><ttl>1209600</ttl><lastBuildDate>Wed, 12 Aug 2026 14:25:51 UTC</lastBuildDate><atom:link href="https://yrizos.com/feed.xml" rel="self" type="application/rss+xml"/><item><title>Turn the Ship Around!</title><link>https://yrizos.com/writing/turn-the-ship-around/</link><guid>https://yrizos.com/writing/turn-the-ship-around/</guid><author>Yannis Rizos (https://yrizos.com/)</author><pubDate>Wed, 12 Aug 2026 14:25:51 UTC</pubDate><category>david-marquet</category><category>engineering-leadership</category><category>engineering-management</category><category>book-review</category><description>&lt;p>The part of &lt;em>The Hunt for Red October&lt;/em> that stayed with me was not the defection plot or the torpedo in the final act. It was the control room. A dozen people reading the ocean through sound alone, making calls in seconds that the surface world would have spent a month of meetings on. I did not follow the Cold War politics at all as a child. I followed the room.&lt;/p></description><content:encoded><![CDATA[<p>The part of <em>The Hunt for Red October</em> that stayed with me was not the defection plot or the torpedo in the final act. It was the control room. A dozen people reading the ocean through sound alone, making calls in seconds that the surface world would have spent a month of meetings on. I did not follow the Cold War politics at all as a child. I followed the room.</p>
 <p>That room turns up again in most of what I have loved since about crews who leave the atmosphere instead of the surface. Strip either setting back and the same frame sits underneath, a sealed hull with something outside it that kills on contact, a crew small enough that every person’s competence is load-bearing, and nobody reachable in time to make the decision for them.</p>
 <p>Which is roughly the frame I brought to David Marquet’s <em>Turn the Ship Around</em>, and it is not the one the book gets shelved under. Marquet took command of a submarine he had not been trained on, with no time left to learn it, and for the first stretch that reads as a coordination problem rather than a leadership one. How does a crew make sound decisions before anyone aboard has had time to become the authority on the boat? The leadership argument arrives once those two questions turn out to be the same question.</p>
 <h2 id="santa-fe-and-the-leadership-shift">Santa Fe and the Leadership Shift</h2>
@@ -1465,25 +1465,25 @@ The position is made up of two integers and a letter separated by spaces, corres
 <ol>
 <li>
 <p>Open Terminal and create a new Rust project:</p>
-<pre><code> ```sh
-</code></pre>
-<p>cargo new hello_world</p>
-<pre tabindex="0"><code></code></pre></li>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"></code></pre></div></li>
+</ol>
+<p>cargo new hello_world
+```</p>
+<ol start="2">
 <li>
 <p>Navigate into the project folder:</p>
-<pre><code> ```sh
-</code></pre>
-<p>cd hello_world</p>
-<pre tabindex="0"><code></code></pre></li>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"></code></pre></div></li>
+</ol>
+<p>cd hello_world
+```</p>
+<ol start="3">
 <li>
 <p>Open the project in VS Code:</p>
-<pre><code> ```sh
-</code></pre>
-<p>code .</p>
-<pre tabindex="0"><code>
-If this command doesn’t work, you may need to add VS Code to your PATH. Open the Command Palette (⇧ + ⌘ + P), type &#34;Shell Command,&#34; and select &#34;Install &#39;code&#39; command in PATH.&#34; Then try again.
-</code></pre></li>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"></code></pre></div></li>
 </ol>
+<p>code .
+```</p>
+<p>If this command doesn’t work, you may need to add VS Code to your PATH. Open the Command Palette (⇧ + ⌘ + P), type &ldquo;Shell Command,&rdquo; and select &ldquo;Install &lsquo;code&rsquo; command in PATH.&rdquo; Then try again.</p>
 <h3 id="step-3-add-the-rust-analyzer-extension">Step 3: Add the Rust Analyzer Extension</h3>
 <ol>
 <li>Open VS Code and press ⇧ + ⌘ + X to open the Extensions view.</li>
@@ -1520,21 +1520,21 @@ If this command doesn’t work, you may need to add VS Code to your PATH. Open t
 </span></span></code></pre></div><h3 id="step-5-run-your-program-with-cargo">Step 5: Run your program with cargo</h3>
 <ol>
 <li>
-<p>Open the integrated terminal in VS Code by pressing ⌃ + <code>`</code> (Control and backtick).</p>
+<p>Open the integrated terminal in VS Code by pressing ⌃ + <code>`</code>  (Control and backtick).</p>
 </li>
 <li>
 <p>Run the program:</p>
-<pre><code> ```sh
-</code></pre>
-<p>cargo run</p>
-<pre tabindex="0"><code></code></pre></li>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"></code></pre></div></li>
+</ol>
+<p>cargo run
+```</p>
+<ol start="3">
 <li>
 <p>You should see the output:</p>
-<pre><code> ```plaintext
-</code></pre>
-<p>Hello, world!</p>
-<pre tabindex="0"><code></code></pre></li>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-plaintext" data-lang="plaintext"></code></pre></div></li>
 </ol>
+<p>Hello, world!
+```</p>
 <p>And there you have it. Your setup is ready, and you’re all set to dive into Rust development with VS Code. Time to build something amazing!</p>
 ]]></content:encoded></item><item><title>Installing Rust on macOS with Homebrew</title><link>https://yrizos.com/writing/installing-rust-on-macos-with-homebrew/</link><guid>https://yrizos.com/writing/installing-rust-on-macos-with-homebrew/</guid><author>Yannis Rizos (https://yrizos.com/)</author><pubDate>Sun, 17 Nov 2024 09:28:59 UTC</pubDate><category>rust</category><category>homebrew</category><category>beginners</category><description><![CDATA[<p>This Sunday, I had a bit of extra time, so I decided to brush up on <a href="https://www.rust-lang.org/">Rust</a>. Whether you are a seasoned developer or just starting out, getting your tools set up is always the first step.</p>
 <p>While Rust’s official installation tool, <code>rustup</code>, is excellent and versatile, I prefer using <a href="https://brew.sh/">Homebrew</a> whenever possible. It is simple, familiar, and keeps everything neatly managed in one place.</p>
