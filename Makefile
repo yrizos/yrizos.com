@@ -102,19 +102,19 @@ $(PYTHON_STAMP): Dockerfile.python requirements.txt | docker-check
 # Python scripts
 .PHONY: fetch-medium
 fetch-medium: $(PYTHON_STAMP) ## Fetch posts from Medium
-	$(PYTHON_RUN) python scripts/fetch_posts.py medium
+	$(PYTHON_RUN) python -m scripts posts medium
 
 .PHONY: fetch-devto
 fetch-devto: $(PYTHON_STAMP) ## Fetch posts from Dev.to
-	$(PYTHON_RUN) python scripts/fetch_posts.py devto
+	$(PYTHON_RUN) python -m scripts posts devto
 
 .PHONY: fetch-books
 fetch-books: $(PYTHON_STAMP) ## Fetch favorite books from Goodreads RSS
-	$(PYTHON_RUN) python scripts/fetch_books.py
+	$(PYTHON_RUN) python -m scripts books favorites
 
 .PHONY: fetch-reading
 fetch-reading: $(PYTHON_STAMP) ## Fetch currently-reading books from Goodreads
-	$(PYTHON_RUN) python scripts/fetch_reading.py
+	$(PYTHON_RUN) python -m scripts books reading
 
 .PHONY: pdf-to-images
 pdf-to-images: $(PYTHON_STAMP) ## Convert PDF slides to images (PDF=path/to.pdf)
@@ -123,7 +123,7 @@ pdf-to-images: $(PYTHON_STAMP) ## Convert PDF slides to images (PDF=path/to.pdf)
 		echo "Usage: make pdf-to-images PDF=path/to/presentation.pdf"; \
 		exit 1; \
 	fi
-	$(PYTHON_RUN) python scripts/pdf_to_images.py $(PDF)
+	$(PYTHON_RUN) python -m scripts slides $(PDF)
 
 .PHONY: test
 test: $(PYTHON_STAMP) ## Run Python tests

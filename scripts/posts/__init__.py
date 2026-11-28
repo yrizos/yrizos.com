@@ -1,5 +1,1 @@
-"""Package for fetching posts from various sources."""
-
-from .cli import main
-
-__all__ = ["main"]
+"""Fetch posts from Medium and Dev.to and import them as Hugo content."""

@@ -1,17 +1,17 @@
-"""BlogPost data transfer object."""
+"""The BlogPost data transfer object."""
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from datetime import datetime
 
 
-@dataclass
+@dataclass(frozen=True, slots=True, kw_only=True)
 class BlogPost:
     title: str
     slug: str
     date: datetime
     original_url: str
     markdown_body: str
-    tags: list[str] = field(default_factory=list)
+    tags: tuple[str, ...] = ()
     image_url: str | None = None
     image_alt: str = ""
     series_title: str | None = None

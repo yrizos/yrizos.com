@@ -1,8 +1,7 @@
-          feedparser
-markdownify
-requests
-beautifulsoup4
-rich
-urllib3<2.0
-pymupdf
-pytest
+beautifulsoup4==4.15.0
+feedparser==6.0.14
+markdownify==1.2.4
+pymupdf==2.2
+pytest==9.2.0
+requests==2.34.2
+rich==15.0.0
