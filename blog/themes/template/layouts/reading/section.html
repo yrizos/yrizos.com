@@ -5,45 +5,15 @@
 
       <section>
         <div class="books-list">
-          {{- $allBooks := where .Site.RegularPages "Section" "books" -}}
-          {{- $allBooks = where $allBooks "File.Dir" "books/recommendations/" -}}
+          {{- $allBooks := where .Site.RegularPages "Section" "reading" -}}
           {{- $sortedBooks := slice }}
           {{- range $allBooks }}
-            {{- $hasNonFiction := false }}
-            {{- $hasTech := false }}
-            {{- $hasGraphicNovel := false }}
-            {{- if .Params.tags }}
-              {{- range .Params.tags }}
-                {{- if eq . "non-fiction" }}
-                  {{- $hasNonFiction = true }}
-                {{- end }}
-                {{- if eq . "tech" }}
-                  {{- $hasTech = true }}
-                {{- end }}
-                {{- if eq . "graphic-novel" }}
-                  {{- $hasGraphicNovel = true }}
-                {{- end }}
-              {{- end }}
-            {{- end }}
-            {{- $sortKey := "" }}
-            {{- if $hasNonFiction }}
-              {{- $sortKey = "1" }}
-            {{- else }}
-              {{- $sortKey = "2" }}
-            {{- end }}
-            {{- if $hasTech }}
-              {{- $sortKey = printf "%s-0" $sortKey }}
-            {{- else if $hasGraphicNovel }}
-              {{- $sortKey = printf "%s-9" $sortKey }}
-            {{- else }}
-              {{- $sortKey = printf "%s-5" $sortKey }}
-            {{- end }}
-            {{- $sortKey = printf "%s-%s" $sortKey .Title }}
+            {{- $sortKey := printf "%05d-%s" (int (.Params.order | default 1000)) .Title }}
             {{- $sortedBooks = $sortedBooks | append (dict "page" . "sortKey" $sortKey) }}
           {{- end }}
           {{- $sortedBooks = sort $sortedBooks "sortKey" "asc" }}
           {{- range $sortedBooks }}
-          {{- if .page.Params.goodreads_url }}
+          {{- if and .page.Params.goodreads_url .page.Params.image }}
           <div class="book-item" itemscope itemtype="https://schema.org/Book">
             {{- if .page.Params.image }}
             {{- $imagePath := .page.Params.image }}
@@ -53,19 +23,20 @@
             {{- $placeholder := $imageResource.Resize "20x webp q20" }}
             {{- $placeholderBase64 := $placeholder.Content | base64Encode }}
             {{- $altText := printf "Cover of the book %s by %s" .page.Title .page.Params.author }}
-            <a href="{{ .page.Params.goodreads_url }}" target="_blank" rel="noopener noreferrer" class="book-cover" style="background-image: url('data:image/webp;base64,{{ $placeholderBase64 }}'); background-size: cover; background-position: center;">
+            <div class="book-cover" style="background-image: url('data:image/webp;base64,{{ $placeholderBase64 }}'); background-size: cover; background-position: center;">
               <img src="{{ $webp.RelPermalink }}" alt="{{ $altText }}" loading="lazy" itemprop="image" class="book-cover-img">
-            </a>
+            </div>
             {{- end }}
             {{- end }}
-            <meta itemprop="name" content="{{ .page.Title }}">
-            {{- if .page.Params.author }}
-            <meta itemprop="author" content="{{ .page.Params.author }}">
-            {{- end }}
+            <div class="book-details">
+              <h2 class="book-title" itemprop="name">{{ .page.Title }}</h2>
+              {{- with .page.Params.author }}
+              <p class="book-author" itemprop="author">{{ . }}</p>
+              {{- end }}
+            </div>
             {{- if .page.Params.isbn }}
             <meta itemprop="isbn" content="{{ .page.Params.isbn }}">
             {{- end }}
-            <link itemprop="url" href="{{ .page.Params.goodreads_url }}">
           </div>
           {{- end }}
           {{- end }}

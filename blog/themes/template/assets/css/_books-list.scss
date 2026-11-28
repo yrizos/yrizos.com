@@ -6,7 +6,9 @@
 $space-books-list-margin-top: $space-normal;
 $space-books-list-margin-bottom: $space-normal;
 $space-books-list-margin-bottom-content: $space-large;
-$space-books-list-gap: $space-normal;
+$space-books-list-gap: $space-large;
+$space-books-list-item-gap: $space-normal;
+$space-books-list-details-gap: $space-tiny;
 
 // Books list typography
 $font-books-list-heading-scale: $font-scale-3xl;
@@ -16,14 +18,11 @@ $font-books-list-heading-bottom: $space-large;
 $color-books-list-shadow: $color-shadow-primary;
 
 // Books list sizes
-$size-books-list-grid-columns-desktop: 5;
-$size-books-list-grid-columns-tablet: 3;
-$size-books-list-grid-columns-mobile: 2;
-$size-books-list-grid-columns-small-mobile: 1;
+$size-books-list-grid-columns-desktop: 3;
+$size-books-list-grid-columns-tablet: 2;
+$size-books-list-grid-columns-mobile: 1;
+$size-books-list-cover-aspect-ratio: 2 / 3;
 $border-books-list-cover-radius: $border-radius-small;
-
-// Books list transforms
-$transform-books-list-cover-hover: scale(1.05);
 
 // Books list opacity
 $opacity-books-list-cover-image-hidden: 0;
@@ -32,8 +31,6 @@ $opacity-books-list-cover-image-visible: 1;
 // Books list motion
 $motion-books-list-cover-duration: 0.3s;
 $motion-books-list-cover-easing: ease-in;
-$motion-books-list-cover-transform-duration: $motion-duration-normal;
-$motion-books-list-cover-transform-easing: $motion-easing-normal;
 
 .page-content h2:has(+ section) {
   font-size: #{$font-books-list-heading-scale}em;
@@ -53,6 +50,7 @@ $motion-books-list-cover-transform-easing: $motion-easing-normal;
   display: grid;
   grid-template-columns: repeat($size-books-list-grid-columns-desktop, 1fr);
   gap: $space-books-list-gap;
+  align-items: start;
   margin-top: $space-books-list-margin-top;
   margin-bottom: $space-books-list-margin-bottom;
 
@@ -63,10 +61,6 @@ $motion-books-list-cover-transform-easing: $motion-easing-normal;
   @media (max-width: $layout-mobile-max-width) {
     grid-template-columns: repeat($size-books-list-grid-columns-mobile, 1fr);
   }
-
-  @media (max-width: $layout-small-mobile-max-width) {
-    grid-template-columns: repeat($size-books-list-grid-columns-small-mobile, 1fr);
-  }
 }
 
 .page-content .books-list {
@@ -74,25 +68,41 @@ $motion-books-list-cover-transform-easing: $motion-easing-normal;
 }
 
 .book-item {
+  display: flex;
+  flex-direction: column;
+  gap: $space-books-list-item-gap;
   margin: 0;
   padding: 0;
 }
 
+.book-details {
+  display: flex;
+  flex-direction: column;
+  gap: $space-books-list-details-gap;
+}
+
+.page-content .book-title {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: $line-height-body;
+  margin: 0;
+}
+
+.book-author {
+  margin: 0;
+}
+
 .book-cover {
   display: block;
-  text-decoration: none;
-  transition: transform $motion-books-list-cover-transform-duration $motion-books-list-cover-transform-easing;
+  aspect-ratio: $size-books-list-cover-aspect-ratio;
   overflow: hidden;
   border-radius: $border-books-list-cover-radius;
   position: relative;
 
-  &:hover {
-    transform: $transform-books-list-cover-hover;
-  }
-
   img {
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
     display: block;
     border-radius: $border-books-list-cover-radius;
     box-shadow: 0 2px 8px $color-books-list-shadow;

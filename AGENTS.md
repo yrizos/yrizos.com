@@ -191,9 +191,9 @@ Use exactly the format and fields defined for each section. Do not mix TOML and 
   - required: `title`, `subtitle`, `date`, `draft`, `type="talk"`, `event`, `event_url`, `venue`, `slides_pdf`, `slides_dir`, `slide_count`, `image`, `tags`
   - optional: `co_presenter`
   - `slides_pdf` must already exist under `blog/static/slides/`
-- `blog/content/books/recommendations/*.md`
+- `blog/content/reading/*.md` (book files, not `_index.md`)
   - TOML
-  - required: `title`, `author`, `draft`, `goodreads_url`, `book_id`, `isbn`, `image`, `date_read`, `tags`
+  - required: `title`, `author`, `draft`, `goodreads_url`, `goodreads_book_id`, `isbn`, `image`
 - `blog/content/reading/_index.md`
   - only `title`
 

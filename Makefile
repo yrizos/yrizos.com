@@ -20,12 +20,14 @@ GREEN := \033[32m
 RED := \033[31m
 CYAN := \033[36m
 YELLOW := \033[33m
+GRAY := \033[90m
 
 # Variables with defaults
 PORT ?= 1313
 ENV ?= development
 DRAFTS ?= true
 PDF ?=
+FILE ?=
 ARGS ?=
 SINCE ?=
 SINCE_ARG = $(if $(SINCE),--since $(SINCE))
@@ -115,6 +117,18 @@ fetch-medium: $(PYTHON_STAMP) ## Fetch posts from Medium
 .PHONY: fetch-devto
 fetch-devto: $(PYTHON_STAMP) ## Fetch posts from Dev.to
 	$(PYTHON_RUN) python -m scripts posts devto $(SINCE_ARG) $(YES_ARG)
+
+.PHONY: book
+book: $(PYTHON_STAMP) ## Fill a book's missing isbn and cover (FILE=blog/content/reading/x.md)
+	@printf "$(GRAY)%s$(RESET)\n" '$(PYTHON_RUN) python scripts/book.py --file "$(FILE)"'
+	@$(PYTHON_RUN) python scripts/book.py --file "$(FILE)"
+
+.PHONY: books
+books: ## Fill the missing isbn and cover of every book
+	@for file in blog/content/reading/*.md; do \
+		[ "$$(basename "$$file")" = "_index.md" ] && continue; \
+		$(MAKE) --no-print-directory book FILE="$$file" || echo "FAILED: $$file"; \
+	done
 
 .PHONY: pdf-to-images
 pdf-to-images: $(PYTHON_STAMP) ## Convert PDF slides to images (PDF=path/to.pdf)
