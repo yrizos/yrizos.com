@@ -9,11 +9,11 @@ imageAlt = "A single submarine floats alone in open, dark water."
 tags = ["david-marquet", "engineering-leadership", "engineering-management", "book-review"]
 +++
 
-The part of *The Hunt for Red October* that stayed with me was not the defection plot or the torpedo in the final act. It was the control room. A dozen people reading the ocean through sound alone, making calls in seconds that the surface world would have spent a month of meetings on. I did not follow the Cold War politics at all as a child. I followed the room.
+The part of _The Hunt for Red October_ that stayed with me was not the defection plot or the torpedo in the final act. It was the control room. A dozen people reading the ocean through sound alone, making calls in seconds that the surface world would have spent a month of meetings on. I did not follow the Cold War politics at all as a child. I followed the room.
 
 That room turns up again in most of what I have loved since about crews who leave the atmosphere instead of the surface. Strip either setting back and the same frame sits underneath, a sealed hull with something outside it that kills on contact, a crew small enough that every person’s competence is load-bearing, and nobody reachable in time to make the decision for them.
 
-Which is roughly the frame I brought to David Marquet’s *Turn the Ship Around*, and it is not the one the book gets shelved under. Marquet took command of a submarine he had not been trained on, with no time left to learn it, and for the first stretch that reads as a coordination problem rather than a leadership one. How does a crew make sound decisions before anyone aboard has had time to become the authority on the boat? The leadership argument arrives once those two questions turn out to be the same question.
+Which is roughly the frame I brought to David Marquet’s _Turn the Ship Around_, and it is not the one the book gets shelved under. Marquet took command of a submarine he had not been trained on, with no time left to learn it, and for the first stretch that reads as a coordination problem rather than a leadership one. How does a crew make sound decisions before anyone aboard has had time to become the authority on the boat? The leadership argument arrives once those two questions turn out to be the same question.
 
 ## Santa Fe and the Leadership Shift
 
@@ -85,7 +85,7 @@ What an engineering leader can take from this is narrower than three memorable w
 
 For a technical leader promoted for exactly the instincts this asks them to set aside, the practical version is smaller than a restructure. It is noticing when a decision has been routed upward out of habit rather than need, and sending it back down to whoever was closest to it.
 
-I had already [designed and run an internal initiative](https://blog.talentlms.io/posts/the-job-before-the-job/) for engineers moving into their first tech lead roles, and I had not read *Turn the Ship Around* when it was being designed. The overlap between what that work kept circling and what Marquet’s three conditions describe was something I noticed afterwards, not a framework I had been building from. Which says more about how reliably that gap appears than about either.
+I had already [designed and run an internal initiative](https://blog.talentlms.io/posts/the-job-before-the-job/) for engineers moving into their first tech lead roles, and I had not read _Turn the Ship Around_ when it was being designed. The overlap between what that work kept circling and what Marquet’s three conditions describe was something I noticed afterwards, not a framework I had been building from. Which says more about how reliably that gap appears than about either.
 
 Whether the transfer is ever complete is not something the book settles, and I doubt that it is. What it does supply is a name for the bottleneck, early enough to be recognized before a team has learned to wait.
 

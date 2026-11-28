@@ -3,6 +3,7 @@
 import argparse
 import pathlib
 from collections.abc import Sequence
+from datetime import date
 
 from . import slides
 from .books import shelves
@@ -21,7 +22,7 @@ SHELVES = {
 
 def _run_posts(args: argparse.Namespace) -> None:
     fetch_posts, _ = POST_SOURCES[args.source]
-    importer.run(fetch_posts, args.feed_url)
+    importer.run(fetch_posts, args.feed_url, args.since, args.yes)
 
 
 def _run_books(args: argparse.Namespace) -> None:
@@ -31,6 +32,15 @@ def _run_books(args: argparse.Namespace) -> None:
 def _run_slides(args: argparse.Namespace) -> None:
     slides.pdf_to_images(
         args.pdf.resolve(), args.output.resolve(), dpi=args.dpi, prefix=args.prefix
+    )
+
+
+def _add_since(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument(
+        "--since",
+        type=date.fromisoformat,
+        metavar="YYYY-MM-DD",
+        help="Only import items dated on or after this day (default: everything)",
     )
 
 
@@ -48,6 +58,10 @@ def build_parser() -> argparse.ArgumentParser:
             "--feed-url",
             default=default_feed,
             help=f"Feed URL (default: {default_feed})",
+        )
+        _add_since(source)
+        source.add_argument(
+            "--yes", action="store_true", help="Import every post without asking"
         )
         source.set_defaults(handler=_run_posts)
 

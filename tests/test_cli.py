@@ -1,4 +1,5 @@
 from collections.abc import Callable
+from datetime import date
 from pathlib import Path
 
 import pytest
@@ -24,20 +25,54 @@ def test_posts_runs_the_importer_with_the_sources_default_feed(
     default_feed: str,
 ) -> None:
     calls = []
-    monkeypatch.setattr(importer, "run", lambda fetch, url: calls.append((fetch, url)))
+    monkeypatch.setattr(
+        importer,
+        "run",
+        lambda fetch, url, since, yes: calls.append((fetch, url, since, yes)),
+    )
 
     assert cli.main(["posts", source]) == 0
 
-    assert calls == [(fetch_posts, default_feed)]
+    assert calls == [(fetch_posts, default_feed, None, False)]
 
 
 def test_posts_accepts_a_feed_url(monkeypatch: pytest.MonkeyPatch) -> None:
     calls = []
-    monkeypatch.setattr(importer, "run", lambda fetch, url: calls.append((fetch, url)))
+    monkeypatch.setattr(
+        importer,
+        "run",
+        lambda fetch, url, since, yes: calls.append((fetch, url, since, yes)),
+    )
 
     cli.main(["posts", "devto", "--feed-url", "https://example.com/feed"])
 
-    assert calls == [(devto.fetch_posts, "https://example.com/feed")]
+    assert calls == [(devto.fetch_posts, "https://example.com/feed", None, False)]
+
+
+@pytest.mark.parametrize("source", ["medium", "devto"])
+def test_posts_accepts_a_cutoff_date(
+    monkeypatch: pytest.MonkeyPatch, source: str
+) -> None:
+    sinces = []
+    monkeypatch.setattr(
+        importer, "run", lambda fetch, url, since, yes: sinces.append(since)
+    )
+
+    cli.main(["posts", source, "--since", "2025-01-02"])
+
+    assert sinces == [date(2025, 1, 2)]
+
+
+@pytest.mark.parametrize("source", ["medium", "devto"])
+def test_posts_accepts_yes(monkeypatch: pytest.MonkeyPatch, source: str) -> None:
+    answers = []
+    monkeypatch.setattr(
+        importer, "run", lambda fetch, url, since, yes: answers.append(yes)
+    )
+
+    cli.main(["posts", source, "--yes"])
+
+    assert answers == [True]
 
 
 @pytest.mark.parametrize(
@@ -53,6 +88,23 @@ def test_books_syncs_the_named_shelf(
     assert cli.main(["books", name]) == 0
 
     assert synced == [shelf]
+
+
+@pytest.mark.parametrize(
+    "argv",
+    [
+        ["posts", "medium", "--since", "yesterday"],
+        ["posts", "devto", "--since", "2025-13-01"],
+    ],
+)
+def test_cutoff_must_be_an_iso_date(
+    argv: list[str], capsys: pytest.CaptureFixture[str]
+) -> None:
+    with pytest.raises(SystemExit) as raised:
+        cli.main(argv)
+
+    assert raised.value.code == 2
+    assert "--since" in capsys.readouterr().err
 
 
 def test_slides_resolves_paths_and_passes_options(
@@ -95,7 +147,7 @@ def test_slides_defaults(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> Non
 def test_script_errors_print_a_message_and_exit_with_one(
     monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    def fail(fetch: object, url: str) -> None:
+    def fail(fetch: object, url: str, since: date | None, yes: bool) -> None:
         raise ScriptError("feed is down")
 
     monkeypatch.setattr(importer, "run", fail)

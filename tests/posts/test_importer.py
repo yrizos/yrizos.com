@@ -1,4 +1,5 @@
 import pathlib
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 import pytest
@@ -237,18 +238,123 @@ def test_process_posts_reports_failures_and_carries_on(
 
 def test_run_processes_the_fetched_posts(monkeypatch: pytest.MonkeyPatch) -> None:
     processed = []
-    monkeypatch.setattr(importer, "process_posts", processed.extend)
+    monkeypatch.setattr(
+        importer, "process_posts", lambda posts, assume_yes: processed.extend(posts)
+    )
 
     importer.run(lambda url: posts_named(url), "Feed")
 
     assert [post.title for post in processed] == ["Feed"]
 
 
+def dated_posts() -> list[BlogPost]:
+    return [
+        make_post(title=f"Day {day}", date=datetime(2024, 1, day, 15, tzinfo=UTC))
+        for day in (1, 2, 3)
+    ]
+
+
+def test_run_without_a_cutoff_processes_every_post(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    processed = []
+    monkeypatch.setattr(
+        importer, "process_posts", lambda posts, assume_yes: processed.extend(posts)
+    )
+
+    importer.run(lambda url: dated_posts(), "feed")
+
+    assert [post.title for post in processed] == ["Day 1", "Day 2", "Day 3"]
+
+
+def test_run_with_a_cutoff_keeps_posts_from_that_day_onwards(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    processed = []
+    monkeypatch.setattr(
+        importer, "process_posts", lambda posts, assume_yes: processed.extend(posts)
+    )
+
+    importer.run(lambda url: dated_posts(), "feed", since=date(2024, 1, 2))
+
+    assert [post.title for post in processed] == ["Day 2", "Day 3"]
+
+
+def test_run_reports_when_the_cutoff_leaves_nothing(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setattr(
+        importer, "process_posts", lambda posts, assume_yes: pytest.fail("called")
+    )
+
+    importer.run(lambda url: dated_posts(), "feed", since=date(2025, 1, 1))
+
+    assert "No posts found to process." in capsys.readouterr().out
+
+
 def test_run_reports_when_there_is_nothing_to_import(
     monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    monkeypatch.setattr(importer, "process_posts", lambda posts: pytest.fail("called"))
+    monkeypatch.setattr(
+        importer, "process_posts", lambda posts, assume_yes: pytest.fail("called")
+    )
 
     importer.run(lambda url: [], "https://example.com/feed")
 
     assert "No posts found to process." in capsys.readouterr().out
+
+
+def never_ask(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(
+        console, "input", lambda *_args, **_kwargs: pytest.fail("asked a question")
+    )
+
+
+def test_process_posts_with_assume_yes_writes_every_post_without_asking(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    written = []
+    monkeypatch.setattr(importer, "write_post", lambda post: written.append(post.title))
+    never_ask(monkeypatch)
+
+    importer.process_posts(posts_named("One", "Two", "Three"), assume_yes=True)
+
+    assert written == ["One", "Two", "Three"]
+    printed = capsys.readouterr().out
+    assert "Saved: Three" in printed
+    assert "Import this post?" not in printed
+
+
+def test_process_posts_with_assume_yes_still_carries_on_after_a_failure(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    written = []
+
+    def write(post: BlogPost) -> None:
+        if post.title == "One":
+            raise OSError("disk full")
+        written.append(post.title)
+
+    monkeypatch.setattr(importer, "write_post", write)
+    never_ask(monkeypatch)
+
+    importer.process_posts(posts_named("One", "Two"), assume_yes=True)
+
+    assert written == ["Two"]
+    assert "Failed to save 'One': disk full" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("assume_yes", [True, False])
+def test_run_passes_assume_yes_on(
+    monkeypatch: pytest.MonkeyPatch, assume_yes: bool
+) -> None:
+    received = []
+    monkeypatch.setattr(
+        importer,
+        "process_posts",
+        lambda posts, assume_yes: received.append(assume_yes),
+    )
+
+    importer.run(lambda url: posts_named("One"), "feed", assume_yes=assume_yes)
+
+    assert received == [assume_yes]

@@ -27,6 +27,9 @@ ENV ?= development
 DRAFTS ?= true
 PDF ?=
 ARGS ?=
+SINCE ?=
+SINCE_ARG = $(if $(SINCE),--since $(SINCE))
+YES_ARG ?=
 
 .PHONY: help
 help: ## Show this help
@@ -38,6 +41,7 @@ help: ## Show this help
 	@printf "  $(YELLOW)DRAFTS=false$(RESET)     Disable drafts in serve commands\n"
 	@printf "  $(YELLOW)PDF=path/to.pdf$(RESET)  PDF file to convert (for pdf-to-images)\n"
 	@printf "  $(YELLOW)ARGS=\"--help\"$(RESET)    Arguments for the hugo target\n"
+	@printf "  $(YELLOW)SINCE=2025-01-01$(RESET) Only fetch posts dated on or after this day\n"
 
 .PHONY: docker-check
 docker-check: ## Fail if the Docker daemon is not available
@@ -100,13 +104,17 @@ $(PYTHON_STAMP): Dockerfile.python requirements.txt | docker-check
 	@touch $@
 
 # Python scripts
+.PHONY: fetch
+fetch: YES_ARG := --yes
+fetch: fetch-medium fetch-devto fetch-books fetch-reading ## Run every fetch command without asking (SINCE=YYYY-MM-DD limits posts)
+
 .PHONY: fetch-medium
 fetch-medium: $(PYTHON_STAMP) ## Fetch posts from Medium
-	$(PYTHON_RUN) python -m scripts posts medium
+	$(PYTHON_RUN) python -m scripts posts medium $(SINCE_ARG) $(YES_ARG)
 
 .PHONY: fetch-devto
 fetch-devto: $(PYTHON_STAMP) ## Fetch posts from Dev.to
-	$(PYTHON_RUN) python -m scripts posts devto
+	$(PYTHON_RUN) python -m scripts posts devto $(SINCE_ARG) $(YES_ARG)
 
 .PHONY: fetch-books
 fetch-books: $(PYTHON_STAMP) ## Fetch favorite books from Goodreads RSS

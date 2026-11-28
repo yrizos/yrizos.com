@@ -63,7 +63,7 @@ Quarantine would have kept the organism outside. That outcome was unacceptable t
 
 Weyland-Yutani saw the xenomorph as a strategic asset. The creature’s biological properties made it valuable for weapons development. Rapid growth. Extreme hostility. Acid blood. Military applications were obvious.
 
-The organism could be studied, weaponized, or sold. The company ran the numbers. The potential value of the xenomorph exceeded the cost of losing the *Nostromo* crew.
+The organism could be studied, weaponized, or sold. The company ran the numbers. The potential value of the xenomorph exceeded the cost of losing the _Nostromo_ crew.
 
 The directive given to Ash made this explicit: “Crew expendable.” This was not callousness. It was a calculation. Seven deaths were an acceptable price for acquiring a bioweapon.
 

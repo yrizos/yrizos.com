@@ -13,9 +13,9 @@ The fix was a single character, and I was furious for the rest of the evening.
 
 Cursor had written a perfect expectiminimax evaluator, all tests green. Or so I thought. The scores seemed slightly off on certain paths. Not obviously wrong. It made sensible decisions on most inputs. On the ones where it did not, the wrongness was faint enough that I was almost convinced I was misreading my own algorithm.
 
-Forty minutes of uninterrupted time is what a Tuesday evening gives me after putting my baby girl to bed. I had already burned most of it staring at traces that looked *fine* when I pressed the tool to investigate. It found the sign flip in minutes, explained the inversion, and applied the fix.
+Forty minutes of uninterrupted time is what a Tuesday evening gives me after putting my baby girl to bed. I had already burned most of it staring at traces that looked _fine_ when I pressed the tool to investigate. It found the sign flip in minutes, explained the inversion, and applied the fix.
 
-*One bloody character*.
+_One bloody character_.
 
 I went back and looked at the test. It had been encoding the buggy sign from the start. The code and the test had been wrong in exactly the same way, and the green build had been proof of nothing. Mechanical compliance.
 
@@ -75,7 +75,7 @@ Ask the tool to fix something specific and it may not adjust the specific thing.
 
 Ask again and it overcorrects in a different direction. You are now chasing the output rather than steering it, trying to recover a shape that existed three iterations ago and is gone.
 
-There is also a discipline to this nobody warned you about: you have to be calm. The moment your feedback carries any trace of frustration, the model interprets it as a signal that *everything* is wrong. Measured, specific, almost zen-like correction is what works. Anything that reads like impatience triggers a panicked reimagining that leaves you further from where you started.
+There is also a discipline to this nobody warned you about: you have to be calm. The moment your feedback carries any trace of frustration, the model interprets it as a signal that _everything_ is wrong. Measured, specific, almost zen-like correction is what works. Anything that reads like impatience triggers a panicked reimagining that leaves you further from where you started.
 
 The tool is at its most destructive precisely when you are at your least patient, which, if you have forty minutes and the code just drifted sideways for the third time, is most of the time.
 

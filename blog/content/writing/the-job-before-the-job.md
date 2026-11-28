@@ -27,13 +27,13 @@ The recognition came quickly, and it was uncomfortable. The job is to make the p
 
 One participant put it plainly:
 
-> *I still measure my productivity by code output. If I am not shipping code, I feel unproductive, but the job asks me to make others more productive.*
+> _I still measure my productivity by code output. If I am not shipping code, I feel unproductive, but the job asks me to make others more productive._
 
 That sentence is the whole transition. A tech lead does not stop being technical. They stop using their own output as the main proof that they are doing the job.
 
 The same recognition shows up a level higher. In [The Subtraction Job](https://blog.talentlms.io/posts/the-subtraction-job/), Konstantinos Chatzinikolakis opens with the manager’s version of it:
 
-> *For most of my first decade as a manager, I measured myself by what I added.*
+> _For most of my first decade as a manager, I measured myself by what I added._
 
 A tech lead feels it as code shipped, a manager as comments and rewrites added, yet it is the same trap underneath. The work changes before the identity has time to catch up.
 
@@ -57,7 +57,7 @@ Most engineers are promoted because they have proven they can handle difficult t
 
 The program ran in March 2026: eight sessions across four weeks, twenty-three hours in total, with ten participants drawn from teams across engineering. Seventeen people contributed, four of them from outside engineering, in Product, Compliance, Customer Support, and Marketing.
 
-Several of the participants had come up through *Dev Academy*, an internal program on SDLC basics that we ran back in 2021 for interns and junior engineers. None of us planned it as a route into technical leadership. It became one anyway.
+Several of the participants had come up through _Dev Academy_, an internal program on SDLC basics that we ran back in 2021 for interns and junior engineers. None of us planned it as a route into technical leadership. It became one anyway.
 
 The design followed from the role itself. Every hour had to map to one of the six responsibility areas. Nothing earned a place in the curriculum because it seemed interesting. Everything was there because the role demanded it.
 
@@ -75,13 +75,13 @@ The clearest signals were not the comments people offered at the end of the prog
 
 **Estimation changed daily behavior.** The most reported change had less to do with technique than with understanding what an estimate is actually for. One participant put it this way:
 
-> *Estimation is not about getting the number right, it is about surfacing what you do not know.*
+> _Estimation is not about getting the number right, it is about surfacing what you do not know._
 
 That distinction stuck. A commitment is a promise, while a prediction is only a forecast, and most teams quietly treat the second as if it were the first, then wonder why trust erodes.
 
 **Code review changed first.** One participant described the shift:
 
-> *I stopped writing vague comments like ‘this could be cleaner’ and started naming the actual risk, like ‘if this dual-update is missed, state becomes silently inconsistent.’*
+> _I stopped writing vague comments like ‘this could be cleaner’ and started naming the actual risk, like ‘if this dual-update is missed, state becomes silently inconsistent.’_
 
 The comments moved from opinion to observation, from preference to consequence. And they showed up in pull requests within days rather than weeks.
 

@@ -17,28 +17,25 @@ Head over to [code.visualstudio.com](https://code.visualstudio.com/) and downloa
 
 ### Step 2: Create a Hello World Project with cargo
 
-1.  Open Terminal and create a new Rust project:
+1. Open Terminal and create a new Rust project:
 
-         ```sh
+     ```sh
+cargo new hello_world
+     ```
 
-    cargo new hello_world
-    ```
+2. Navigate into the project folder:
 
-2.  Navigate into the project folder:
+     ```sh
+cd hello_world
+     ```
 
-         ```sh
+3. Open the project in VS Code:
 
-    cd hello_world
-    ```
+     ```sh
+code .
+     ```
 
-3.  Open the project in VS Code:
-
-         ```sh
-
-    code .
-    ```
-
-    If this command doesn’t work, you may need to add VS Code to your PATH. Open the Command Palette (⇧ + ⌘ + P), type "Shell Command," and select "Install 'code' command in PATH." Then try again.
+   If this command doesn’t work, you may need to add VS Code to your PATH. Open the Command Palette (⇧ + ⌘ + P), type "Shell Command," and select "Install 'code' command in PATH." Then try again.
 
 ### Step 3: Add the Rust Analyzer Extension
 
@@ -90,20 +87,18 @@ fn main() {
 
 ### Step 5: Run your program with cargo
 
-1.  Open the integrated terminal in VS Code by pressing ⌃ + `` ` `` (Control and backtick).
+1. Open the integrated terminal in VS Code by pressing ⌃ + `` ` ``  (Control and backtick).
 
-2.  Run the program:
+2. Run the program:
 
-         ```sh
+     ```sh
+cargo run
+     ```
 
-    cargo run
-    ```
+3. You should see the output:
 
-3.  You should see the output:
-
-         ```plaintext
-
-    Hello, world!
-    ```
+     ```plaintext
+Hello, world!
+     ```
 
 And there you have it. Your setup is ready, and you’re all set to dive into Rust development with VS Code. Time to build something amazing!

@@ -25,7 +25,7 @@ The Anti-Corruption Layer became the cornerstone of our refactoring strategy. We
 
 Legacy systems demand clarity at every layer. When domain experts and engineers speak different languages, features get built wrong. When boundaries blur, technical debt compounds. At our scale, DDD was not optional. It was operational necessity.
 
-After the API project, we restructured the codebase around domain concepts. We moved from a technical organization to a domain one. Now you do not just know where the models, the views, and the controllers are. You know where the _Learning Paths_ are. Where _Talent Library_ lives. Where to look for *Reports*.
+After the API project, we restructured the codebase around domain concepts. We moved from a technical organization to a domain one. Now you do not just know where the models, the views, and the controllers are. You know where the _Learning Paths_ are. Where _Talent Library_ lives. Where to look for _Reports_.
 
 ## How AI Reads It
 

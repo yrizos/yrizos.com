@@ -1,7 +1,9 @@
 """Write fetched posts into the Hugo content tree, confirming each one first."""
 
 import pathlib
+import re
 from collections.abc import Callable, Iterable
+from datetime import date
 from enum import StrEnum
 
 import requests
@@ -59,6 +61,53 @@ def build_front_matter(post: BlogPost, image_web_path: pathlib.Path | None) -> s
     return render_front_matter(fields, quote_toml_ascii)
 
 
+FENCE = re.compile(r"(`{3,}|~{3,})")
+INLINE_CODE = re.compile(r"``.+?``|`[^`\n]*`")
+STAR_EMPHASIS = re.compile(r"(?<![*\w\\])\*(?![*\s])([^*\n]+?)(?<![*\s\\])\*(?![*\w])")
+CODE_PLACEHOLDER = "\x00{}\x00"
+
+
+def _underscore_line(line: str) -> str:
+    """Turn `*italic*` into `_italic_` on one line, leaving inline code alone."""
+    spans: list[str] = []
+
+    def mask(match: re.Match[str]) -> str:
+        spans.append(match.group())
+        return CODE_PLACEHOLDER.format(len(spans) - 1)
+
+    masked = STAR_EMPHASIS.sub(r"_\1_", INLINE_CODE.sub(mask, line))
+    for index, span in enumerate(spans):
+        masked = masked.replace(CODE_PLACEHOLDER.format(index), span)
+    return masked
+
+
+def normalize_emphasis(text: str) -> str:
+    """Write italics as `_italic_` whatever the source used.
+
+    Bold, bullets, math like `2 * 3`, escaped asterisks, intraword asterisks,
+    inline code and fenced code blocks are left as they are.
+    """
+    lines = []
+    fence = ""
+    for line in text.split("\n"):
+        opening = FENCE.match(line.lstrip())
+        if fence:
+            if (
+                opening
+                and opening.group()[0] == fence[0]
+                and len(opening.group()) >= len(fence)
+                and not line.lstrip()[len(opening.group()) :].strip()
+            ):
+                fence = ""
+            lines.append(line)
+        elif opening:
+            fence = opening.group()
+            lines.append(line)
+        else:
+            lines.append(_underscore_line(line))
+    return "\n".join(lines)
+
+
 def normalize_markdown(text: str) -> str:
     """Match the pre-commit hooks: LF endings, no trailing spaces, one final newline.
 
@@ -91,7 +140,10 @@ def write_post(
 
     front_matter = build_front_matter(post, image_web_path)
     (posts_dir / f"{post.slug}.md").write_text(
-        normalize_markdown(f"{front_matter}\n\n{post.markdown_body}"), encoding="utf-8"
+        normalize_markdown(
+            f"{front_matter}\n\n{normalize_emphasis(post.markdown_body)}"
+        ),
+        encoding="utf-8",
     )
 
 
@@ -113,10 +165,10 @@ def prompt_for_post(post: BlogPost) -> Decision:
         console.print("Please answer with 'yes', 'no', or 'exit'.", style="error")
 
 
-def process_posts(posts: Iterable[BlogPost]) -> None:
-    """Prompt for each post and write the ones the user accepts."""
+def process_posts(posts: Iterable[BlogPost], assume_yes: bool = False) -> None:
+    """Write the posts the user accepts, or every post when `assume_yes` is set."""
     for post in posts:
-        decision = prompt_for_post(post)
+        decision = Decision.YES if assume_yes else prompt_for_post(post)
         if decision is Decision.EXIT:
             break
         if decision is Decision.NO:
@@ -130,10 +182,17 @@ def process_posts(posts: Iterable[BlogPost]) -> None:
             console.print(f"[green]Saved:[/green] {post.title}")
 
 
-def run(fetch_posts: Callable[[str], list[BlogPost]], feed_url: str) -> None:
-    """Fetch posts from a feed and process them."""
+def run(
+    fetch_posts: Callable[[str], list[BlogPost]],
+    feed_url: str,
+    since: date | None = None,
+    assume_yes: bool = False,
+) -> None:
+    """Fetch posts from a feed and process them, leaving out any before `since`."""
     posts = fetch_posts(feed_url)
+    if since:
+        posts = [post for post in posts if post.date.date() >= since]
     if not posts:
         console.print("No posts found to process.", style="error")
         return
-    process_posts(posts)
+    process_posts(posts, assume_yes)
