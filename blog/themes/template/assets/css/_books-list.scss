@@ -13,8 +13,8 @@ $books-gap-mobile: $space-normal;
 $books-gap: $space-comfortable;
 
 // Sizes
-$books-tile-min-mobile: $layout-cover-min-width-mobile;
-$books-tile-min: $layout-cover-min-width;
+$books-columns-mobile: $layout-cover-columns-mobile;
+$books-columns: $layout-cover-columns;
 $books-outline-width: $border-width-medium;
 $books-outline-offset: $border-width-medium;
 $books-cover-aspect-ratio: $layout-cover-aspect-ratio;
@@ -25,15 +25,18 @@ $books-cover-aspect-ratio: $layout-cover-aspect-ratio;
 
 .books-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax($books-tile-min-mobile, 1fr));
+  grid-template-columns: repeat($books-columns-mobile, 1fr);
   gap: $books-gap-mobile;
   margin: $books-list-margin;
   padding: 0;
   list-style: none;
 
   @include breakpoint('tablet') {
-    grid-template-columns: repeat(auto-fill, minmax($books-tile-min, 1fr));
     gap: $books-gap;
+  }
+
+  @include breakpoint('desktop') {
+    grid-template-columns: repeat($books-columns, 1fr);
   }
 }
 
