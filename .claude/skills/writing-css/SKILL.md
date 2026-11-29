@@ -12,7 +12,7 @@ Applies to every `_*.scss` in `blog/themes/template/assets/css/` except `_config
 ## Component file
 
 1. Component variables at the top, grouped: Colors, Spacing, Sizes, Typography. Add Motion only for a link color transition of at most 150ms.
-2. Variable values reference `_config.scss` globals only. No derived colors (`lighten()`, `darken()`).
+2. Variable values reference `_config.scss` globals only.
 3. Rule bodies use component variables only.
 
 Naming: `$component-element-property`, such as `$series-border-color`, `$series-item-padding`, `$series-item-gap`, `$series-current-font-weight`.
@@ -54,7 +54,7 @@ Defined once in `_config.scss`.
 | wide | 1600px | `min-width: 100em` |
 
 - Write mobile first. Override upward with `@include breakpoint('tablet' | 'desktop' | 'wide')`.
-- Never write a raw `@media` query. The `breakpoint` mixin (width) and the `media-feature` mixin (`motion-ok`, `hover`, `forced-colors`) in `_config.scss` are the only places that emit one.
+- The `breakpoint` mixin (width) and the `media-feature` mixin (`motion-ok`, `hover`, `forced-colors`) in `_config.scss` are the only places that emit a media query.
 - Never use `max-width` queries.
 - Change a breakpoint in the `$breakpoints` map only.
 

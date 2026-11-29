@@ -45,11 +45,11 @@ Run a target only when the user asked for it or Verification requires it.
 
 - Interactive behavior lives in `blog/themes/template/assets/js/main.js`.
 - Guard every DOM lookup for a possibly absent node.
-- Change state by toggling classes or swapping icon names. Never rewrite runtime markup strings.
+- Change state by toggling classes or swapping icon names.
 
 ## Front matter
 
-One format per section, only the fields listed. Never mix TOML and YAML in a section. Never invent a field.
+One format per section, only the fields listed.
 
 - `blog/content/writing/*.md`: TOML. Required: `title`, `date`, `draft`, `type="posts"`, `canonical_url`, `image`, `imageAlt`, `tags[]`. Optional: `series_title`, `series_order`, `description`, `meta_description`.
 - `blog/content/speaking/*.md`: YAML. Required: `title`, `subtitle`, `date`, `draft`, `type="talk"`, `event`, `event_url`, `venue`, `slides_pdf`, `slides_dir`, `slide_count`, `image`, `tags`. Optional: `co_presenter`, `description`, `meta_description`. `slides_pdf` must already exist under `blog/static/slides/`.
@@ -86,4 +86,5 @@ One format per section, only the fields listed. Never mix TOML and YAML in a sec
 ## Enforced elsewhere
 
 - Book files need `goodreads_url` and `image`: the `book-goodreads-url` and `book-image` hooks in `.pre-commit-config.yaml`.
+- Front matter format and unlisted fields, raw `@media` and `lighten()` or `darken()` in component SCSS, markup string writes in `main.js`, and commit subject length and trailing period: the `front-matter-*`, `scss-*`, `js-markup-strings` and `commit-subject-*` hooks in `.pre-commit-config.yaml`.
 - Design bans fail `make test-e2e` in `e2e/test_layout.py` and `e2e/test_crawl.py`: third-party hosts, fonts beyond Source Sans 3 and Source Code Pro, colors beyond the nine tokens, dark mode, border radius, shadows, gradients, horizontal rules and arrow glyphs. Exceptions: the circular 404 avatar (`border-radius: 50%` on `.not-found__avatar`), the one rule drawn by `.post-footer::before`, and system colors inside `forced-colors` queries. Fonts are local files in `blog/themes/template/static/fonts/`.

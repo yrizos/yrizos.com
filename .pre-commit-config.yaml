@@ -61,6 +61,69 @@ repos:
         language: pygrep
         args: [--multiline]
         files: ^blog/content/reading/(?!_index\.md$).+\.md$
+      - id: front-matter-toml
+        name: Writing and reading front matter is TOML
+        entry: '\A(?!\+\+\+\n)'
+        language: pygrep
+        args: [--multiline]
+        files: ^blog/content/(writing|reading)/.+\.md$
+      - id: front-matter-yaml
+        name: Speaking front matter is YAML
+        entry: '\A(?!---\n)'
+        language: pygrep
+        args: [--multiline]
+        files: ^blog/content/speaking/.+\.md$
+      - id: front-matter-writing-fields
+        name: Writing front matter has only listed fields
+        entry: '\A\+\+\+\n(?:(?!\+\+\+\n)[^\n]*\n)*?(?!(?:title|date|draft|type|canonical_url|image|imageAlt|tags|series_title|series_order|description|meta_description) *=)[A-Za-z_][\w-]* *='
+        language: pygrep
+        args: [--multiline]
+        files: ^blog/content/writing/.+\.md$
+      - id: front-matter-speaking-fields
+        name: Speaking front matter has only listed fields
+        entry: '\A---\n(?:(?!---\n)[^\n]*\n)*?(?!(?:title|subtitle|date|draft|type|event|event_url|venue|slides_pdf|slides_dir|slide_count|image|tags|co_presenter|description|meta_description) *:)[A-Za-z_][\w-]* *:'
+        language: pygrep
+        args: [--multiline]
+        files: ^blog/content/speaking/.+\.md$
+      - id: front-matter-reading-fields
+        name: Reading front matter has only listed fields
+        entry: '\A\+\+\+\n(?:(?!\+\+\+\n)[^\n]*\n)*?(?!(?:title|author|draft|goodreads_url|goodreads_book_id|isbn|image|category|order|description) *=)[A-Za-z_][\w-]* *='
+        language: pygrep
+        args: [--multiline]
+        files: ^blog/content/reading/(?!_index\.md$).+\.md$
+      - id: front-matter-reading-index
+        name: Reading index front matter is title only
+        entry: '\A\+\+\+\n(?:(?!\+\+\+\n)[^\n]*\n)*?(?!title *=)[A-Za-z_][\w-]* *='
+        language: pygrep
+        args: [--multiline]
+        files: ^blog/content/reading/_index\.md$
+      - id: scss-raw-media
+        name: Component SCSS has no raw @media
+        entry: '@media'
+        language: pygrep
+        files: ^blog/themes/template/assets/css/_(?!config\.scss$).+\.scss$
+      - id: scss-derived-colors
+        name: Component SCSS has no lighten or darken
+        entry: '\b(lighten|darken)\('
+        language: pygrep
+        files: ^blog/themes/template/assets/css/_(?!config\.scss$).+\.scss$
+      - id: js-markup-strings
+        name: main.js does not write markup strings
+        entry: '\.(inner|outer)HTML\s*=|insertAdjacentHTML|document\.write'
+        language: pygrep
+        files: ^blog/themes/template/assets/js/main\.js$
+      - id: commit-subject-length
+        name: Commit subject is under 50 chars
+        entry: '\A(?!Merge |fixup! |squash! |amend! )[^\n]{50,}'
+        language: pygrep
+        args: [--multiline]
+        stages: [commit-msg]
+      - id: commit-subject-period
+        name: Commit subject has no trailing period
+        entry: '\A[^\n]*\.(?:\n|\Z)'
+        language: pygrep
+        args: [--multiline]
+        stages: [commit-msg]
       - id: e2e
         name: E2E tests
         entry: make test-e2e

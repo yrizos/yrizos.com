@@ -30,6 +30,6 @@ type: imperative subject under 50 chars
 - Add another bullet when needed.
 ```
 
-- Types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore`, `ci`, `build`. Pick the one matching the primary change.
-- Lowercase after the colon, imperative mood, no trailing period.
+- Types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore`, `ci`, `build`, `revert`. Pick the one matching the primary change.
+- Lowercase after the colon, imperative mood.
 - The body is always present and describes the functional change, not which files changed. "Add password validation" is right, "Update user controller" is wrong.
