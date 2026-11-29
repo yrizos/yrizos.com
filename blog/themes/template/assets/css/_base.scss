@@ -12,6 +12,7 @@ $base-page-bg: $color-paper;
 
 // Spacing
 $base-skip-padding: $space-small $space-normal;
+$base-anchor-gap: $space-small;
 
 // Sizes
 $base-outline-width: $border-width-medium;
@@ -33,6 +34,10 @@ html {
   scrollbar-gutter: stable;
   background: $base-page-bg;
   font-size: $font-size-root-mobile;
+
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
 
   @include breakpoint('tablet') {
     font-size: $font-size-root;
@@ -150,4 +155,23 @@ p {
 
 a.label {
   color: $base-link;
+}
+
+.label-anchor {
+  margin-left: $base-anchor-gap;
+  color: $base-link;
+
+  &:hover {
+    color: $base-link-hover;
+    text-decoration: none;
+  }
+
+  @media (hover: hover) {
+    opacity: 0;
+
+    .label:hover &,
+    &:focus-visible {
+      opacity: 1;
+    }
+  }
 }
