@@ -34,7 +34,7 @@ Renders the JSON-LD structured data: WebSite on the home page, BlogPosting on ar
   "publisher": {
     "@type": "Person",
     "name": {{ site.Title }}
-  }{{- $description := .Params.description | default .Params.summary | default .Summary | default "" -}}{{ if $description }},
+  }{{- $description := .Params.meta_description | default .Params.description | default .Params.summary | default .Summary | default "" -}}{{ if $description }},
   "description": {{ (strings.TrimSpace (truncate 160 (plainify $description | htmlUnescape))) }}{{ end }}{{- with .Params.image }},
   "image": {{ . | absURL }}{{ end }}{{- with .Params.tags }},
   "keywords": {{ . }}{{ end }},

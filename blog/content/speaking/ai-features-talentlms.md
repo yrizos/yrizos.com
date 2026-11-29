@@ -14,8 +14,7 @@ slide_count: 13
 
 image: "images/speaking/ai-features-talentlms-jun2025/slide-01.png"
 
-description: |
-  Practical lessons from building AI features at scale for TalentLMS, presented at the inaugural Mindstone Athens Practical AI Meetup. Why production AI is 95% engineering: architecture, team structure, prompts as code, and designing for failure from day one.
+description: "Getting an LLM to give decent answers is the easy part. A full house at Epignosis HQ heard about everything between that and serving 25 million TalentLMS users, at the first Mindstone Athens Practical AI Meetup."
 tags: ["talk", "ai", "software-engineering", "engineering-leadership"]
 ---
 

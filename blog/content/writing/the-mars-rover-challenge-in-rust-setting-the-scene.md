@@ -4,6 +4,7 @@ date = "2024-11-18T11:52:03+00:00"
 draft = false
 type = "posts"
 canonical_url = "https://dev.to/yrizos/the-mars-rover-challenge-in-rust-setting-the-scene-49l8"
+description = "The Mars Rover kata, with its rovers, plateau and string of L, R and M commands, makes a good first project for learning Rust."
 tags = ["rust", "beginners", "kata"]
 series_title = "The Mars Rover Technical Challenge in Rust"
 series_order = 1

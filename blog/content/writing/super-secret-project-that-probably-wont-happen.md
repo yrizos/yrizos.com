@@ -6,6 +6,7 @@ type = "posts"
 canonical_url = "https://blog.talentlms.io/posts/super-secret-project-that-probably-wont-happen/"
 image = "images/writing/super-secret-project-that-probably-wont-happen.png"
 imageAlt = "Abstract painted composition showing transformation from uncertainty to structure. Fragmented organic forms on the left transition through a gestural path or bridge to organized geometric shapes on the right. Muted earth tones with visible brushwork and paint texture throughout. Fine art aesthetic with generous negative space."
+description = "The meeting invite was honest about the odds: a super secret project that probably would not happen. Twenty-five mentorship pairs later, it is the most durable thing I have built at Epignosis."
 tags = ["mentorship", "engineering-leadership", "engineering-management"]
 +++
 

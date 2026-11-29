@@ -4,6 +4,7 @@ date = "2024-11-18T11:52:37+00:00"
 draft = false
 type = "posts"
 canonical_url = "https://dev.to/yrizos/the-mars-rover-challenge-in-rust-lets-get-moving-3a32"
+description = "The Mars Rover kata in Rust starts working with a Direction enum, a Rover that turns and moves, and a Plateau to stop it wandering off into space."
 tags = ["rust", "beginners", "kata"]
 series_title = "The Mars Rover Technical Challenge in Rust"
 series_order = 2

@@ -4,6 +4,7 @@ date = "2024-11-18T11:59:45+00:00"
 draft = false
 type = "posts"
 canonical_url = "https://dev.to/yrizos/the-mars-rover-challenge-in-rust-houston-do-you-copy-334o"
+description = "Parsing input, moving several rovers and writing an integration test finally get the Mars Rover kata in Rust reporting back to Mission Control."
 tags = ["rust", "beginners", "kata"]
 series_title = "The Mars Rover Technical Challenge in Rust"
 series_order = 3

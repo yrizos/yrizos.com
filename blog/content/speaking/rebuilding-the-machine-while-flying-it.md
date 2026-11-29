@@ -14,8 +14,7 @@ slide_count: 15
 
 image: "images/speaking/how-we-rebuilt-the-machine-while-flying-it/slide-01.png"
 
-description: |
-  How do you modernize a platform when 20 million people depend on it not breaking? Five years of rebuilding TalentLMS's interface and infrastructure while the product kept growing. The stories behind treating every small dysfunction as something fixable, and why multi-year projects fail when teams stop asking "How do we fix this?"
+description: "Rebuilding TalentLMS for five years while 20 million people kept using it left me with plenty of stories, and Open Conf 2025 at the Dais Events Center got the best of them."
 tags:
   [
     "talk",

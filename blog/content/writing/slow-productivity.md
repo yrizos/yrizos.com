@@ -6,6 +6,7 @@ type = "posts"
 canonical_url = "https://medium.com/@yrizos/slow-productivity-cb1692ea33eb"
 image = "images/writing/slow-productivity.png"
 imageAlt = "Abstract painting showing a clock or hourglass with reversed time flow. Thick, gestural brushstrokes in muted earth tones create a timepiece where hands move counterclockwise or sand flows upward, representing deliberate resistance to conventional productivity and the choice of slower, more intentional work."
+description = "Cal Newport's case against pseudo-productivity is appealing, but Slow Productivity leans on Jane Austen and Benjamin Franklin and offers little to act on."
 tags = ["cal-newport", "book-review", "work-life-balance", "productivity", "burnout"]
 +++
 

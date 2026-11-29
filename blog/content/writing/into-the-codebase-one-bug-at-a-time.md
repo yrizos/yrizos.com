@@ -6,6 +6,7 @@ type = "posts"
 canonical_url = "https://medium.com/@yrizos/into-the-codebase-one-bug-at-a-time-1bc991ce9a07"
 image = "images/writing/into-the-codebase-one-bug-at-a-time.png"
 imageAlt = "Abstract painted representation of a very small golden idol on a weathered stone pedestal in a desolate ancient temple chamber being reclaimed by forest vegetation, rendered in muted earth tones with heavy brushwork and paint texture, positioned centrally with crumbling temple architecture in the background."
+description = "The team thought I was insane when I stopped feature work for a whole sprint to fix bugs. It turned out the bugs knew things the documentation did not."
 tags = ["engineering-management", "software-engineering", "engineering-leadership", "technical-debt"]
 +++
 

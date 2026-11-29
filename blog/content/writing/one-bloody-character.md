@@ -6,6 +6,7 @@ type = "posts"
 canonical_url = "https://medium.com/@yrizos/one-bloody-character-9d3d3ad45861"
 image = "images/writing/one-bloody-character.png"
 imageAlt = "Abstract painted figure, arms raised in fury, facing empty space. The target is gone. The energy has nowhere to go."
+description = "The AI tool found a one-character sign flip in minutes, and I was furious for the rest of the evening anyway."
 tags = ["software-development", "personal-growth", "artificial-intelligence", "future-of-work"]
 +++
 

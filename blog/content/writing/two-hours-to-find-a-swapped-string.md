@@ -4,6 +4,7 @@ date = "2025-11-14T02:16:25+00:00"
 draft = false
 type = "posts"
 canonical_url = "https://dev.to/yrizos/two-hours-to-find-a-swapped-string-4jba"
+description = "Two hours of hunting ended with a store code passed where an ERP code belonged. Both were plain strings, so the compiler had nothing to say."
 tags = ["ddd", "valueobject", "types"]
 +++
 

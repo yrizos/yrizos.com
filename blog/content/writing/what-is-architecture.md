@@ -6,6 +6,7 @@ type = "posts"
 canonical_url = "https://blog.talentlms.io/posts/what-is-architecture/"
 image = "images/writing/what-is-architecture.png"
 imageAlt = "A fork in the road: one path splitting into six branches, representing optionality and the capacity to choose direction."
+description = "A young engineer asked me what architecture is, and I answered badly enough to earn a polite nod. I have been working on a better answer since."
 tags = ["software-architecture"]
 +++
 

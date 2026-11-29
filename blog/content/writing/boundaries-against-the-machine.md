@@ -6,6 +6,7 @@ type = "posts"
 canonical_url = "https://blog.talentlms.io/posts/boundaries-against-the-machine/"
 image = "images/writing/boundaries-against-the-machine.png"
 imageAlt = "Two abstract painted figures seated at a desk studying multiple maps with boundaries and routes on a warm background"
+description = "Domain-Driven Design was supposed to help our engineers and product people speak the same language. It also turned out to be what helps AI find its way around a twelve-year-old TalentLMS codebase."
 tags = ["legacy-systems", "software-architecture", "domain-driven-design"]
 +++
 

@@ -15,6 +15,7 @@ slides_dir: "speaking/breaking-down-the-monolith-devoxx-greece-may2023"
 slide_count: 10
 
 image: "images/speaking/breaking-down-the-monolith-devoxx-greece-may2023/slide-01.png"
+description: "Vassilis Poursalidis and I brought our TalentLMS modernization story to Devoxx Greece 2023, a packed room at the Athens Megaron International Conference Center, and argued it was as much about teams as code."
 tags:
   ["talk", "software-engineering", "engineering-leadership", "technical-debt"]
 ---

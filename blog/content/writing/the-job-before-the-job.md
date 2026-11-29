@@ -6,6 +6,7 @@ type = "posts"
 canonical_url = "https://blog.talentlms.io/posts/the-job-before-the-job/"
 image = "images/writing/the-job-before-the-job.png"
 imageAlt = "Painterly planning wall covered with layered papers, loose diagrams, connecting lines, and sticky notes."
+description = "A tech lead told me nobody warns you that writing code stops being the job, or that you will miss it. Tech Lead School was our attempt to give engineers somewhere to practice before a team depends on them."
 tags = ["engineering-leadership", "engineering-management", "professional-development"]
 +++
 

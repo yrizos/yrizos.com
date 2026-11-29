@@ -6,6 +6,7 @@ type = "posts"
 canonical_url = "https://medium.com/@yrizos/the-end-of-coding-as-we-know-it-f5446f6c7806"
 image = "images/writing/the-end-of-coding-as-we-know-it.png"
 imageAlt = "Abstract painting showing a classical portrait transforming into cubist abstract art. Thick, gestural brushstrokes in muted earth tones create a metamorphosis from realistic representation to geometric abstraction, representing how photography pushed painting toward new creative directions."
+description = "Painters feared photography would end their craft, and then it pushed them toward Impressionism. Generative AI may be doing the same to developers."
 tags = ["software-development", "future-of-work", "ai"]
 +++
 

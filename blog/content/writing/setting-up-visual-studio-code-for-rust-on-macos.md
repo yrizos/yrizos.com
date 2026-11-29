@@ -4,6 +4,7 @@ date = "2024-11-17T11:50:12+00:00"
 draft = false
 type = "posts"
 canonical_url = "https://dev.to/yrizos/setting-up-visual-studio-code-for-rust-on-macos-95k"
+description = "Rust Analyzer, format on save and a Hello World project are enough to get Visual Studio Code ready for Rust on macOS."
 tags = ["rust", "vscode", "beginners"]
 series_title = "Rust on macOS"
 series_order = 2

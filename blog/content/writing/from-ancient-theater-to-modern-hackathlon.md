@@ -6,6 +6,7 @@ type = "posts"
 canonical_url = "https://www.starttech.vc/blog/2025/from-ancient-theater-to-modern-hackathlon/"
 image = "images/writing/from-ancient-theater-to-modern-hackathlon.png"
 imageAlt = "Abstract painted composition showing a bustling hackathon scene with teams working on laptops, surrounded by robotics displays. Heavy brushstrokes and textured paint create abstract forms suggesting collaborative work, technical discussion, and innovation in a convention center setting. Muted earth tones with expressive paint application."
+description = "A chance meeting in a parking lot at Epidaurus ended with three days mentoring at a Thessaloniki hackathon, where first-timers vibe-coded an app to help blind people apply makeup."
 tags = ["accessibility", "mentoring", "hackathons"]
 +++
 

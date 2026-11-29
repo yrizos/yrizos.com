@@ -6,6 +6,7 @@ type = "posts"
 canonical_url = "https://medium.com/@yrizos/learning-to-ride-learning-to-lead-eb6b102bf023"
 image = "images/writing/learning-to-ride-learning-to-lead.png"
 imageAlt = "Abstract painted illustration of a blonde 4-year-old girl on a pink bicycle pedaling left, with an anthropomorphic bear running behind her with arms outstretched in a protective stance, set in a park with pine trees and trails, rendered in muted earth tones with heavy brushstrokes and paint texture."
+description = "I ran behind my daughter's bike at Attika Grove while she learned to pedal, never holding on. I am still not sure I got the distance right."
 tags = ["parenting", "leadership", "personal-growth"]
 +++
 

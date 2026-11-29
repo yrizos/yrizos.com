@@ -6,6 +6,7 @@ type = "posts"
 canonical_url = "https://medium.com/@yrizos/the-fastest-engineer-in-the-room-44168a7570b8"
 image = "images/writing/the-fastest-engineer-in-the-room.png"
 imageAlt = "A large tornado tears through the centre of the scene, scattering debris in every direction. In the foreground, a group of people stand facing the tornado with their arms raised in celebration. One of them holds a trophy above their head. They are cheering the destruction on."
+description = "I was once asked, politely, to slow down, and years later John Ousterhout gave me a name for what I had been: a tactical tornado. AI is making that role easier for everyone to play."
 tags = ["engineering-leadership", "software-design", "software-architecture", "technical-debt"]
 +++
 

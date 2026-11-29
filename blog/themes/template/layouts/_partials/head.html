@@ -25,7 +25,7 @@ Renders the contents of <head>: metadata, social tags, structured data, fonts, s
   {{- if .IsHome }}
     {{- $description = site.Params.description | default site.Title -}}
   {{- else }}
-    {{- $rawDescription := .Params.description | default .Params.summary | default .Summary | default .Content -}}
+    {{- $rawDescription := .Params.meta_description | default .Params.description | default .Params.summary | default .Summary | default .Content -}}
     {{- if and .IsSection (not $rawDescription) }}
       {{- if eq .Section "writing" }}
         {{- $rawDescription = "Articles about building systems meant to last, software architecture, engineering leadership, and the decisions that matter when building for the long term." -}}

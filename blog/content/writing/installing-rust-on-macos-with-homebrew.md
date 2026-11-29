@@ -4,6 +4,7 @@ date = "2024-11-17T09:28:59+00:00"
 draft = false
 type = "posts"
 canonical_url = "https://dev.to/yrizos/installing-rust-on-macos-with-homebrew-51fk"
+description = "Rust and Cargo on macOS through Homebrew rather than rustup: how to install them, check they work, and keep them updated."
 tags = ["rust", "homebrew", "beginners"]
 series_title = "Rust on macOS"
 series_order = 1

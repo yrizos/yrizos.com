@@ -6,6 +6,7 @@ type = "posts"
 canonical_url = "https://medium.com/@yrizos/blood-sweat-and-pixels-250bcb7f9ff7"
 image = "images/writing/blood-sweat-and-pixels.png"
 imageAlt = "Abstract painting showing a game controller transforming into construction tools. Thick, gestural brushstrokes in muted earth tones create the metamorphosis from gaming interface to hammer and wrench, representing the creative construction of video games."
+description = "Jason Schreier's reporting on Stardew Valley, Dragon Age: Inquisition and Destiny shows how games actually get made, and what crunch costs the people making them."
 tags = ["book-review", "creative-process", "gaming", "jason-schreier", "game-development"]
 +++
 

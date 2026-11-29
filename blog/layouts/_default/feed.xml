@@ -26,7 +26,7 @@
       <category>{{ . | htmlEscape }}</category>
       {{- end }}
       {{- end }}
-      {{- $summary := or .Summary (.Plain | truncate 200) -}}
+      {{- $summary := or .Params.description .Summary (.Plain | truncate 200) -}}
       <description>{{ printf "<![CDATA[%s]]>" $summary | safeHTML }}</description>
       <content:encoded>{{ printf "<![CDATA[%s]]>" .Content | safeHTML }}</content:encoded>
       {{- with .Params.image }}

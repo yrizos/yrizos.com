@@ -6,6 +6,7 @@ type = "posts"
 canonical_url = "https://medium.com/@yrizos/from-sentience-to-performance-8abe14219cc0"
 image = "images/writing/from-sentience-to-performance.png"
 imageAlt = "Abstract painted figure transitioning from human-like form seeking recognition on the left to geometric performance-focused forms on the right. Represents the shift from questions of AI consciousness and personhood to performance metrics and tools."
+description = "Data spent seven seasons wanting to be human. The AI we actually built never asked for anything, which says something about what we chose to measure."
 tags = ["star-trek", "artificial-intelligence"]
 +++
 

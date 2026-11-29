@@ -6,6 +6,7 @@ type = "posts"
 canonical_url = "https://medium.com/@yrizos/turn-the-ship-around-af66e0df88df"
 image = "images/writing/turn-the-ship-around.png"
 imageAlt = "A single submarine floats alone in open, dark water."
+description = "David Marquet took over the Pacific fleet's worst submarine without having trained on it, so he gave the crew the decisions. Turn the Ship Around holds up for engineering leaders in some places and not in others."
 tags = ["david-marquet", "engineering-leadership", "engineering-management", "book-review"]
 +++
 

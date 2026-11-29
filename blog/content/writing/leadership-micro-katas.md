@@ -4,6 +4,7 @@ date = "2026-04-27T01:18:18+00:00"
 draft = false
 type = "posts"
 canonical_url = "https://dev.to/yrizos/leadership-micro-katas-363f"
+description = "A throwaway line over beers, after I broke production twenty years ago, turned into a habit and eventually into nine ten-minute katas for engineers heading toward tech lead roles."
 tags = ["leadership", "learning", "discuss"]
 +++
 

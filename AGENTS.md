@@ -51,8 +51,8 @@ Run a target only when the user asked for it or Verification requires it.
 
 One format per section, only the fields listed. Never mix TOML and YAML in a section. Never invent a field.
 
-- `blog/content/writing/*.md`: TOML. Required: `title`, `date`, `draft`, `type="posts"`, `canonical_url`, `image`, `imageAlt`, `tags[]`. Optional: `series_title`, `series_order`.
-- `blog/content/speaking/*.md`: YAML. Required: `title`, `subtitle`, `date`, `draft`, `type="talk"`, `event`, `event_url`, `venue`, `slides_pdf`, `slides_dir`, `slide_count`, `image`, `tags`. Optional: `co_presenter`, `description`. `slides_pdf` must already exist under `blog/static/slides/`.
+- `blog/content/writing/*.md`: TOML. Required: `title`, `date`, `draft`, `type="posts"`, `canonical_url`, `image`, `imageAlt`, `tags[]`. Optional: `series_title`, `series_order`, `description`, `meta_description`.
+- `blog/content/speaking/*.md`: YAML. Required: `title`, `subtitle`, `date`, `draft`, `type="talk"`, `event`, `event_url`, `venue`, `slides_pdf`, `slides_dir`, `slide_count`, `image`, `tags`. Optional: `co_presenter`, `description`, `meta_description`. `slides_pdf` must already exist under `blog/static/slides/`.
 - `blog/content/reading/*.md` (not `_index.md`): TOML. Required: `title`, `author`, `draft`, `goodreads_url`, `goodreads_book_id`, `isbn`, `image`, `category`, `order`. Optional: `description`.
 - `blog/content/reading/_index.md`: `title` only.
 
