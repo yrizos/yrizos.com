@@ -121,6 +121,14 @@ test-e2e: docker-check $(E2E_STAMP) ## Run e2e tests against a production build
 fix: docker-check ## Run all pre-commit hooks, applying every autofix
 	pre-commit run --all-files
 
+.PHONY: hooks-install
+hooks-install: ## Install the pre-commit hooks
+	pre-commit install
+
+.PHONY: hooks-uninstall
+hooks-uninstall: ## Uninstall the pre-commit hooks
+	pre-commit uninstall
+
 # Docker images
 .PHONY: build-hugo-image
 build-hugo-image: docker-check ## Pull the Hugo Docker image
