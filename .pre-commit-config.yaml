@@ -49,6 +49,18 @@ repos:
         language: system
         files: ^(blog/|Makefile$)
         pass_filenames: false
+      - id: book-goodreads-url
+        name: Books need goodreads_url
+        entry: '\A(?!.*^goodreads_url = ".+")'
+        language: pygrep
+        args: [--multiline]
+        files: ^blog/content/reading/(?!_index\.md$).+\.md$
+      - id: book-image
+        name: Books need image
+        entry: '\A(?!.*^image = ".+")'
+        language: pygrep
+        args: [--multiline]
+        files: ^blog/content/reading/(?!_index\.md$).+\.md$
       - id: e2e
         name: E2E tests
         entry: make e2e
