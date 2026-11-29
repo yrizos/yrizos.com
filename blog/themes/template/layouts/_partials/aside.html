@@ -20,9 +20,6 @@ Renders the aside: projects and elsewhere links.
       {{- range partial "social-links.html" }}
       <li><a href="{{ .url }}" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">{{ .name }}</a></li>
       {{- end }}
-      {{- with site.Home.OutputFormats.Get "Feed" }}
-      <li><a href="{{ .RelPermalink }}">RSS feed</a></li>
-      {{- end }}
     </ul>
   </section>
 </div>

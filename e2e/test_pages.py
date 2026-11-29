@@ -103,7 +103,6 @@ def test_aside_comes_after_main_with_projects_and_elsewhere(page, path):
         "GitHub",
         "Medium",
         "Goodreads",
-        "RSS feed",
     ]
     external = aside.locator('a[href^="https://"]')
     for i in range(external.count()):
