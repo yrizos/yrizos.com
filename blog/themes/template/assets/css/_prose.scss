@@ -30,6 +30,7 @@ $prose-focus-offset: $border-width-medium;
 
 // Typography
 $prose-font-size: $font-size-large;
+$prose-h2-font-size: $font-size-heading;
 $prose-line-height: $line-height-prose;
 $prose-heading-line-height: $line-height-heading;
 $prose-weight-strong: $font-weight-strong;
@@ -52,6 +53,10 @@ $prose-weight-strong: $font-weight-strong;
     font-size: $prose-font-size;
     font-weight: $prose-weight-strong;
     line-height: $prose-heading-line-height;
+  }
+
+  h2 {
+    font-size: $prose-h2-font-size;
   }
 
   a {
