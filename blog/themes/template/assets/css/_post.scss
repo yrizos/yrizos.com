@@ -7,7 +7,11 @@ $post-cover-bg: $color-stone;
 $post-footer-eyebrow-color: $color-stone-dark;
 
 // Spacing
-$post-cover-margin: $space-extra-large 0;
+// On mobile the cover cancels the side padding of the main column so it reaches both screen edges.
+$post-cover-bleed-left: calc(-1 * #{$space-safe-left});
+$post-cover-bleed-right: calc(-1 * #{$space-safe-right});
+$post-cover-margin-mobile: $space-comfortable $post-cover-bleed-right $space-comfortable $post-cover-bleed-left;
+$post-cover-margin-tablet: $space-extra-large $space-none;
 $post-footer-margin-top: $space-giant;
 $post-footer-gap: $space-extra-small;
 // The footer flex gap already adds $post-footer-gap, so only the rest is added below the line.
@@ -30,8 +34,12 @@ $post-footer-font-size: $font-size-base;
 }
 
 .post-cover {
-  margin: $post-cover-margin;
+  margin: $post-cover-margin-mobile;
   background-color: $post-cover-bg;
+
+  @include breakpoint('tablet') {
+    margin: $post-cover-margin-tablet;
+  }
 
   picture {
     display: block;
