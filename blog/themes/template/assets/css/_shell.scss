@@ -9,7 +9,7 @@ $shell-text: $color-ink;
 $shell-link: $color-link;
 $shell-link-hover: $color-link-hover;
 $shell-motto-color: $color-ink;
-$shell-motto-divider-color: $color-stone-dark;
+$shell-motto-divider-color: $color-stone-mid;
 
 // Spacing
 $shell-band-padding-left: unquote("max(#{$space-roomy}, env(safe-area-inset-left))");
@@ -42,8 +42,6 @@ $shell-content-max-width: $layout-content-max-width;
 $shell-underline-thickness: $link-underline-thickness-current;
 $shell-underline-offset: $link-underline-offset-current;
 $shell-hover-underline-offset: $link-underline-offset;
-$shell-motto-divider-width: $border-width-thin;
-$shell-motto-divider-height: $size-motto-divider-height;
 $shell-column-left: $layout-column-left;
 $shell-column-right: $layout-column-right;
 $shell-aside-column-min: $layout-aside-column-min;
@@ -149,11 +147,8 @@ $shell-motto-line-height: $line-height-motto;
 }
 
 .site-motto-divider {
-  display: inline-block;
-  width: $shell-motto-divider-width;
-  height: $shell-motto-divider-height;
   margin: $shell-motto-divider-margin;
-  background: $shell-motto-divider-color;
+  color: $shell-motto-divider-color;
 }
 
 .menu {

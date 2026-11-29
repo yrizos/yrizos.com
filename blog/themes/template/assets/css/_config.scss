@@ -7,6 +7,7 @@
   --color-paper: #FFFFFF;
   --color-stone: #E5E1DB;
   --color-stone-deep: #D9D4CC;
+  --color-stone-mid: #B5B0AA;
   --color-stone-dark: #918D89;
   --color-ink: #211E1C;
   --color-muted: #5F5952;
@@ -20,6 +21,7 @@
 $color-paper: var(--color-paper);
 $color-stone: var(--color-stone);
 $color-stone-deep: var(--color-stone-deep);
+$color-stone-mid: var(--color-stone-mid);
 $color-stone-dark: var(--color-stone-dark);
 $color-ink: var(--color-ink);
 $color-muted: var(--color-muted);
@@ -123,7 +125,6 @@ $font-weight-strong: 600;
 $line-height-title: 1.2;
 $line-height-name: 1.3;
 $line-height-motto: 1.4;
-$size-motto-divider-height: 0.7em;
 $line-height-heading: 1.35;
 $line-height-code: 1.5;
 $line-height-lede: 1.55;
