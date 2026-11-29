@@ -76,7 +76,7 @@ The filesystem is the source of truth, not the chat history.
 
 ### Python scripts and tests
 
-- Run `make test` after any change touching `scripts/` and before declaring that work complete, to confirm nothing broke.
+- Run `make test-scripts` after any change touching `scripts/` and before declaring that work complete, to confirm nothing broke.
 - Every new function or behavior change in `scripts/` needs a corresponding new or updated test in `tests/`.
 - Tests must never make real network/API calls (Medium, Dev.to, or any HTTP request) — mock them (e.g. `monkeypatch`, fakes/stubs), so the suite is deterministic and offline.
 

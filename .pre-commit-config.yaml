@@ -63,7 +63,7 @@ repos:
         files: ^blog/content/reading/(?!_index\.md$).+\.md$
       - id: e2e
         name: E2E tests
-        entry: make e2e
+        entry: make test-e2e
         language: system
         pass_filenames: false
         always_run: true

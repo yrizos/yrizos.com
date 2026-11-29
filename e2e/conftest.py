@@ -15,7 +15,7 @@ class _QuietHandler(http.server.SimpleHTTPRequestHandler):
 @pytest.fixture(scope="session", autouse=True)
 def server():
     """Serve the built site on the port its baseURL was built for."""
-    assert sitefiles.SITE.is_dir(), f"built site not found at {sitefiles.SITE}, run make e2e"
+    assert sitefiles.SITE.is_dir(), f"built site not found at {sitefiles.SITE}, run make test-e2e"
     handler = functools.partial(_QuietHandler, directory=str(sitefiles.SITE))
     httpd = http.server.ThreadingHTTPServer(("127.0.0.1", 8000), handler)
     threading.Thread(target=httpd.serve_forever, daemon=True).start()

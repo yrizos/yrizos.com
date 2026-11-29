@@ -61,9 +61,6 @@ Visit `http://localhost:1313/` to browse the site with live reload.
 
 Other serve options:
 
-- `make serve-future` - Include future-dated posts
-- `make serve-prod` - Production-like server (no drafts)
-- `make serve-clean` - Server without drafts
 - `PORT=8080 make serve` - Use custom port
 
 ### Building
@@ -77,7 +74,7 @@ make build
 Build for production:
 
 ```bash
-make build-prod
+make build ENV=production
 ```
 
 Static site output goes to `blog/public/`.
@@ -102,7 +99,7 @@ This installs checks for staged files, Conventional Commit messages, and the end
 
 The file checks include whitespace, line endings, conflict markers and case conflicts, YAML and TOML validation, large-file checks, private key detection, Gitleaks secret scanning, Ruff for Python scripts, and actionlint for GitHub Actions workflows. A Hugo build runs when files under `blog/` change, and book files must have `goodreads_url` and `image`.
 
-`pre-commit run --all-files` only covers the commit stage. The end-to-end tests run on push, or on demand with `make e2e`.
+`pre-commit run --all-files` only covers the commit stage. The end-to-end tests run on push, or on demand with `make test-e2e`.
 
 Run the checks on staged files manually:
 
@@ -153,7 +150,7 @@ make pdf-to-images PDF=path/to/presentation.pdf
 Run the Python test suite (also in Docker, dependencies included):
 
 ```bash
-make test
+make test-scripts
 ```
 
 ## Deployment
