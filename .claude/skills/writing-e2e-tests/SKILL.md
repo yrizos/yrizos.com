@@ -10,14 +10,14 @@ Playwright for Python with pytest. The suite runs against a production Hugo buil
 ## Files
 
 - `conftest.py`: serves the built site and defines the `page` fixture.
-- `sitefiles.py`: shared helpers `PATHS`, `POSTS`, `TALKS`, `TAG_TERMS`, `SITE`, `visit(page, path)` and `html_of(path)`.
+- `sitefiles.py`: shared helpers `PATHS`, `POSTS`, `TALKS`, `SITE`, `visit(page, path)` and `html_of(path)`.
 - `test_pages.py`: content pages. `test_layout.py`: layout and design rules. `test_js.py`: `main.js` behavior. `test_crawl.py`: every sitemap page.
 
 ## Rules
 
 - Take the `page` fixture. It is offline and fails the test on any local console error, uncaught exception, HTTP status of 400 or more, or failed request.
 - Open pages with `visit(page, path)`, which asserts a 200 response.
-- Derive lists of posts, talks and tags from `sitefiles` so new content is covered. Never hardcode their paths.
+- Derive lists of posts and talks from `sitefiles` so new content is covered. Never hardcode their paths.
 - Parametrize one check over many paths.
 - Read built HTML and CSS without a browser through `html_of(path)` and `SITE`. Use the browser only for behavior and layout.
 - Use `expect` from `playwright.sync_api` for assertions that must wait.

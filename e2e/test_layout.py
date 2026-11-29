@@ -4,12 +4,13 @@ import re
 
 import pytest
 
-from sitefiles import POSTS, SITE, TALKS, html_of, visit
+from sitefiles import PATHS, POSTS, SITE, TALKS, html_of, visit
 
 WIDTHS = [1440, 1200, 1199, 1024, 834, 768, 767, 390, 320]
 IMAGE_POST = next((p for p in POSTS if "post-cover-img" in html_of(p)), POSTS[0])
 CODE_POST = next((p for p in POSTS if "<pre" in html_of(p)), POSTS[0])
-PAGES = ["/", "/writing/", IMAGE_POST, CODE_POST, TALKS[0], "/reading/", "/about/"]
+TABLE_POST = next((p for p in POSTS if "table-scroll" in html_of(p)), POSTS[0])
+PAGES = ["/", "/writing/", IMAGE_POST, CODE_POST, TABLE_POST, TALKS[0], "/reading/", "/about/"]
 TOKENS = {"#FFFFFF", "#E5E1DB", "#D9D4CC", "#B5B0AA", "#918D89", "#211E1C", "#5F5952", "#6E1F27", "#4A1219"}
 
 
@@ -61,6 +62,14 @@ def test_skip_link_is_first_focus_stop(page):
     assert box["x"] >= 0 and box["y"] >= 0
 
 
+def test_skip_link_moves_focus_to_main(page):
+    visit(page, "/")
+    page.keyboard.press("Tab")
+    page.keyboard.press("Enter")
+
+    assert page.evaluate("document.activeElement.id") == "main"
+
+
 def test_stylesheet_follows_the_spec():
     css = _css()
 
@@ -73,7 +82,7 @@ def test_stylesheet_follows_the_spec():
     assert all(re.search(r"source (sans 3|code pro)|var\(--font-(text|mono)\)|inherit", f, re.I) for f in families)
 
 
-@pytest.mark.parametrize("path", ["/", "/writing/", POSTS[0], TALKS[0], "/reading/", "/about/"])
+@pytest.mark.parametrize("path", PATHS)
 def test_markup_has_no_rules_or_arrows(path):
     html = html_of(path)
 

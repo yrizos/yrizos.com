@@ -1,0 +1,10 @@
+{{- with resources.Get .Destination -}}
+  {{- $webp := .Resize (printf "%dx webp" .Width) -}}
+<picture>
+  <source srcset="{{ $webp.RelPermalink }}" type="image/webp">
+  <img src="{{ .RelPermalink }}" alt="{{ $.PlainText }}"{{ with $.Title }} title="{{ . }}"{{ end }} width="{{ .Width }}" height="{{ .Height }}" loading="lazy">
+</picture>
+{{- else -}}
+<img src="{{ .Destination | safeURL }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }}>
+{{- end -}}
+{{- /* No trailing newline: the image renders inline. */ -}}

@@ -48,7 +48,7 @@ Before building anything, I needed a map.
 
 The five interviews produced one, and it lined up closely with the formal role definition we already had. Together they named six areas of responsibility that a tech lead has to operate across at the same time.
 
-![Six equal hexagonal panels form a ring around an empty center, showing the six core responsibility areas of a Tech Lead: Technical Leadership, Team Support, Delivery Ownership, Strategic Involvement, Reliability, and Cross-functional Coordination.](https://cdn-images-1.medium.com/max/900/0*TH6GDYjAcgHzaM5s.png)
+![Six equal hexagonal panels form a ring around an empty center, showing the six core responsibility areas of a Tech Lead: Technical Leadership, Team Support, Delivery Ownership, Strategic Involvement, Reliability, and Cross-functional Coordination.](/images/writing/the-job-before-the-job-tech-lead-areas.png)
 
 The breadth is the whole point. A senior engineer can afford to go deep in one or two of these areas. A tech lead does not get that luxury. Technical Leadership, Team Support, Delivery Ownership, Strategic Involvement, Reliability, and Cross-functional Coordination all land in the same week, and that breadth is exactly what nobody practices before stepping into the role.
 

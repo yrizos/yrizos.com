@@ -33,7 +33,7 @@ Renders the contents of <head>: metadata, social tags, structured data, fonts, s
         {{- $rawDescription = "Books I'm currently reading and my favorite reads." -}}
       {{- end }}
     {{- end }}
-    {{- $description = strings.TrimSpace (truncate 160 (plainify $rawDescription | htmlUnescape)) -}}
+    {{- $description = strings.TrimSpace (truncate 158 (plainify $rawDescription | htmlUnescape) | htmlUnescape) -}}
   {{- end }}
   {{- if $description }}
 <meta name="description" content="{{ $description }}">

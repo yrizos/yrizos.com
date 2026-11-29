@@ -1,5 +1,6 @@
 """Structure checks per page type. Content is discovered from the build, never hardcoded."""
 
+import json
 import re
 import tomllib
 import xml.etree.ElementTree as ET
@@ -11,7 +12,7 @@ from urllib.parse import urlparse
 import pytest
 from playwright.sync_api import expect
 
-from sitefiles import BASE, CONTENT, PATHS, POSTS, SITE, TAG_TERMS, TALKS, visit
+from sitefiles import BASE, CONTENT, PATHS, POSTS, SITE, TALKS, html_of, visit
 
 CANONICAL_TEXT = {
     "dev.to": "dev.to/yrizos",
@@ -36,6 +37,20 @@ def _hrefs(locator) -> list[str]:
 
 def _site_title(page) -> str:
     return page.locator(".site-name").inner_text().strip()
+
+
+def _json_ld(path: str) -> dict[str, dict]:
+    """The JSON-LD objects of a built page, keyed by @type."""
+    blocks = re.findall(r'<script type="?application/ld\+json"?>(.*?)</script>', html_of(path), re.S)
+    return {data["@type"]: data for data in map(json.loads, blocks)}
+
+
+def _check_article_json_ld(page, path: str, title: str, date_selector: str) -> None:
+    article = _json_ld(path)["BlogPosting"]
+    assert article["headline"] == title
+    assert article["url"] == page.url
+    published = page.locator(date_selector).get_attribute("datetime")
+    assert datetime.fromisoformat(article["datePublished"]) == datetime.fromisoformat(published)
 
 
 # Layout shared by every page
@@ -127,6 +142,11 @@ def test_home(page):
     feed = page.locator('link[rel="alternate"][type="application/rss+xml"]')
     assert feed.get_attribute("href") == f"{BASE}/feed.xml"
 
+    structured = _json_ld("/")
+    assert structured["WebSite"]["url"] == f"{BASE}/"
+    assert structured["Person"]["name"] == _site_title(page)
+    assert structured["Person"]["sameAs"]
+
 
 # Lists
 
@@ -174,11 +194,21 @@ def test_post(page, path):
     assert license_link.get_attribute("href") == CC_BY
     assert license_link.inner_text().strip() == "CC BY 4.0"
 
+    assert page.locator("header.post-header a.label").get_attribute("href") == "/writing/"
+
     cover = page.locator("img.post-cover-img")
     if cover.count():
         assert cover.get_attribute("alt")
 
+    external = page.locator('.post-content a[href^="http"]:not([href^="' + BASE + '"])')
+    for i in range(external.count()):
+        link = external.nth(i)
+        assert link.get_attribute("target") == "_blank", link.get_attribute("href")
+        assert "noopener" in link.get_attribute("rel"), link.get_attribute("href")
+
     assert page.locator('script[src*="glide"]').count() == 0
+
+    _check_article_json_ld(page, path, title, "header.post-header time.post-meta__date")
 
     _check_canonical_notice(page, ".post-original-notice")
     _check_series(page, title)
@@ -244,6 +274,7 @@ def test_talk(page, path):
         assert pdf.get_attribute("target") == "_blank"
         assert title in pdf.get_attribute("aria-label")
 
+    _check_article_json_ld(page, path, title, ".talk-header time.talk-meta__date")
     _check_canonical_notice(page, ".post-original-notice")
     _check_slide_viewer(page)
 
@@ -260,6 +291,7 @@ def _check_slide_viewer(page) -> None:
     assert viewer.locator(".glide__slide:not(.glide__slide--clone) img.slide-image").count() == count
     assert viewer.locator(".slide-viewer-bullet").count() == count
     assert viewer.locator(".slide-viewer-arrow").count() == 2
+    assert f"{count} slides" in page.locator(".talk-header .talk-meta").inner_text()
 
     assert page.locator('link[rel="stylesheet"][href*="glide.core"]').count() == 1
     assert page.locator('link[rel="stylesheet"][href*="glide.theme"]').count() == 0
@@ -293,6 +325,8 @@ def test_reading_lists_every_book_in_order(page):
 
     expect(page.locator("h1")).to_have_text("Reading")
     assert page.locator("main .label").all_text_contents() == ["Currently reading#", "Recommendations - Non Fiction#", "Recommendations - Fiction#"]
+    for category in CATEGORIES:
+        assert page.locator(f"h2.label#{category} a.label-anchor").get_attribute("href") == f"#{category}"
     items = page.locator(".book-item")
     titles = items.locator('meta[itemprop="name"]').evaluate_all("els => els.map(e => e.content)")
     assert len(titles) == len(set(titles)) == items.count()
@@ -340,27 +374,11 @@ def test_404_page(page):
     expect(page.locator("h1.not-found__code")).to_have_text("404")
     expect(page.locator("p.not-found__title")).to_have_text("Not Found")
     assert page.locator("header.site-header, footer.site-footer").count() == 0
+    assert page.locator('meta[name="robots"]').get_attribute("content") == "noindex"
+    assert page.locator('link[rel="canonical"]').count() == 0
     avatar = page.locator("img.not-found__avatar")
     assert avatar.get_attribute("alt")
     page.wait_for_function("document.querySelector('.not-found__avatar').naturalWidth > 0")
-
-
-@pytest.mark.skipif(not TAG_TERMS, reason="the site has no tags")
-def test_tags_index_links_every_term(page):
-    visit(page, "/tags/")
-
-    assert page.locator("h1").text_content().strip()
-    assert set(TAG_TERMS) <= set(_hrefs(page.locator("main h2 a")))
-
-
-@pytest.mark.parametrize("path", TAG_TERMS)
-def test_tag_term_lists_pages(page, path):
-    visit(page, path)
-
-    assert page.locator("h1").text_content().strip()
-    links = _hrefs(page.locator("main h2 a"))
-    assert links
-    assert set(links) <= set(PATHS)
 
 
 # Generated files

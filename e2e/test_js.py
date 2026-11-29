@@ -9,9 +9,9 @@ from sitefiles import POSTS, TALKS, html_of, visit
 
 LOADED = re.compile(r"\bloaded\b")
 ACTIVE = re.compile(r"\bslide-viewer-bullet--active\b")
-# Glide ignores input while a slide animates. main.js sets animationDuration to 400.
-SLIDE_ANIMATION_MS = 500
-VIEWER_TALKS =[path for path in TALKS if "slide-viewer-controls" in html_of(path)]
+# main.js sets animationDuration to 0, but Glide still ignores input until its next tick.
+SETTLE_MS = 100
+VIEWER_TALKS = [path for path in TALKS if "slide-viewer-controls" in html_of(path)]
 
 PROGRESS_DISPLAY = "getComputedStyle(document.getElementById('reading-progress')).display"
 PROGRESS_WIDTH = "parseFloat(document.getElementById('reading-progress').style.width)"
@@ -85,44 +85,88 @@ def test_a_talk_has_a_slide_viewer():
     assert VIEWER_TALKS, "no talk renders a slide viewer"
 
 
-@pytest.mark.parametrize("path", VIEWER_TALKS)
-def test_slide_viewer_navigation(page, path):
+def _open_viewer(page, path):
     visit(page, path)
     page.wait_for_function("typeof Glide !== 'undefined'")
 
     viewer = page.locator(".slide-viewer")
-    count = int(viewer.get_attribute("data-slide-count"))
+    expect(viewer.locator(".slide-viewer-bullet").first).to_have_class(ACTIVE)
+    return viewer, int(viewer.get_attribute("data-slide-count"))
+
+
+@pytest.mark.parametrize("path", VIEWER_TALKS)
+def test_slide_viewer_navigation(page, path):
+    viewer, count = _open_viewer(page, path)
     if count < 3:
         pytest.skip("needs at least three slides to test navigation")
 
     bullets = viewer.locator(".slide-viewer-bullet")
+    active = viewer.locator(".slide-viewer-bullet--active")
     left = viewer.locator(".slide-viewer-arrow--left")
     right = viewer.locator(".slide-viewer-arrow--right")
 
-    expect(bullets.nth(0)).to_have_class(ACTIVE)
-    expect(viewer.locator(".slide-viewer-bullet--active")).to_have_count(1)
-
     right.click()
     expect(bullets.nth(1)).to_have_class(ACTIVE)
-    expect(viewer.locator(".slide-viewer-bullet--active")).to_have_count(1)
-    page.wait_for_timeout(SLIDE_ANIMATION_MS)
+    page.wait_for_timeout(SETTLE_MS)
+    expect(active).to_have_count(1)
 
     left.click()
     expect(bullets.nth(0)).to_have_class(ACTIVE)
-    page.wait_for_timeout(SLIDE_ANIMATION_MS)
+    page.wait_for_timeout(SETTLE_MS)
 
     left.click()
     expect(bullets.nth(count - 1)).to_have_class(ACTIVE)
-    page.wait_for_timeout(SLIDE_ANIMATION_MS)
+    page.wait_for_timeout(SETTLE_MS)
+
+    right.click()
+    expect(bullets.nth(0)).to_have_class(ACTIVE)
+    page.wait_for_timeout(SETTLE_MS)
 
     bullets.nth(2).click()
     expect(bullets.nth(2)).to_have_class(ACTIVE)
-    expect(viewer.locator(".slide-viewer-bullet--active")).to_have_count(1)
-    page.wait_for_timeout(SLIDE_ANIMATION_MS)
+    page.wait_for_timeout(SETTLE_MS)
+    expect(active).to_have_count(1)
 
     page.keyboard.press("ArrowRight")
     expect(bullets.nth(3 % count)).to_have_class(ACTIVE)
-    page.wait_for_timeout(SLIDE_ANIMATION_MS)
+    page.wait_for_timeout(SETTLE_MS)
 
     page.keyboard.press("ArrowLeft")
     expect(bullets.nth(2)).to_have_class(ACTIVE)
+    page.wait_for_timeout(SETTLE_MS)
+
+
+@pytest.mark.parametrize("path", VIEWER_TALKS)
+def test_slide_viewer_marks_the_current_bullet(page, path):
+    viewer, count = _open_viewer(page, path)
+    if count < 2:
+        pytest.skip("needs at least two slides")
+
+    bullets = viewer.locator(".slide-viewer-bullet")
+    expect(viewer.locator('.slide-viewer-bullet[aria-current="true"]')).to_have_count(1)
+    expect(bullets.nth(0)).to_have_attribute("aria-current", "true")
+
+    viewer.locator(".slide-viewer-arrow--right").click()
+    expect(bullets.nth(1)).to_have_attribute("aria-current", "true")
+    expect(viewer.locator('.slide-viewer-bullet[aria-current="true"]')).to_have_count(1)
+
+
+@pytest.mark.parametrize("path", VIEWER_TALKS)
+def test_slide_viewer_announces_only_after_a_change(page, path):
+    viewer, count = _open_viewer(page, path)
+    status = viewer.locator("[data-slide-status]")
+
+    expect(status).to_have_text("")
+
+    viewer.locator(".slide-viewer-arrow--right").click()
+    expect(status).to_have_text(f"Slide 2 of {count}")
+
+
+@pytest.mark.parametrize("path", VIEWER_TALKS)
+def test_slide_viewer_ignores_arrow_keys_outside_it(page, path):
+    viewer, _count = _open_viewer(page, path)
+
+    page.keyboard.press("ArrowRight")
+
+    expect(viewer.locator(".slide-viewer-bullet").first).to_have_class(ACTIVE)
+    expect(viewer.locator("[data-slide-status]")).to_have_text("")

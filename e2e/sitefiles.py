@@ -21,7 +21,6 @@ def sitemap_paths() -> list[str]:
 PATHS = sitemap_paths()
 POSTS = [p for p in PATHS if re.fullmatch(r"/writing/[^/]+/", p)]
 TALKS = [p for p in PATHS if re.fullmatch(r"/speaking/[^/]+/", p)]
-TAG_TERMS = [p for p in PATHS if re.fullmatch(r"/tags/[^/]+/", p)]
 
 
 def visit(page, path: str):
