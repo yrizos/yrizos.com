@@ -63,12 +63,12 @@ medium = 'https://medium.com/@yrizos'
 goodreads = 'https://www.goodreads.com/user/show/68793210-yannis-rizos'
 
 [[params.projects]]
-name = 'Leadership Micro Katas'
-url = 'https://leadership-katas.yrizos.com/'
+name = 'Architectural Katas Workshop'
+url = 'https://architectural-katas.yrizos.com/'
 
 [[params.projects]]
-name = 'Architectural Katas'
-url = 'https://architectural-katas.yrizos.com/'
+name = 'Leadership Micro Katas'
+url = 'https://leadership-katas.yrizos.com/'
 
 [params.analytics]
 goatcounter = 'https://yrizos.goatcounter.com/count'

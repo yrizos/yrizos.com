@@ -97,8 +97,8 @@ def test_aside_comes_after_main_with_projects_and_elsewhere(page, path):
     assert aside.locator(".label").all_text_contents() == ["Projects", "Elsewhere"]
     labels = aside.locator("a").all_inner_texts()
     assert labels == [
+        "Architectural Katas Workshop",
         "Leadership Micro Katas",
-        "Architectural Katas",
         "LinkedIn",
         "GitHub",
         "Medium",

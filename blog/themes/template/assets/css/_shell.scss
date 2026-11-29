@@ -7,6 +7,7 @@ $shell-band-bg: $color-stone;
 $shell-text-color: $color-ink;
 $shell-link-color: $color-link;
 $shell-motto-divider-color: $color-stone-mid;
+$shell-aside-description-color: $color-muted;
 
 // Spacing
 $shell-header-padding-mobile: $space-comfortable $space-safe-right $space-touch $space-safe-left;
@@ -29,6 +30,7 @@ $shell-link-padding: $space-touch 0;
 $shell-link-padding-tablet: $space-extra-small 0;
 $shell-motto-margin: $space-extra-small 0 0;
 $shell-motto-divider-margin: 0 $space-small;
+$shell-aside-description-margin: 0 0 $space-small;
 
 // Sizes
 $shell-min-height: $size-viewport;
@@ -45,6 +47,7 @@ $shell-name-font-weight: $font-weight-strong;
 $shell-name-line-height: $line-height-name;
 $shell-motto-font-weight: $font-weight-normal;
 $shell-motto-line-height: $line-height-motto;
+$shell-aside-description-font-size: $font-size-small;
 
 .site {
   display: grid;
@@ -240,4 +243,16 @@ $shell-motto-line-height: $line-height-motto;
 
 .aside-list {
   margin: $shell-aside-list-margin;
+}
+
+.aside-description {
+  display: none;
+  margin: $shell-aside-description-margin;
+  color: $shell-aside-description-color;
+  font-size: $shell-aside-description-font-size;
+  line-height: $shell-motto-line-height;
+
+  @include breakpoint('tablet') {
+    display: block;
+  }
 }
