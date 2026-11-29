@@ -4,13 +4,23 @@
 
 // Colors
 $post-cover-bg: $color-stone;
+$post-footer-eyebrow-color: $color-link;
 
 // Spacing
 $post-header-gap: $space-normal;
 $post-cover-margin: $space-extra-large 0;
 $post-footer-margin-top: $space-giant;
 $post-footer-gap: $space-extra-small;
+// The footer flex gap already adds $post-footer-gap, so only the rest is added below the line.
+$post-footer-eyebrow-margin-bottom: $space-normal - $post-footer-gap;
 $page-content-margin-top: $space-extra-large;
+
+// Sizes
+$post-footer-eyebrow-width: $space-large;
+$post-footer-eyebrow-border-width: $border-width-medium;
+
+// Typography
+$post-footer-font-size: $font-size-base;
 
 .post-header {
   display: flex;
@@ -47,4 +57,15 @@ $page-content-margin-top: $space-extra-large;
   flex-direction: column;
   gap: $post-footer-gap;
   margin-top: $post-footer-margin-top;
+
+  &::before {
+    content: '';
+    width: $post-footer-eyebrow-width;
+    margin-bottom: $post-footer-eyebrow-margin-bottom;
+    border-top: $post-footer-eyebrow-border-width solid $post-footer-eyebrow-color;
+  }
+
+  .meta {
+    font-size: $post-footer-font-size;
+  }
 }

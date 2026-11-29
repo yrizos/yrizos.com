@@ -15,6 +15,7 @@ $prose-paragraph-margin: 0 0 $space-paragraph;
 $prose-heading-margin: $space-extra-large 0 $space-cozy;
 $prose-list-padding: $space-roomy;
 $prose-list-item-margin: 0 0 $space-small;
+$prose-nested-list-margin: 0;
 $prose-quote-padding: $space-normal $space-roomy;
 $prose-cell-padding: $space-small $space-normal $space-small 0;
 
@@ -74,6 +75,11 @@ $prose-weight-strong: $font-weight-strong;
     margin: $prose-paragraph-margin;
     padding-left: $prose-list-padding;
     overflow-x: auto;
+  }
+
+  li > ul,
+  li > ol {
+    margin: $prose-nested-list-margin;
   }
 
   li {
