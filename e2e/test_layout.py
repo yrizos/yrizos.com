@@ -1,0 +1,81 @@
+"""Layout and design rules from the redesign spec, checked in a real browser and in the built CSS."""
+
+import re
+
+import pytest
+
+from sitefiles import POSTS, SITE, TALKS, html_of, visit
+
+WIDTHS = [1440, 1024, 834, 641, 640, 390, 320]
+IMAGE_POST = next((p for p in POSTS if "post-cover-img" in html_of(p)), POSTS[0])
+CODE_POST = next((p for p in POSTS if "<pre" in html_of(p)), POSTS[0])
+PAGES = ["/", "/writing/", IMAGE_POST, CODE_POST, TALKS[0], "/reading/", "/about/"]
+TOKENS = {"#FFFFFF", "#E5E1DB", "#211E1C", "#5F5952", "#6E1F27", "#4A1219"}
+
+
+def _css() -> str:
+    return next((SITE / "css").glob("main*.css")).read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("width", WIDTHS)
+@pytest.mark.parametrize("path", PAGES)
+def test_no_horizontal_scroll_and_shell_order(page, path, width):
+    page.set_viewport_size({"width": width, "height": 900})
+    visit(page, path)
+    page.wait_for_load_state("load")
+
+    assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+    for link in page.locator('nav[aria-label="Main"] a').all():
+        assert link.is_visible()
+
+    box = lambda sel: page.locator(sel).bounding_box()  # noqa: E731
+    header, main, aside = box("header.site-header"), box("main"), box("aside.site-aside")
+    if width <= 640:
+        assert header["y"] < main["y"] < aside["y"]
+        assert aside["y"] >= main["y"] + main["height"] - 1
+    else:
+        assert header["x"] == aside["x"] == 0
+        assert main["x"] > header["x"]
+        assert main["y"] == 0
+
+
+def test_fonts_load_including_greek(page):
+    visit(page, "/")
+    page.wait_for_function("document.fonts.status === 'loaded'")
+
+    assert page.evaluate("getComputedStyle(document.querySelector('.site')).fontFamily").startswith('"Source Sans 3"')
+    assert page.evaluate("document.fonts.load('600 16px \"Source Sans 3\"', 'Ελλάδα').then(f => f.length > 0)")
+    assert page.evaluate("document.fonts.check('16px \"Source Sans 3\"', 'Ελλάδα')")
+
+    visit(page, CODE_POST)
+    code_family = page.evaluate("getComputedStyle(document.querySelector('pre')).fontFamily")
+    assert code_family.startswith('"Source Code Pro"')
+
+
+def test_skip_link_is_first_focus_stop(page):
+    visit(page, "/")
+    page.keyboard.press("Tab")
+
+    assert page.evaluate("document.activeElement.className") == "skip-link"
+    box = page.locator("a.skip-link").bounding_box()
+    assert box["x"] >= 0 and box["y"] >= 0
+
+
+def test_stylesheet_follows_the_spec():
+    css = _css()
+
+    assert {c.upper() for c in re.findall(r"#[0-9a-fA-F]{3,8}\b", css)} <= TOKENS
+    assert not re.search(r"rgba?\(|hsla?\(|gradient|box-shadow|border-radius", css)
+    assert "prefers-color-scheme" not in css
+    assert not re.search(r"[←→↗↘]", css)
+    families = set(re.findall(r"font-family:\s*([^;}]+)", css))
+    assert all(re.search(r"source (sans 3|code pro)|var\(--font-(text|mono)\)|inherit", f, re.I) for f in families)
+
+
+@pytest.mark.parametrize("path", ["/", "/writing/", POSTS[0], TALKS[0], "/reading/", "/about/"])
+def test_markup_has_no_rules_or_arrows(path):
+    html = html_of(path)
+
+    assert "<hr" not in html
+    assert not re.search(r"[←→↗↘]", html)
+    assert "<br" not in re.search(r"<h1.*?</h1>", html, re.S).group(0)

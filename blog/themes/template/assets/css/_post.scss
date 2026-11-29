@@ -1,165 +1,50 @@
 // ============================================
-// SINGLE POST VIEW
+// POST
 // ============================================
 
-// Post spacing
-$space-post-cover-bottom: $space-large;
-$space-post-header-bottom: $space-large;
-$space-post-header-gap: $space-normal;
-$space-post-content-top: $space-normal;
-$space-post-footer-top: $space-normal;
-$space-post-original-notice-bottom: $space-normal;
+// Colors
+$post-cover-bg: $color-stone;
 
-// Post layout
-$layout-post-cover-max-width: $layout-cover-max-width;
-$border-post-cover-radius: $border-radius-normal;
+// Spacing
+$post-header-gap: $space-normal;
+$post-cover-margin: $space-extra-large 0;
+$post-footer-margin-top: $space-giant;
+$post-footer-gap: $space-extra-small;
+$page-content-margin-top: $space-extra-large;
 
-// Post meta spacing
-$space-post-meta-gap: $space-separator;
-$space-post-license-gap: $space-small;
-
-// Post meta typography
-$line-post-meta-height: $line-height-tight;
-
-// Post meta colors
-$color-post-meta-separator: $color-border-primary;
-$color-post-license-underline: $color-link-underline;
-$color-post-license-underline-hover: $color-text-accent;
-
-// Post meta sizes
-$size-post-meta-separator: $size-divider-dot;
-$post-license-underline-offset: $link-underline-offset;
-
-// Post meta motion
-$motion-post-license-duration: $motion-duration-normal;
-$motion-post-license-easing: $motion-easing-normal;
-
-// Post cover opacity
-$opacity-post-cover-image-hidden: 0;
-$opacity-post-cover-image-visible: 1;
-
-// Post cover motion
-$motion-post-cover-duration: 0.3s;
-$motion-post-cover-easing: ease-in;
-
-// Post Cover Image
-.post-cover {
-  margin: 0;
-  margin-bottom: $space-post-cover-bottom;
-  padding: 0;
-  width: 100vw;
-  position: relative;
-  left: 50%;
-  margin-left: -50vw;
-  margin-right: -50vw;
-}
-
-.post-cover-picture {
-  display: block;
-  width: 100%;
-  max-width: $layout-post-cover-max-width;
-  margin: 0 auto;
-  overflow: hidden;
-  position: relative;
-}
-
-.post-cover img {
-  width: 100%;
-  height: auto;
-  display: block;
-    opacity: $opacity-post-cover-image-hidden;
-    transition: opacity $motion-post-cover-duration $motion-post-cover-easing;
-  position: relative;
-}
-
-.post-cover img.loaded {
-    opacity: $opacity-post-cover-image-visible;
-}
-
-@include breakpoint('desktop') {
-  .post-cover-picture {
-    border-radius: $border-post-cover-radius;
-  }
-}
-
-// Post Header
 .post-header {
-  margin-bottom: $space-post-header-bottom;
   display: flex;
   flex-direction: column;
-  gap: $space-post-header-gap;
+  align-items: flex-start;
+  gap: $post-header-gap;
 }
 
-.post-header .post-title {
-  margin: 0;
+.page-content {
+  margin-top: $page-content-margin-top;
+
+  > p:last-child {
+    margin-bottom: 0;
+  }
 }
 
+.post-cover {
+  margin: $post-cover-margin;
+  background-color: $post-cover-bg;
 
-.post-meta {
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: $space-post-meta-gap;
-  line-height: $line-post-meta-height;
+  picture {
+    display: block;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
 }
 
-.post-meta__separator {
-  width: $size-post-meta-separator;
-  height: $size-post-meta-separator;
-  border-radius: 50%;
-  background-color: $color-post-meta-separator;
-  display: inline-block;
-}
-
-// Post Content
-.post-content {
-  margin-top: $space-post-content-top;
-}
-
-// Post Footer
 .post-footer {
-  margin-top: $space-post-footer-top;
-}
-
-// Original URL Notice
-.post-original-notice {
-  margin-bottom: $space-post-original-notice-bottom;
-  text-align: left;
-}
-
-// License
-.post-license {
-  text-align: left;
-}
-
-.post-license a {
-  display: inline-flex;
-  align-items: center;
-  gap: $space-post-license-gap;
-  text-decoration: none;
-}
-
-.post-license a span {
-  text-decoration: underline;
-  text-decoration-color: $color-post-license-underline;
-  text-underline-offset: $post-license-underline-offset;
-  transition: color $motion-post-license-duration $motion-post-license-easing,
-              text-decoration-color $motion-post-license-duration $motion-post-license-easing;
-}
-
-.post-license a i,
-.post-license a .icon {
-  text-decoration: none;
-}
-
-.post-license a:hover {
-  span {
-    color: $color-text-accent;
-    text-decoration-color: $color-post-license-underline-hover;
-  }
-
-  i,
-  .icon {
-    color: $color-text-accent;
-  }
+  display: flex;
+  flex-direction: column;
+  gap: $post-footer-gap;
+  margin-top: $post-footer-margin-top;
 }

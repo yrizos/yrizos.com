@@ -1,0 +1,110 @@
+// ============================================
+// PROSE
+// Shared by post bodies, talk descriptions and the about page.
+// ============================================
+
+// Colors
+$prose-text: $color-ink;
+$prose-rule: $color-stone;
+
+// Spacing
+$prose-paragraph-margin: 0 0 $space-paragraph;
+$prose-heading-margin: $space-extra-large 0 $space-cozy;
+$prose-list-padding: $space-roomy;
+$prose-list-item-margin: 0 0 $space-small;
+$prose-quote-padding: 0 $space-roomy;
+$prose-cell-padding: $space-small $space-normal $space-small 0;
+
+// Sizes
+$prose-underline-thickness: $link-underline-thickness;
+$prose-underline-offset: $link-underline-offset;
+$prose-rule-width: $border-width-thin;
+
+// Typography
+$prose-font-size: $font-size-large;
+$prose-line-height: $line-height-prose;
+$prose-heading-line-height: $line-height-heading;
+$prose-weight-strong: $font-weight-strong;
+
+.prose {
+  color: $prose-text;
+
+  p {
+    margin: $prose-paragraph-margin;
+    font-size: $prose-font-size;
+    line-height: $prose-line-height;
+  }
+
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    margin: $prose-heading-margin;
+    font-size: $prose-font-size;
+    font-weight: $prose-weight-strong;
+    line-height: $prose-heading-line-height;
+  }
+
+  a {
+    text-decoration: underline;
+    text-decoration-thickness: $prose-underline-thickness;
+    text-underline-offset: $prose-underline-offset;
+  }
+
+  strong,
+  b {
+    font-weight: $prose-weight-strong;
+  }
+
+  em,
+  i {
+    font-style: italic;
+  }
+
+  ul,
+  ol {
+    max-width: 100%;
+    margin: $prose-paragraph-margin;
+    padding-left: $prose-list-padding;
+    overflow-x: auto;
+  }
+
+  li {
+    margin: $prose-list-item-margin;
+    font-size: $prose-font-size;
+    line-height: $prose-line-height;
+  }
+
+  blockquote {
+    margin: $prose-paragraph-margin;
+    padding: $prose-quote-padding;
+    font-style: italic;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  table {
+    display: block;
+    max-width: 100%;
+    margin: $prose-paragraph-margin;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: $prose-font-size;
+    line-height: $prose-line-height;
+  }
+
+  th,
+  td {
+    padding: $prose-cell-padding;
+    border-bottom: $prose-rule-width solid $prose-rule;
+    text-align: left;
+  }
+
+  th {
+    font-weight: $prose-weight-strong;
+  }
+}

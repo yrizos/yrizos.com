@@ -1,40 +1,27 @@
 {{ define "main" }}
 <article class="talk">
-  <header class="talk-header">
-    <h1>{{ .Title }}</h1>
+  <header class="talk-header post-header">
+    <a class="label" href="/writing/">Writing</a>
+    <h1 class="page-title">{{ .Title }}</h1>
     {{ partial "talk-meta.html" (dict "page" .) }}
   </header>
 
   {{ partial "slide-viewer.html" . }}
 
   {{- with .Content -}}
-  <div class="talk-description">
-    {{ . }}
+  <div class="talk-description prose">
+    {{ . | replaceRE `<hr\s*/?>` "" | safeHTML }}
   </div>
   {{- end -}}
 
-  <footer class="talk-footer">
-    <hr>
+  <footer class="talk-footer post-footer">
     {{- if .Params.canonical_url }}
     {{ partial "canonical-url-notice.html" . }}
     {{- end }}
-
-    {{- with .Params.slides_pdf -}}
-    <div class="talk-pdf-download">
-      <a href="{{ . }}" class="talk-pdf-download__link" target="_blank" rel="noopener noreferrer" aria-label="Download PDF: {{ $.Title }}">
-        {{ partial "icon" (dict "icon" "file-pdf" "style" "solid") }}
-        <span>{{ $.Title }}</span>
-      </a>
-    </div>
-    {{- end -}}
-
-    <div class="post-license">
-      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" aria-label="Creative Commons Attribution 4.0 License">
-        {{ partial "icon" (dict "icon" "creative-commons" "style" "brands") }}
-        {{ partial "icon" (dict "icon" "creative-commons-by" "style" "brands") }}
-        <span>CC BY 4.0</span>
-      </a>
-    </div>
+    {{- with .Params.slides_pdf }}
+    <p class="meta talk-pdf-download"><a href="{{ . }}" class="talk-pdf-download__link" target="_blank" rel="noopener noreferrer" aria-label="Download PDF: {{ $.Title }}">{{ $.Title }}</a></p>
+    {{- end }}
+    <p class="meta post-license"><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" aria-label="Creative Commons Attribution 4.0 License">CC BY 4.0</a></p>
   </footer>
 </article>
 {{ end }}

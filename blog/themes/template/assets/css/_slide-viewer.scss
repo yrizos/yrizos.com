@@ -2,166 +2,102 @@
 // SLIDE VIEWER
 // ============================================
 
-// Slide viewer control colors
-$color-slide-control-bg: lighten($color-text-primary, 45%);
-$color-slide-control-text: $color-background-primary;
-$color-slide-control-bg-hover: darken($color-slide-control-bg, 10%);
-$color-slide-bullet-bg: $color-slide-control-bg;
-$color-slide-bullet-bg-hover: $color-slide-control-bg-hover;
+// Colors
+$slide-placeholder-bg: $color-stone;
+$slide-bullet-bg: $color-stone;
+$slide-bullet-bg-active: $color-ink;
+$slide-bullet-bg-hover: $color-muted;
+$slide-button-text: $color-link;
+$slide-button-text-hover: $color-link-hover;
 
-// Slide viewer spacing
-$space-slide-viewer-bottom: $space-tiny;
-$space-slide-controls-top: $space-normal;
-$space-slide-controls-gap: $space-tiny;
-$space-slide-arrow-padding: $space-small;
-$space-slide-bullets-gap: $space-small;
-$space-slide-arrow-bullet-gap: $space-normal;
+// Spacing
+$slide-viewer-margin: $space-extra-large 0;
+$slide-controls-margin-top: $space-normal;
+$slide-controls-gap: $space-normal;
+$slide-bullets-gap: $space-small;
+$slide-button-padding: $space-touch 0;
 
-// Slide viewer sizes
-$size-slide-arrow-font: $font-size-lg;
-$size-slide-bullet: $space-small;
-$border-slide-arrow-radius: $border-radius-small;
-$border-slide-picture-radius: $border-radius-normal;
+// Sizes
+$slide-bullet-size: $size-bullet;
+$slide-outline-width: $border-width-medium;
+$slide-underline-offset: $link-underline-offset;
 
-// Slide viewer layout
-$layout-slide-picture-max-width: $layout-cover-max-width;
-$layout-slide-controls-max-width: $layout-content-max-width;
-
-// Slide viewer colors
-$color-slide-arrow-active-bg: $color-text-accent;
-$color-slide-arrow-active-text: $color-background-primary;
-$color-slide-bullet-active: $color-text-accent;
-
-// Slide viewer motion
-$motion-slide-duration: $motion-duration-normal;
-$motion-slide-easing: $motion-easing-normal;
+// Typography
+$slide-button-font-size: $font-size-base;
 
 .slide-viewer {
-  margin: 0;
-  margin-bottom: $space-slide-viewer-bottom;
-  padding: 0;
-  width: 100vw;
-  position: relative;
-  left: 50%;
-  margin-left: -50vw;
-  margin-right: -50vw;
+  width: 100%;
+  margin: $slide-viewer-margin;
 }
 
 .slide-viewer-picture {
-  display: block;
-  width: 100%;
-  max-width: $layout-slide-picture-max-width;
-  margin: 0 auto;
   overflow: hidden;
-  position: relative;
-  contain: layout;
-}
-
-.glide {
-  width: 100%;
-  margin: 0;
-  padding: 0;
-}
-
-.glide__track {
-  margin: 0;
-  padding: 0;
-}
-
-.glide__slide {
-  width: 100%;
-  margin: 0;
-  padding: 0;
+  background-color: $slide-placeholder-bg;
 }
 
 .slide-image {
+  display: block;
   width: 100%;
   height: auto;
-  display: block;
-  margin: 0;
-  padding: 0;
 }
 
-// Rounded corners on desktop (matching post-cover)
-@include breakpoint('desktop') {
-  .slide-viewer-picture {
-    border-radius: $border-slide-picture-radius;
-  }
-}
-
-// Navigation controls - underneath the slider, on one line: arrow - dots - arrow
-// Constrained to same width as text content
 .slide-viewer-controls {
   display: flex;
   flex-direction: row;
-  justify-content: center;
   align-items: center;
-  margin-top: $space-slide-controls-top;
-  max-width: $layout-slide-controls-max-width;
-  margin-left: auto;
-  margin-right: auto;
-  padding: 0;
-  gap: $space-slide-arrow-bullet-gap;
-  width: 100%;
-  position: relative;
-}
-
-.slide-viewer-arrow {
-  background-color: $color-slide-control-bg;
-  border: none;
-  color: $color-slide-control-text;
-  cursor: pointer;
-  font-size: $size-slide-arrow-font;
-  line-height: 1;
-  padding: $space-slide-arrow-padding;
-  border-radius: $border-slide-arrow-radius;
-  transition: background-color $motion-slide-duration $motion-slide-easing, color $motion-slide-duration $motion-slide-easing;
-  flex-shrink: 0;
-  margin: 0;
-  outline: none;
-
-  &:hover,
-  &:focus {
-    background-color: $color-slide-control-bg-hover;
-  }
-
-  &:active {
-    background-color: $color-slide-arrow-active-bg;
-    color: $color-slide-arrow-active-text;
-  }
+  justify-content: space-between;
+  gap: $slide-controls-gap;
+  margin-top: $slide-controls-margin-top;
 }
 
 .slide-viewer-bullets {
   display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: $space-slide-bullets-gap;
+  flex: 1;
   flex-wrap: wrap;
-  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: $slide-bullets-gap;
+}
+
+.slide-viewer-arrow {
+  padding: $slide-button-padding;
+  border: 0;
+  background: none;
+  color: $slide-button-text;
+  font-family: inherit;
+  font-size: $slide-button-font-size;
+  cursor: pointer;
+
+  &:hover {
+    color: $slide-button-text-hover;
+    text-decoration: underline;
+    text-underline-offset: $slide-underline-offset;
+  }
+
+  &:focus-visible {
+    outline: $slide-outline-width solid $slide-button-text;
+    outline-offset: $slide-outline-width;
+  }
 }
 
 .slide-viewer-bullet {
-  background-color: $color-slide-bullet-bg;
-  border: none;
-  border-radius: 50%;
-  cursor: pointer;
-  height: $size-slide-bullet;
-  width: $size-slide-bullet;
+  width: $slide-bullet-size;
+  height: $slide-bullet-size;
   padding: 0;
-  transition: background-color $motion-slide-duration $motion-slide-easing;
-  outline: none;
+  border: 0;
+  background-color: $slide-bullet-bg;
+  cursor: pointer;
 
-  &:hover:not(&--active),
-  &:focus:not(&--active) {
-    background-color: $color-slide-bullet-bg-hover;
+  &:hover {
+    background-color: $slide-bullet-bg-hover;
   }
 
-  &--active {
-    background-color: $color-slide-bullet-active;
+  &:focus-visible {
+    outline: $slide-outline-width solid $slide-button-text;
+    outline-offset: $slide-outline-width;
   }
+}
 
-  &--active:hover,
-  &--active:focus {
-    background-color: $color-slide-bullet-active;
-  }
+.slide-viewer-bullet--active {
+  background-color: $slide-bullet-bg-active;
 }

@@ -2,39 +2,46 @@
 // COLORS
 // ============================================
 
-// Background colors
-$color-background-primary: #EFECE3;
+// The only colors on the site. Declared once as custom properties.
+:root {
+  --color-paper: #FFFFFF;
+  --color-stone: #E5E1DB;
+  --color-stone-deep: #D9D4CC;
+  --color-ink: #211E1C;
+  --color-muted: #5F5952;
+  --color-link: #6E1F27;
+  --color-link-hover: #4A1219;
 
-// Text colors
-$color-text-primary: #000000;
-$color-text-accent: #4A70A9;
-$color-border-accent: #4A70A9;
-$color-quote-background: lighten($color-background-primary, 10%);
+  --font-text: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Source Code Pro', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+}
 
-// Border colors
-$color-border-primary: darken($color-background-primary, 15%);
+$color-paper: var(--color-paper);
+$color-stone: var(--color-stone);
+$color-stone-deep: var(--color-stone-deep);
+$color-ink: var(--color-ink);
+$color-muted: var(--color-muted);
+$color-link: var(--color-link);
+$color-link-hover: var(--color-link-hover);
 
-// Link colors
-$color-link-underline: $color-border-primary;
+// Link underlines
+$link-underline-thickness: 1px;
 $link-underline-offset: 0.2em;
-
-// Shadow colors
-$color-shadow-primary: rgba(0, 0, 0, 0.1);
+$link-underline-offset-current: 0.35em;
+$link-underline-thickness-current: 2px;
 
 // ============================================
 // BREAKPOINTS
 // ============================================
 
-// Mobile first. Mobile is the default (below tablet-portrait), so it has no query.
+// Mobile first. Mobile is the default (640px and narrower), so it has no query.
 // Written in em so the queries behave the same under browser zoom.
-//   mobile            below 600px
-//   tablet-portrait   600px and up
-//   tablet-landscape  900px and up
-//   desktop           1200px and up
+//   mobile   640px and narrower
+//   tablet   641px and up
+//   desktop  1025px and up
 $breakpoints: (
-  'tablet-portrait': 37.5em,
-  'tablet-landscape': 56.25em,
-  'desktop': 75em
+  'tablet': 40.0625em,
+  'desktop': 64.0625em
 );
 
 @mixin breakpoint($name) {
@@ -54,77 +61,88 @@ $breakpoints: (
 // Base gap. Every other gap is a multiple of it.
 $space-base: 1rem;
 
-$space-tiny: $space-base * 0.125;
 $space-extra-small: $space-base * 0.25;
+$space-compact: $space-base * 0.375;
 $space-small: $space-base * 0.5;
+$space-touch: $space-base * 0.625;
+$space-cozy: $space-base * 0.75;
 $space-normal: $space-base;
-$space-quote-padding: $space-base * 1.5;
+$space-comfortable: $space-base * 1.25;
+$space-roomy: $space-base * 1.5;
 $space-large: $space-base * 2;
 $space-extra-large: $space-base * 2.5;
-$space-hero: $space-base * 3;
-$space-separator: $space-small;
+$space-huge: $space-base * 3;
+$space-giant: $space-base * 3.5;
+$space-gutter: $space-base * 4;
+$space-section: $space-base * 4.5;
+$space-wide: $space-base * 5;
+$space-bottom: $space-base * 6;
+
+// Paragraph spacing follows the paragraph's own font size
+$space-paragraph: 1.5em;
+
+// Inline code padding follows the surrounding font size
+$space-inline-code: 0.1em 0.3em;
 
 // ============================================
 // TYPOGRAPHY
 // ============================================
 
-// Font families
-$font-family-primary: 'Inclusive Sans', sans-serif;
-$font-family-heading: 'Domine', serif;
+// Font families. Source Sans 3 is the only text family.
+$font-family-text: var(--font-text);
+$font-family-code: var(--font-mono);
 
-// Root font size per breakpoint (percentages respect the reader's browser font setting)
-$font-size-root-mobile: 100%;
-$font-size-root-tablet-portrait: 106.25%;
-$font-size-root-tablet-landscape: 112.5%;
-$font-size-root-desktop: 125%;
+// Root font size: 14px on mobile, 16px on tablet and desktop (percentages respect the reader's browser font setting)
+$font-size-root-mobile: 87.5%;
+$font-size-root: 100%;
 
 // Base font size. Every other font size is a multiple of it.
 $font-size-base: 1rem;
 
-$font-size-xs: $font-size-base * 0.8;
-$font-size-sm: $font-size-base * 0.9;
-$font-size-md: $font-size-base * 1.1;
-$font-size-lg: $font-size-base * 1.2;
-$font-size-2xl: $font-size-base * 1.6;
-$font-size-3xl: $font-size-base * 1.8;
-$font-size-brand: $font-size-base * 2;
+// Relative size for text that must follow its surroundings, such as inline code
+$font-size-inline: 1em;
 
-// Font weights
-$font-weight-light: 300;
-$font-weight-normal: normal;
-$font-weight-bold: 700;
+// The four sizes
+$font-size-small: $font-size-base * 0.875;
+$font-size-large: $font-size-base * 1.25;
+$font-size-title: $font-size-base * 2.25;
+
+// Font weights: 400 for text, 600 for headings, titles, labels and the site name
+$font-weight-normal: 400;
+$font-weight-strong: 600;
 
 // Line heights
-$line-height-body: 1.5;
-$line-height-tight: 1;
+$line-height-title: 1.2;
+$line-height-name: 1.3;
+$line-height-motto: 1.4;
+$line-height-heading: 1.35;
+$line-height-code: 1.5;
+$line-height-lede: 1.55;
+$line-height-body: 1.6;
+$line-height-prose: 1.65;
+
+// Letter spacing
+$letter-spacing-label: 0.08em;
+$letter-spacing-title: -0.01em;
 
 // ============================================
 // LAYOUT
 // ============================================
 
-// Icon sizes
-$icon-size-primary: 1.4rem;
-
-// Layout widths
-$layout-content-max-width: 768px;
-$layout-cover-max-width: 992px;
+// Widths
+$layout-content-max-width: 42rem;
+$layout-aside-inner-max-width: 15rem;
+$layout-column-left: 40%;
+$layout-column-right: 60%;
+$layout-cover-aspect-ratio: 2 / 3;
+$layout-cover-min-width: 8rem;
+$layout-cover-min-width-mobile: 6.5rem;
 
 // Border widths
-$border-width-accent: 6px;
+$border-width-thin: 1px;
+$border-width-medium: 2px;
 
-// Decorative sizing
-$size-divider-dot: 0.3rem;
-$size-avatar: 192px;
-
-// Border radius
-$border-radius-small: 4px;
-$border-radius-normal: 1rem;
-
-// Motion
-$motion-duration-fast: 0.1s;
-$motion-duration-normal: 0.2s;
-$motion-easing-normal: ease;
-$motion-easing-out: ease-out;
-
-// Component sizes
+// Sizes
+$layout-avatar-size: 12rem;
+$size-bullet: $space-base * 1.25;
 $size-progress-bar-height: 3px;

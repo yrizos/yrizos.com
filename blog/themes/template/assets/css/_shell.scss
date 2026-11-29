@@ -1,0 +1,242 @@
+// ============================================
+// SHELL
+// ============================================
+
+// Colors
+$shell-paper: $color-paper;
+$shell-stone: $color-stone;
+$shell-text: $color-ink;
+$shell-link: $color-link;
+$shell-link-hover: $color-link-hover;
+$shell-motto-color: $color-ink;
+
+// Spacing
+$shell-header-padding-mobile: $space-roomy $space-roomy $space-small;
+$shell-header-padding-tablet: $space-giant $space-extra-large $space-extra-large;
+$shell-header-padding-desktop: $space-section $space-gutter $space-extra-large;
+$shell-header-gap-mobile: $space-small;
+$shell-header-gap: $space-large;
+$shell-main-padding-mobile: $space-extra-large $space-roomy $space-giant;
+$shell-main-padding-tablet: $space-giant $space-huge $space-wide;
+$shell-main-padding-desktop: $space-section $space-wide $space-bottom;
+$shell-aside-padding-mobile: $space-extra-large $space-roomy $space-huge;
+$shell-aside-padding-tablet: 0 $space-extra-large $space-giant;
+$shell-aside-padding-desktop: 0 $space-gutter $space-section;
+$shell-aside-gap-mobile: $space-large;
+$shell-aside-gap: $space-extra-large;
+$shell-menu-column-gap: $space-roomy;
+$shell-menu-link-padding: $space-touch 0;
+$shell-aside-list-margin: $space-small 0 0;
+$shell-aside-link-padding: $space-touch 0;
+$shell-motto-margin: $space-extra-small 0 0;
+
+// Sizes
+$shell-inner-max-width: $layout-aside-inner-max-width;
+$shell-content-max-width: $layout-content-max-width;
+$shell-underline-thickness: $link-underline-thickness-current;
+$shell-underline-offset: $link-underline-offset-current;
+$shell-hover-underline-offset: $link-underline-offset;
+$shell-column-left: $layout-column-left;
+$shell-column-right: $layout-column-right;
+
+// Typography
+$shell-font-family: $font-family-text;
+$shell-line-height: $line-height-body;
+$shell-name-size: $font-size-large;
+$shell-name-line-height: $line-height-name;
+$shell-ui-size: $font-size-base;
+$shell-weight: $font-weight-strong;
+$shell-motto-size: $font-size-base;
+$shell-motto-weight: $font-weight-normal;
+$shell-motto-line-height: $line-height-motto;
+
+.site {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  grid-template-areas:
+    'nav'
+    'main'
+    'aside';
+  background-color: $shell-paper;
+  color: $shell-text;
+  font-family: $shell-font-family;
+  line-height: $shell-line-height;
+
+  @include breakpoint('tablet') {
+    grid-template-columns: $shell-column-left $shell-column-right;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      'nav main'
+      'aside main';
+    min-height: 100vh;
+  }
+}
+
+.site-header {
+  grid-area: nav;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: $shell-header-padding-mobile;
+  background-color: $shell-stone;
+
+  @include breakpoint('tablet') {
+    align-items: flex-end;
+    padding: $shell-header-padding-tablet;
+  }
+
+  @include breakpoint('desktop') {
+    padding: $shell-header-padding-desktop;
+  }
+}
+
+.site-header-inner,
+.site-aside-inner {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: none;
+  text-align: left;
+
+  @include breakpoint('tablet') {
+    max-width: $shell-inner-max-width;
+  }
+}
+
+.site-header-inner {
+  gap: $shell-header-gap-mobile;
+
+  @include breakpoint('tablet') {
+    gap: $shell-header-gap;
+  }
+}
+
+.site-name {
+  color: $shell-text;
+  font-size: $shell-name-size;
+  font-weight: $shell-weight;
+  line-height: $shell-name-line-height;
+  white-space: nowrap;
+
+  &:hover {
+    color: $shell-text;
+    text-decoration: none;
+  }
+}
+
+.site-motto {
+  margin: $shell-motto-margin;
+  color: $shell-motto-color;
+  font-size: $shell-motto-size;
+  font-weight: $shell-motto-weight;
+  line-height: $shell-motto-line-height;
+  white-space: nowrap;
+}
+
+.menu {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  column-gap: $shell-menu-column-gap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include breakpoint('tablet') {
+    flex-direction: column;
+  }
+
+  a {
+    display: block;
+    padding: $shell-menu-link-padding;
+    color: $shell-text;
+    font-size: $shell-ui-size;
+    text-decoration: none;
+
+    &:hover,
+    &:active {
+      color: $shell-link;
+      text-decoration: underline;
+      text-underline-offset: $shell-hover-underline-offset;
+    }
+
+    &[aria-current='page'] {
+      color: $shell-link;
+      text-decoration: underline;
+      text-decoration-thickness: $shell-underline-thickness;
+      text-underline-offset: $shell-underline-offset;
+    }
+  }
+}
+
+.site-main {
+  grid-area: main;
+  min-width: 0;
+  padding: $shell-main-padding-mobile;
+  background-color: $shell-paper;
+
+  @include breakpoint('tablet') {
+    padding: $shell-main-padding-tablet;
+  }
+
+  @include breakpoint('desktop') {
+    padding: $shell-main-padding-desktop;
+  }
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.container {
+  max-width: $shell-content-max-width;
+  min-width: 0;
+}
+
+.site-aside {
+  grid-area: aside;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: $shell-aside-padding-mobile;
+  background-color: $shell-stone;
+
+  @include breakpoint('tablet') {
+    align-items: flex-end;
+    padding: $shell-aside-padding-tablet;
+  }
+
+  @include breakpoint('desktop') {
+    padding: $shell-aside-padding-desktop;
+  }
+}
+
+.site-aside-inner {
+  gap: $shell-aside-gap-mobile;
+
+  @include breakpoint('tablet') {
+    gap: $shell-aside-gap;
+  }
+}
+
+.aside-list {
+  margin: $shell-aside-list-margin;
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: block;
+    padding: $shell-aside-link-padding;
+    color: $shell-text;
+    font-size: $shell-ui-size;
+    text-decoration: none;
+
+    &:hover,
+    &:active {
+      color: $shell-link;
+      text-decoration: underline;
+      text-underline-offset: $shell-hover-underline-offset;
+    }
+  }
+}

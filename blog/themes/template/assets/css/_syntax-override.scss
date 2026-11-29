@@ -1,37 +1,134 @@
 // ============================================
-// SYNTAX OVERRIDE
+// CODE BLOCKS
 // ============================================
 
-// Syntax override spacing
-$space-syntax-override-pre-padding: $space-normal;
-$space-syntax-override-highlight-bottom: $space-normal;
+// Colors
+$code-bg: $color-stone;
+$code-highlight-bg: $color-stone-deep;
+$code-text: $color-ink;
+$code-keyword: $color-link;
+$code-comment: $color-muted;
+$code-string: $color-muted;
+$code-file-text: $color-muted;
+$code-focus-color: $color-link;
 
-// Syntax override typography
-$font-syntax-override-code-family: 'Source Code Pro', monospace;
-$font-syntax-override-code-size: $font-size-base;
+// Spacing
+// The negative inline margin outdents the panel so code lines up with the paragraph text.
+$code-block-outdent: -$space-roomy;
+$code-block-margin: $space-large $code-block-outdent;
+$code-head-padding: $space-normal $space-roomy 0;
+$code-head-gap: $space-normal;
+$code-pre-padding: $space-comfortable 0;
+$code-pre-padding-headed: $space-normal 0 $space-comfortable;
+$code-pre-padding-plain: $space-comfortable $space-roomy;
+$code-line-padding: 0 $space-roomy;
 
-// Syntax override border radius
-$border-syntax-override-pre-radius: $border-radius-normal;
+// Sizes
+$code-focus-width: $border-width-medium;
+$code-focus-offset: -$border-width-medium;
 
+// Typography
+$code-font-family: $font-family-code;
+$code-font-size: $font-size-base;
+$code-line-height: $line-height-body;
+$code-tab-size: 4;
+$code-file-font-size: $font-size-small;
+
+// The render hook wraps blocks in figure.code. Blocks that bypass it still get the same panel.
+figure.code,
 div.highlight {
-    margin-bottom: $space-syntax-override-highlight-bottom;
-    overflow: hidden;
+  margin: $code-block-margin;
+  background: $code-bg;
+}
+
+figure.code div.highlight {
+  margin: 0;
+}
+
+.code-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: $code-head-gap;
+  padding: $code-head-padding;
+}
+
+.code-file {
+  min-width: 0;
+  margin-left: auto;
+  overflow: hidden;
+  color: $code-file-text;
+  font-family: $code-font-family;
+  font-size: $code-file-font-size;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+pre,
+.chroma {
+  background: none;
+}
+
+pre {
+  margin: 0;
+  padding: $code-pre-padding;
+  overflow-x: auto;
+  color: $code-text;
+  font-family: $code-font-family;
+  font-size: $code-font-size;
+  line-height: $code-line-height;
+  tab-size: $code-tab-size;
+
+  &:focus-visible {
+    outline: $code-focus-width solid $code-focus-color;
+    outline-offset: $code-focus-offset;
+  }
+}
+
+// Blocks without a language are not highlighted, so they have no lines to carry the padding.
+pre:not(.chroma) {
+  padding: $code-pre-padding-plain;
+}
+
+.code-head + .highlight pre {
+  padding: $code-pre-padding-headed;
+}
+
+pre code {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+  font-family: $code-font-family;
+  font-size: $code-font-size;
+}
+
+.chroma {
+  // Padding lives on the lines so highlighted lines fill the block edge to edge.
+  .line {
+    display: block;
+    padding: $code-line-padding;
   }
 
-  .chroma,
-  pre,
-  code {
-    padding: 0;
-    margin: 0;
-    overflow: auto;
+  .hl {
+    background: $code-highlight-bg;
   }
 
-  pre {
-    padding: $space-syntax-override-pre-padding;
-    border-radius: $border-syntax-override-pre-radius;
+  // Token colors: oxblood keywords and attributes, muted comments and strings, ink for the rest.
+  .k, .kc, .kd, .kn, .kp, .kr, .kt, .cp, .cpf {
+    color: $code-keyword;
   }
 
-  code {
-    font-family: $font-syntax-override-code-family;
-    font-size: $font-syntax-override-code-size;
+  .c, .ch, .cm, .c1, .cs {
+    color: $code-comment;
+    font-style: italic;
   }
+
+  .s, .sa, .sb, .sc, .dl, .sd, .s2, .se, .sh, .si, .sx, .sr, .s1, .ss {
+    color: $code-string;
+  }
+
+  .err {
+    color: $code-text;
+    background: none;
+  }
+}

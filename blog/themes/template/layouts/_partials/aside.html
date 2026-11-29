@@ -1,0 +1,32 @@
+<div class="site-aside-inner">
+  {{- with site.Params.projects }}
+  <section class="aside-group">
+    <h2 class="label">Projects</h2>
+    <ul class="aside-list">
+      {{- range . }}
+      <li><a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .name }}</a></li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+  <section class="aside-group">
+    <h2 class="label">Elsewhere</h2>
+    <ul class="aside-list">
+      {{- with site.Params.social.linkedin }}
+      <li><a href="{{ . }}" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      {{- end }}
+      {{- with site.Params.social.github }}
+      <li><a href="{{ . }}" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      {{- end }}
+      {{- with site.Params.social.medium }}
+      <li><a href="{{ . }}" target="_blank" rel="noopener noreferrer">Medium</a></li>
+      {{- end }}
+      {{- with site.Params.social.goodreads }}
+      <li><a href="{{ . }}" target="_blank" rel="noopener noreferrer">Goodreads</a></li>
+      {{- end }}
+      {{- with site.Home.OutputFormats.Get "Feed" }}
+      <li><a href="{{ .RelPermalink }}">RSS feed</a></li>
+      {{- end }}
+    </ul>
+  </section>
+</div>

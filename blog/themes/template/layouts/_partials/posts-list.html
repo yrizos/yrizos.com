@@ -1,25 +1,21 @@
 {{- /*
-Renders a posts list with a title.
+Renders a labelled list of posts.
 
-@context {string} title The title to display above the list.
+@context {string} title The label to display above the list.
 @context {slice} pages The pages to display in the list.
 */}}
-{{- $title := .title }}
-{{- $pages := .pages }}
 <section class="posts-list-section">
-  {{- if $title }}
-  <h2 class="posts-list-title">{{ $title }}</h2>
+  {{- if .title }}
+  <h2 class="label posts-list-title">{{ .title }}</h2>
   {{- end }}
   <ul class="posts-list">
-    {{- range $pages }}
+    {{- range .pages }}
     <li class="posts-list-item">
-      <h3 class="post-title">
-        <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
-      </h3>
+      <h3 class="posts-list-heading"><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h3>
       {{- if eq .Type "talk" -}}
-        {{ partial "talk-meta.html" (dict "page" . "class" "talk-meta talk-meta--list" "isList" true) }}
+        {{ partial "talk-meta.html" (dict "page" . "isList" true) }}
       {{- else -}}
-        {{ partial "post-meta.html" (dict "page" . "class" "post-meta post-meta--list") }}
+        {{ partial "post-meta.html" (dict "page" .) }}
       {{- end -}}
     </li>
     {{- end }}

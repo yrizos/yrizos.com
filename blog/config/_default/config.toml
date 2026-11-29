@@ -30,17 +30,27 @@ theme = 'template'
     style = 'monokai'
     lineNos = false
     lineNumbersInTable = false
-    noClasses = true
+    noClasses = false
+    codeFences = true
+    guessSyntax = false
 
 [params]
   description = 'Writing about building systems meant to last, the trade-offs that come with them, and the organizational forces that shape them. Exploring software architecture, engineering leadership, system failures, and the decisions that matter when building for the long term.'
-  recentPostsLimit = 10
+  recentPostsLimit = 5
 
 [params.social]
 linkedin = 'https://www.linkedin.com/in/yrizos/'
 github = 'https://github.com/yrizos'
 medium = 'https://medium.com/@yrizos'
 goodreads = 'https://www.goodreads.com/user/show/68793210-yannis-rizos'
+
+[[params.projects]]
+name = 'Leadership Micro Katas'
+url = 'https://leadership-katas.yrizos.com/'
+
+[[params.projects]]
+name = 'Architectural Katas'
+url = 'https://architectural-katas.yrizos.com/'
 
 [params.analytics]
 goatcounter = 'https://yrizos.goatcounter.com/count'

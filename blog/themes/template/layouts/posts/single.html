@@ -1,7 +1,8 @@
 {{ define "main" }}
   <article class="post">
     <header class="post-header">
-      <h1 class="post-title">{{ .Title }}</h1>
+      <a class="label" href="/writing/">Writing</a>
+      <h1 class="page-title post-title">{{ .Title }}</h1>
       {{ partial "post-meta.html" (dict "page" .) }}
 
       {{- if .Params.series_title }}
@@ -31,34 +32,24 @@
     {{- $imageResource := resources.Get .Params.image }}
     {{- if $imageResource }}
     {{- $webp := $imageResource.Resize (printf "%dx webp" $imageResource.Width) }}
-    {{- $placeholder := $imageResource.Resize "20x webp q20" }}
-    {{- $placeholderBase64 := $placeholder.Content | base64Encode }}
     <figure class="post-cover">
-      <picture class="post-cover-picture" style="background-image: url('data:image/webp;base64,{{ $placeholderBase64 }}'); background-size: cover; background-position: center;">
+      <picture>
         <source srcset="{{ $webp.RelPermalink }}" type="image/webp">
-        <img src="{{ $imageResource.RelPermalink }}" alt="{{ .Params.imageAlt | default .Title }}" loading="eager" class="post-cover-img">
+        <img src="{{ $imageResource.RelPermalink }}" alt="{{ .Params.imageAlt | default .Title }}" width="{{ $imageResource.Width }}" height="{{ $imageResource.Height }}" loading="eager" class="post-cover-img">
       </picture>
     </figure>
     {{- end }}
     {{- end }}
 
-    <div class="post-content">
-      {{ .Content }}
+    <div class="post-content prose">
+      {{ .Content | replaceRE `<hr\s*/?>` "" | safeHTML }}
     </div>
 
     <footer class="post-footer">
-      <hr>
       {{- if .Params.canonical_url }}
       {{ partial "canonical-url-notice.html" . }}
       {{- end }}
-
-      <div class="post-license">
-        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" aria-label="Creative Commons Attribution 4.0 License">
-          {{ partial "icon" (dict "icon" "creative-commons" "style" "brands") }}
-          {{ partial "icon" (dict "icon" "creative-commons-by" "style" "brands") }}
-          <span>CC BY 4.0</span>
-        </a>
-      </div>
+      <p class="meta post-license"><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" aria-label="Creative Commons Attribution 4.0 License">CC BY 4.0</a></p>
     </footer>
   </article>
 {{ end }}

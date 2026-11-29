@@ -2,80 +2,34 @@
 // POST SERIES
 // ============================================
 
-// Colors
-$series-number-bg: lighten($color-text-primary, 45%);
-$series-number-bg-active: darken($series-number-bg, 10%);
-$series-number-text: $color-background-primary;
-$series-current-link-text: $color-text-primary;
-
 // Spacing
-$series-container-top: $space-normal;
-$series-items-gap: $space-tiny;
-$series-number-title-gap: $space-normal;
-
-// Sizes
-$series-number-size: $space-large;
-$series-number-font-size: $font-size-xs;
-$series-number-border-radius: 50%;
+$series-gap: $space-extra-small;
+$series-number-gap: $space-small;
 
 // Typography
-$series-font-weight: $font-weight-normal;
-
-// Motion
-$series-transition-duration: $motion-duration-normal;
-$series-transition-easing: $motion-easing-normal;
-
-.post-series {
-  margin-top: $series-container-top;
-}
+$series-font-size: $font-size-base;
+$series-current-weight: $font-weight-strong;
 
 .post-series-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
   display: flex;
   flex-direction: column;
-  gap: $series-items-gap;
+  gap: $series-gap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .post-series-item {
   display: flex;
-  align-items: center;
-  gap: $series-number-title-gap;
+  gap: $series-number-gap;
+  margin: 0;
+  font-size: $series-font-size;
 }
 
-.post-series-number {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: $series-number-size;
-  height: $series-number-size;
-  border-radius: $series-number-border-radius;
-  background-color: $series-number-bg;
-  color: $series-number-text;
-  font-size: $series-number-font-size;
-  font-weight: $series-font-weight;
-  flex-shrink: 0;
-  transition: background-color $series-transition-duration $series-transition-easing;
+.post-series-number::after {
+  content: '.';
 }
 
-.post-series-item--current .post-series-number {
-  background-color: $series-number-bg-active;
-}
-
-.post-series-item:not(.post-series-item--current):hover .post-series-number {
-  background-color: $series-number-bg-active;
-}
-
-a.post-series-link {
-  flex: 1;
-}
-
-span.post-series-link {
-  flex: 1;
-  color: $series-current-link-text;
-
-  .post-series-item--current & {
-    font-weight: $series-font-weight;
-  }
+.post-series-item--current .post-series-link {
+  font-weight: $series-current-weight;
 }

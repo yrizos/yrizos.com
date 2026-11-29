@@ -1,47 +1,40 @@
 {{ define "main" }}
-  <section class="page">
-    <div class="page-content">
-      {{ .Content }}
-
-      <section>
-        <div class="books-list">
-          {{- $allBooks := where .Site.RegularPages "Section" "reading" -}}
-          {{- $sortedBooks := slice }}
-          {{- range $allBooks }}
-            {{- $sortKey := printf "%05d-%s" (int (.Params.order | default 1000)) .Title }}
-            {{- $sortedBooks = $sortedBooks | append (dict "page" . "sortKey" $sortKey) }}
-          {{- end }}
-          {{- $sortedBooks = sort $sortedBooks "sortKey" "asc" }}
-          {{- range $sortedBooks }}
-          {{- if and .page.Params.goodreads_url .page.Params.image }}
-          <div class="book-item" itemscope itemtype="https://schema.org/Book">
-            {{- if .page.Params.image }}
-            {{- $imagePath := .page.Params.image }}
-            {{- $imageResource := resources.Get $imagePath }}
-            {{- if $imageResource }}
-            {{- $webp := $imageResource.Resize (printf "%dx webp" $imageResource.Width) }}
-            {{- $placeholder := $imageResource.Resize "20x webp q20" }}
-            {{- $placeholderBase64 := $placeholder.Content | base64Encode }}
-            {{- $altText := printf "Cover of the book %s by %s" .page.Title .page.Params.author }}
-            <div class="book-cover" style="background-image: url('data:image/webp;base64,{{ $placeholderBase64 }}'); background-size: cover; background-position: center;">
+  <section class="reading page">
+    <h1 class="page-title">Reading</h1>
+    <section class="reading-group">
+      <h2 class="label">Recommendations</h2>
+      <ul class="books-list">
+        {{- $allBooks := where .Site.RegularPages "Section" "reading" -}}
+        {{- $sortedBooks := slice }}
+        {{- range $allBooks }}
+          {{- $sortKey := printf "%05d-%s" (int (.Params.order | default 1000)) .Title }}
+          {{- $sortedBooks = $sortedBooks | append (dict "page" . "sortKey" $sortKey) }}
+        {{- end }}
+        {{- $sortedBooks = sort $sortedBooks "sortKey" "asc" }}
+        {{- range $sortedBooks }}
+        {{- if and .page.Params.goodreads_url .page.Params.image }}
+        {{- $imageResource := resources.Get .page.Params.image }}
+        {{- if $imageResource }}
+        {{- $webp := $imageResource.Resize (printf "%dx webp" $imageResource.Width) }}
+        {{- $altText := printf "Cover of the book %s by %s" .page.Title .page.Params.author }}
+        <li class="book-item" itemscope itemtype="https://schema.org/Book">
+          <a class="book-link" href="{{ .page.Params.goodreads_url }}" target="_blank" rel="noopener noreferrer">
+            <span class="book-cover">
               <img src="{{ $webp.RelPermalink }}" alt="{{ $altText }}" loading="lazy" itemprop="image" class="book-cover-img">
-            </div>
-            {{- end }}
-            {{- end }}
-            <div class="book-details">
-              <h2 class="book-title" itemprop="name">{{ .page.Title }}</h2>
-              {{- with .page.Params.author }}
-              <p class="book-author" itemprop="author">{{ . }}</p>
-              {{- end }}
-            </div>
-            {{- if .page.Params.isbn }}
-            <meta itemprop="isbn" content="{{ .page.Params.isbn }}">
-            {{- end }}
-          </div>
+            </span>
+          </a>
+          <meta itemprop="name" content="{{ .page.Title }}">
+          {{- with .page.Params.author }}
+          <meta itemprop="author" content="{{ . }}">
           {{- end }}
+          {{- if .page.Params.isbn }}
+          <meta itemprop="isbn" content="{{ .page.Params.isbn }}">
           {{- end }}
-        </div>
-      </section>
-    </div>
+        </li>
+        {{- end }}
+        {{- end }}
+        {{- end }}
+      </ul>
+    </section>
   </section>
 {{ end }}

@@ -1,69 +1,52 @@
 // ============================================
-// POSTS LIST COMPONENT
+// POSTS LIST
 // ============================================
 
-// Posts list spacing
-$space-posts-list-section-top: $space-extra-large;
-$space-posts-list-section-bottom: $space-extra-large;
-$space-posts-list-title-top: $space-extra-large;
-$space-posts-list-title-bottom: $space-normal;
-$space-posts-list-gap: $space-normal;
-$space-posts-list-item-gap: $space-small;
+// Spacing
+$posts-list-margin: $space-comfortable 0 0;
+$posts-list-gap: $space-roomy;
+$posts-list-item-gap: $space-extra-small;
+$posts-list-year-margin-top: $space-huge;
 
-// All posts link icon
-$size-all-posts-icon: 0.7em;
+// Colors
+$posts-list-title-color: $color-ink;
+$posts-list-title-hover-color: $color-link;
 
-
-.posts-list-section {
-  margin-top: $space-posts-list-section-top;
-  margin-bottom: $space-posts-list-section-bottom;
-}
-
-.posts-list-section:last-child {
-  margin-bottom: 0;
-}
-
-.posts-list-title {
-  margin-top: $space-posts-list-title-top;
-  margin-bottom: $space-posts-list-title-bottom;
-}
+// Typography
+$posts-list-title-size: $font-size-large;
+$posts-list-title-weight: $font-weight-strong;
+$posts-list-title-line-height: $line-height-heading;
 
 .posts-list {
+  display: flex;
+  flex-direction: column;
+  gap: $posts-list-gap;
+  margin: $posts-list-margin;
+  padding: 0;
   list-style: none;
-  margin: 0;
-  padding: 0;
+}
+
+.posts-list-item {
   display: flex;
   flex-direction: column;
-  gap: $space-posts-list-gap;
-}
-
-.posts-list li {
+  gap: $posts-list-item-gap;
   margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: $space-posts-list-item-gap;
 }
 
-.post-title {
-  margin-top: 0;
-  margin-bottom: 0;
-}
+.posts-list-heading a {
+  display: block;
+  color: $posts-list-title-color;
+  font-size: $posts-list-title-size;
+  font-weight: $posts-list-title-weight;
+  line-height: $posts-list-title-line-height;
 
-.all-posts-link {
-  text-align: left;
-}
-
-.all-posts-link a {
-  .icon {
+  &:hover,
+  &:focus-visible {
+    color: $posts-list-title-hover-color;
     text-decoration: none;
-    font-size: $size-all-posts-icon;
-    vertical-align: -0.075em;
   }
+}
 
-  &:hover {
-    .icon {
-      color: $color-text-accent;
-    }
-  }
+.section-posts .posts-list-section {
+  margin-top: $posts-list-year-margin-top;
 }

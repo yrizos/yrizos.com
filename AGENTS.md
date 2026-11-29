@@ -22,11 +22,14 @@ Never:
 - Never mix TOML and YAML front matter within one content section.
 - Never invent front matter fields.
 - Never automate, bypass, or auto-answer the yes/no/exit confirmation prompt in `make fetch-medium` or `make fetch-devto` — it is the only guard against duplicate or unwanted content.
-- Never redeclare the HTML skeleton in a page template — `baseof.html` owns `header`/`main`/`footer`; page templates fill blocks only.
+- Never redeclare the HTML skeleton in a page template — `baseof.html` owns `header`/`main`/`aside`; page templates fill blocks only.
 - Never rewrite runtime markup strings in `main.js` for state changes — toggle classes or swap icon names instead.
 - Never put a global SCSS token or a literal value directly in a component rule body — use component variables (see SCSS component system).
 - Never do arithmetic on a `_config.scss` global inside a component rule body (e.g. `$space-normal * 2`).
 - Never load fonts from Google Fonts or any other third-party host. Fonts are local files in `blog/themes/template/static/fonts/`.
+- Never use a font family other than Source Sans 3 (all text) and Source Code Pro (`code`, `pre`, `kbd`, `samp`).
+- Never use dark mode, border radius, box shadows, gradients, horizontal rules, arrow glyphs or any color outside the six color tokens.
+- Never use oxblood (`--color-link`) as a background. It is only for link text, the current menu item and focus or hover outlines.
 
 Always:
 - Always check both `blog/layouts/` and `blog/themes/template/layouts/` before assuming a layout is single-sourced. `blog/layouts/` overrides the theme copy for site-specific behavior; edit the theme copy for the general case.
@@ -111,12 +114,12 @@ git commit -m "feat: add jwt authentication system
 
 ## Hugo / template conventions
 
-- `baseof.html` owns the HTML skeleton with semantic landmarks (header, main, footer); child templates fill blocks only.
+- `baseof.html` owns the HTML skeleton with semantic landmarks (header, main, aside); child templates fill blocks only.
 - Wrap page content in the shared container utility.
 - Put reusable view logic in focused `_partials/`; document non-obvious inputs.
 - Pass partial inputs explicitly, e.g. `dict "key" value` — never through globals.
 - Use semantic markup: appropriate navigation elements; alt text on every image; machine-readable dates via `<time datetime="...">`; external links use `target="_blank" rel="noopener noreferrer"`.
-- Design tokens for color, spacing, typography, and motion live in `_config.scss` only.
+- Design tokens for color, spacing, typography, and layout live in `_config.scss` only. The six colors and the two font families are `:root` custom properties declared there once, and the SCSS globals point at them.
 - Use Hugo Pipes for CSS/JS: unminified in development, minified/fingerprinted/cached in production.
 - Reuse existing layout helpers and tokens; do not introduce ad hoc measurements.
 - Render collections through shared list partials, pre-sorted before rendering, emitting human- and machine-readable metadata together.
@@ -135,13 +138,13 @@ Generic code-quality guidance (kept per instruction not to remove information, f
 Applies to `blog/themes/template/assets/css/_*.scss`, except `_config.scss`.
 
 Every component file must follow this order:
-1. Component variables at the top, grouped: Colors, Spacing, Sizes, Typography, Motion.
-2. Variable values reference `_config.scss` globals only, or `lighten()`/`darken()` of them.
+1. Component variables at the top, grouped: Colors, Spacing, Sizes, Typography (add Motion only for a link color transition of at most 150ms).
+2. Variable values reference `_config.scss` globals only. Derived colors (`lighten()`/`darken()`) are not allowed.
 3. Rule bodies use component variables only (see Boundaries).
 
 Media queries use the `breakpoint` mixin (see "Breakpoints, font sizes and gaps").
 
-Naming: `$component-element-property` — e.g. `$series-number-bg`, `$series-items-gap`, `$series-number-font-size`, `$series-font-weight`, `$series-transition-duration`.
+Naming: `$component-element-property` — e.g. `$series-number-bg`, `$series-items-gap`, `$series-number-font-size`, `$series-font-weight`.
 
 New component pattern:
 ```scss
@@ -150,8 +153,8 @@ New component pattern:
 // ============================================
 
 // Colors
-$widget-bg: $color-background-primary;
-$widget-text: $color-text-primary;
+$widget-bg: $color-stone;
+$widget-text: $color-ink;
 
 // Spacing
 $widget-padding: $space-normal;
@@ -160,18 +163,13 @@ $widget-padding: $space-normal;
 $widget-icon-size: $space-large;
 
 // Typography
-$widget-font-weight: $font-weight-normal;
-
-// Motion
-$widget-transition-duration: $motion-duration-normal;
-$widget-transition-easing: $motion-easing-normal;
+$widget-font-weight: $font-weight-strong;
 
 .widget {
   padding: $widget-padding;
   background: $widget-bg;
   color: $widget-text;
-  transition: background-color $widget-transition-duration
-    $widget-transition-easing;
+  font-weight: $widget-font-weight;
 }
 ```
 
@@ -185,23 +183,23 @@ Breakpoints, the base font size and the base gap are defined once in `_config.sc
 
 | Name | Starts at | Query |
 |---|---|---|
-| mobile | default | none, it is the base style |
-| tablet-portrait | 600px | `min-width: 37.5em` |
-| tablet-landscape | 900px | `min-width: 56.25em` |
-| desktop | 1200px | `min-width: 75em` |
+| mobile | default (640px and narrower) | none, it is the base style |
+| tablet | 641px | `min-width: 40.0625em` |
+| desktop | 1025px | `min-width: 64.0625em` |
 
 Breakpoint rules:
 - Write styles mobile first. The base rule is the mobile style.
-- Override upward with `@include breakpoint('tablet-portrait' | 'tablet-landscape' | 'desktop')`.
+- Override upward with `@include breakpoint('tablet' | 'desktop')`.
 - Never write a raw `@media` width. The mixin in `_config.scss` is the only place that emits a media query.
 - Never use `max-width` queries.
 - To change a breakpoint, change it in the `$breakpoints` map in `_config.scss` only.
 
 Font size rules:
 - `$font-size-base` is the one base font size. It is `1rem`.
-- `main.scss` sets the root `html` size per breakpoint from the `$font-size-root-*` percentages. Percentages respect the reader's browser font setting.
-- Every other font size is `$font-size-base` times a factor, defined in `_config.scss` (`$font-size-xs` up to `$font-size-brand`).
-- A new size is added to `_config.scss` as a factor of the base. Never use a literal font size.
+- `_base.scss` sets the root `html` size: `$font-size-root-mobile` (87.5%, 14px) on mobile and `$font-size-root` (100%, 16px) from tablet up. Percentages respect the reader's browser font setting.
+- Only four sizes exist, each `$font-size-base` times a factor in `_config.scss`: `$font-size-small` (0.875), `$font-size-base` (1), `$font-size-large` (1.25) and `$font-size-title` (2.25).
+- Only two weights exist: `$font-weight-normal` (400) and `$font-weight-strong` (600).
+- A new size is a design change. Never use a literal font size.
 - Font sizes are `rem` tokens. Do not use `em` scales for font sizes.
 
 Gap rules:
@@ -209,7 +207,7 @@ Gap rules:
 - Every margin, padding and gap is a `$space-*` token, defined in `_config.scss` as `$space-base` times a factor.
 - A new gap is added to `_config.scss` as a factor of the base. Never use a literal gap.
 
-Exception: `em` is allowed only for sizes that must follow the surrounding text, such as icon sizes and alignment offsets.
+Exception: `em` is allowed only for sizes that must follow the surrounding text, such as the paragraph margin (`$space-paragraph`), underline offsets and inline `code` (`font-size: 1em`). Each one is still a token in `_config.scss`.
 
 ## Front matter
 

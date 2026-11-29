@@ -1,0 +1,38 @@
+{{- $lang := lower (strings.TrimSpace .Type) -}}
+{{- $names := dict
+  "rust" "Rust"
+  "go" "Go"
+  "php" "PHP"
+  "js" "JavaScript"
+  "javascript" "JavaScript"
+  "ts" "TypeScript"
+  "typescript" "TypeScript"
+  "py" "Python"
+  "python" "Python"
+  "sh" "Shell"
+  "bash" "Shell"
+  "zsh" "Shell"
+  "shell" "Shell"
+  "console" "Shell"
+  "json" "JSON"
+  "yaml" "YAML"
+  "yml" "YAML"
+  "toml" "TOML"
+  "html" "HTML"
+  "css" "CSS"
+  "sql" "SQL"
+-}}
+{{- $label := "" -}}
+{{- if not (in (slice "" "text" "plaintext") $lang) -}}
+  {{- $label = default $lang (index $names $lang) -}}
+{{- end -}}
+{{- $file := .Attributes.file -}}
+<figure class="code">
+  {{- if or $label $file }}
+  <figcaption class="code-head">
+    {{- with $label }}<span class="label">{{ . }}</span>{{ end -}}
+    {{- with $file }}<span class="code-file">{{ . }}</span>{{ end -}}
+  </figcaption>
+  {{- end }}
+  {{ (transform.HighlightCodeBlock .).Wrapped }}
+</figure>

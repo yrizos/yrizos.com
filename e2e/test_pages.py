@@ -32,7 +32,7 @@ def _hrefs(locator) -> list[str]:
 
 
 def _site_title(page) -> str:
-    return page.locator(".site-title a").inner_text().strip()
+    return page.locator(".site-name").inner_text().strip()
 
 
 # Layout shared by every page
@@ -42,23 +42,56 @@ def _site_title(page) -> str:
 def test_navigation(page, path):
     visit(page, path)
 
-    nav = page.locator("nav.site-nav a")
+    nav = page.locator('nav[aria-label="Main"] a')
     assert nav.all_inner_texts() == ["Home", "Writing", "Reading", "About"]
     assert _hrefs(nav) == ["/", "/writing/", "/reading/", "/about/"]
-    assert page.locator(".site-title a").get_attribute("href") == "/"
+    assert page.locator(".site-name").get_attribute("href") == "/"
+    assert page.locator(".site-name").inner_text().strip() == "Yannis Rizos"
+    assert page.locator('nav[aria-label="Main"] .site-name').count() == 0
+
+
+@pytest.mark.parametrize(
+    "path,label",
+    [
+        ("/", "Home"),
+        ("/writing/", "Writing"),
+        (POSTS[0], "Writing"),
+        (TALKS[0], "Writing"),
+        ("/reading/", "Reading"),
+        ("/about/", "About"),
+    ],
+)
+def test_current_menu_item(page, path, label):
+    visit(page, path)
+
+    current = page.locator('nav[aria-label="Main"] a[aria-current="page"]')
+    assert current.count() == 1
+    assert current.inner_text() == label
 
 
 @pytest.mark.parametrize("path", ["/", "/writing/", "/reading/", "/about/"])
-def test_footer_social_links(page, path):
+def test_aside_comes_after_main_with_projects_and_elsewhere(page, path):
     visit(page, path)
 
-    links = page.locator("footer.site-footer .social-icons a")
-    labels = [links.nth(i).get_attribute("aria-label") for i in range(links.count())]
-    assert set(labels) == {"LinkedIn", "GitHub", "Medium", "Goodreads"}
-    for i in range(links.count()):
-        assert links.nth(i).get_attribute("target") == "_blank"
-        assert "noopener" in links.nth(i).get_attribute("rel")
-        assert links.nth(i).get_attribute("href").startswith("https://")
+    aside = page.locator("aside.site-aside")
+    assert aside.locator(".label").all_text_contents() == ["Projects", "Elsewhere"]
+    labels = aside.locator("a").all_inner_texts()
+    assert labels == [
+        "Leadership Micro Katas",
+        "Architectural Katas",
+        "LinkedIn",
+        "GitHub",
+        "Medium",
+        "Goodreads",
+        "RSS feed",
+    ]
+    external = aside.locator('a[href^="https://"]')
+    for i in range(external.count()):
+        assert external.nth(i).get_attribute("target") == "_blank"
+        assert "noopener" in external.nth(i).get_attribute("rel")
+    assert aside.evaluate("a => a.compareDocumentPosition(document.querySelector('main')) & Node.DOCUMENT_POSITION_PRECEDING") != 0
+    assert page.locator("footer, hr").count() == 0
+    assert page.locator("a.skip-link").get_attribute("href") == "#main"
 
 
 # Home
@@ -68,15 +101,25 @@ def test_home(page):
     visit(page, "/")
 
     assert page.title() == _site_title(page)
-    expect(page.locator(".hero h1")).not_to_be_empty()
-    assert page.locator(".posts-list-title").inner_text() == "Recent posts"
+    assert page.locator("main .label").all_text_contents() == ["Latest", "Recent writing", "About"]
 
-    items = page.locator(".posts-list-item")
-    assert items.count() > 0
+    hero = page.locator(".home-latest h1 a")
+    expect(hero).not_to_be_empty()
+    hero_href = hero.get_attribute("href")
+    assert hero_href in set(POSTS) | set(TALKS)
+    assert page.locator(".home-latest .more-link").get_attribute("href") == hero_href
+
+    listed = _hrefs(page.locator(".posts-list-item h3 a"))
+    assert 0 < len(listed) <= 5
+    assert hero_href not in listed
     dates = _dates(page.locator(".posts-list-item time[datetime]"))
     assert dates == sorted(dates, reverse=True)
+    assert _dates(page.locator(".home-latest time[datetime]"))[0] >= dates[0]
 
-    assert page.locator(".all-posts-link a").get_attribute("href") == "/writing/"
+    assert page.locator(".home-recent .more-link").get_attribute("href") == "/writing/"
+    assert page.locator(".home-about .more-link").get_attribute("href") == "/about/"
+    assert page.locator(".home-about .intro p").count() == 2
+    assert page.locator("main h1").count() == 1
     feed = page.locator('link[rel="alternate"][type="application/rss+xml"]')
     assert feed.get_attribute("href") == f"{BASE}/feed.xml"
 
@@ -223,7 +266,7 @@ def _check_slide_viewer(page) -> None:
     assert viewer.locator(".slide-viewer-arrow").count() == 2
 
     assert page.locator('link[rel="stylesheet"][href*="glide.core"]').count() == 1
-    assert page.locator('link[rel="stylesheet"][href*="glide.theme"]').count() == 1
+    assert page.locator('link[rel="stylesheet"][href*="glide.theme"]').count() == 0
     assert page.locator('script[src*="glide"]').count() == 1
     for i in range(glide_assets.count()):
         asset = glide_assets.nth(i)
@@ -252,8 +295,10 @@ def test_reading_lists_every_book_in_order(page):
     assert expected, "no books found in blog/content/reading"
     visit(page, "/reading/")
 
+    expect(page.locator("h1")).to_have_text("Reading")
+    assert page.locator("main .label").all_text_contents() == ["Recommendations"]
     items = page.locator(".book-item")
-    titles = [t.strip() for t in page.locator(".book-item .book-title").all_text_contents()]
+    titles = items.locator('meta[itemprop="name"]').evaluate_all("els => els.map(e => e.content)")
     assert len(titles) == len(set(titles)) == items.count()
     assert set(titles) == set(expected)
 
@@ -264,7 +309,10 @@ def test_reading_lists_every_book_in_order(page):
         book, item = expected[title], items.nth(i)
         author = book.get("author", "")
         assert item.get_attribute("itemtype") == "https://schema.org/Book"
-        assert item.locator(".book-author").text_content().strip() == author
+        link = item.locator("a.book-link")
+        assert link.get_attribute("href") == book["goodreads_url"]
+        assert link.get_attribute("target") == "_blank"
+        assert item.locator("figcaption, .book-title, .book-author").count() == 0
         cover = item.locator("img.book-cover-img")
         assert cover.get_attribute("alt") == f"Cover of the book {title} by {author}"
         isbn = item.locator('meta[itemprop="isbn"]')

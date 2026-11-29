@@ -1,117 +1,66 @@
 // ============================================
-// BOOKS LIST COMPONENT
+// BOOKS LIST
 // ============================================
 
-// Books list spacing
-$space-books-list-margin-top: $space-normal;
-$space-books-list-margin-bottom: $space-normal;
-$space-books-list-margin-bottom-content: $space-large;
-$space-books-list-gap: $space-large;
-$space-books-list-item-gap: $space-normal;
-$space-books-list-details-gap: $space-tiny;
+// Colors
+$books-cover-bg: $color-stone;
+$books-outline: $color-link;
 
-// Books list typography
-$font-books-list-heading-size: $font-size-3xl;
-$font-books-list-heading-bottom: $space-large;
+// Spacing
+$books-group-margin-top: $space-huge;
+$books-list-margin: $space-comfortable 0 0;
+$books-gap-mobile: $space-normal;
+$books-gap: $space-comfortable;
 
-// Books list colors
-$color-books-list-shadow: $color-shadow-primary;
+// Sizes
+$books-tile-min-mobile: $layout-cover-min-width-mobile;
+$books-tile-min: $layout-cover-min-width;
+$books-outline-width: $border-width-medium;
+$books-outline-offset: $border-width-medium;
+$books-cover-aspect-ratio: $layout-cover-aspect-ratio;
 
-// Books list sizes
-$size-books-list-grid-columns-desktop: 3;
-$size-books-list-grid-columns-tablet: 2;
-$size-books-list-grid-columns-mobile: 1;
-$size-books-list-cover-aspect-ratio: 2 / 3;
-$border-books-list-cover-radius: $border-radius-small;
-
-// Books list opacity
-$opacity-books-list-cover-image-hidden: 0;
-$opacity-books-list-cover-image-visible: 1;
-
-// Books list motion
-$motion-books-list-cover-duration: 0.3s;
-$motion-books-list-cover-easing: ease-in;
-
-.page-content h2:has(+ section) {
-  font-size: $font-books-list-heading-size;
-  margin-top: 0;
-  margin-bottom: $font-books-list-heading-bottom;
-}
-
-.page-content > section:first-of-type h2 {
-  margin-top: 0;
-}
-
-.page-content > section h2:has(+ .books-list) {
-  font-size: $font-books-list-heading-size;
+.reading-group {
+  margin-top: $books-group-margin-top;
 }
 
 .books-list {
   display: grid;
-  grid-template-columns: repeat($size-books-list-grid-columns-mobile, 1fr);
-  gap: $space-books-list-gap;
-  align-items: start;
-  margin-top: $space-books-list-margin-top;
-  margin-bottom: $space-books-list-margin-bottom;
+  grid-template-columns: repeat(auto-fill, minmax($books-tile-min-mobile, 1fr));
+  gap: $books-gap-mobile;
+  margin: $books-list-margin;
+  padding: 0;
+  list-style: none;
 
-  @include breakpoint('tablet-portrait') {
-    grid-template-columns: repeat($size-books-list-grid-columns-tablet, 1fr);
+  @include breakpoint('tablet') {
+    grid-template-columns: repeat(auto-fill, minmax($books-tile-min, 1fr));
+    gap: $books-gap;
   }
-
-  @include breakpoint('tablet-landscape') {
-    grid-template-columns: repeat($size-books-list-grid-columns-desktop, 1fr);
-  }
-}
-
-.page-content .books-list {
-  margin-bottom: $space-books-list-margin-bottom-content;
 }
 
 .book-item {
-  display: flex;
-  flex-direction: column;
-  gap: $space-books-list-item-gap;
-  margin: 0;
-  padding: 0;
-}
-
-.book-details {
-  display: flex;
-  flex-direction: column;
-  gap: $space-books-list-details-gap;
-}
-
-.page-content .book-title {
-  font-family: inherit;
-  font-size: inherit;
-  line-height: $line-height-body;
   margin: 0;
 }
 
-.book-author {
-  margin: 0;
+.book-link {
+  display: block;
+
+  &:hover,
+  &:focus-visible {
+    outline: $books-outline-width solid $books-outline;
+    outline-offset: $books-outline-offset;
+    text-decoration: none;
+  }
 }
 
 .book-cover {
   display: block;
-  aspect-ratio: $size-books-list-cover-aspect-ratio;
-  overflow: hidden;
-  border-radius: $border-books-list-cover-radius;
-  position: relative;
+  aspect-ratio: $books-cover-aspect-ratio;
+  background-color: $books-cover-bg;
+}
 
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    border-radius: $border-books-list-cover-radius;
-    box-shadow: 0 2px 8px $color-books-list-shadow;
-    opacity: $opacity-books-list-cover-image-hidden;
-    transition: opacity $motion-books-list-cover-duration $motion-books-list-cover-easing;
-    position: relative;
-  }
-
-  img.loaded {
-    opacity: $opacity-books-list-cover-image-visible;
-  }
+.book-cover-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }

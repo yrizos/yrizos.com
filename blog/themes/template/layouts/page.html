@@ -1,8 +1,11 @@
 {{ define "main" }}
   <article class="page">
-    <h1 class="page-title">{{ .Title }}</h1>
-    <div class="page-content">
-      {{ .Content }}
+    <header class="post-header">
+      <p class="label">About</p>
+      <h1 class="page-title">{{ .Title }}</h1>
+    </header>
+    <div class="page-content prose">
+      {{ .Content | replaceRE `<hr\s*/?>` "" | safeHTML }}
     </div>
   </article>
 {{ end }}

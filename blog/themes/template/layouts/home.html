@@ -1,14 +1,23 @@
 {{ define "main" }}
-  <section class="hero">
-    {{ partial "hero.html" . }}
+  {{- $limit := site.Params.recentPostsLimit | default 5 -}}
+  {{- $all := sort (union (where site.RegularPages "Section" "writing") (where site.RegularPages "Section" "speaking")) "Date" "desc" -}}
+  {{- if $all }}{{ with index $all 0 }}
+  <section class="home-latest">
+    <p class="label">Latest</p>
+    <h1 class="page-title"><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h1>
+    {{- if eq .Type "talk" -}}
+      {{ partial "talk-meta.html" (dict "page" . "isList" true) }}
+    {{- else -}}
+      {{ partial "post-meta.html" (dict "page" .) }}
+    {{- end }}
+    {{- with .Params.description | default .Summary }}
+    <div class="lede">{{ . }}</div>
+    {{- end }}
+    <a class="more-link" href="{{ .RelPermalink }}">Continue reading</a>
   </section>
-  {{ $limit := site.Params.recentPostsLimit | default 6 }}
-  {{- $writingPages := where site.RegularPages "Section" "writing" -}}
-  {{- $speakingPages := where site.RegularPages "Section" "speaking" -}}
-  {{- $recentPosts := union $writingPages $speakingPages -}}
-  {{ $recentPosts = first $limit (sort $recentPosts "Date" "desc") }}
-  {{ partial "posts-list.html" (dict "title" "Recent posts" "pages" $recentPosts) }}
-  <div class="all-posts-link">
-    <a href="/writing/">All posts {{ partial "icon" (dict "icon" "angles-right" "style" "solid") }}</a>
+  {{- end }}{{ end }}
+  <div class="home-section home-recent">
+    {{ partial "posts-list.html" (dict "title" "Recent writing" "pages" (first $limit (after 1 $all))) }}
+    <a class="more-link" href="/writing/">All posts</a>
   </div>
 {{ end }}

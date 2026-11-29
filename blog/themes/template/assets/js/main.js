@@ -119,7 +119,7 @@
       perView: 1,
       gap: 0,
       keyboard: true,
-      animationDuration: 400,
+      animationDuration: 0,
       animationTimingFunc: "ease-in-out",
       swipeThreshold: 80,
       dragThreshold: 120,

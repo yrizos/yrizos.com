@@ -2,35 +2,28 @@
 // INLINE CODE
 // ============================================
 
+// Typography
+$inline-code-font-family: $font-family-code;
+$inline-code-font-size: $font-size-inline;
+$inline-code-font-weight: $font-weight-normal;
+
 // Colors
-$inline-code-bg: lighten($color-background-primary, 5%);
-$inline-code-text: $color-text-primary;
-$inline-code-border: darken($color-background-primary, 10%);
+$inline-code-bg: $color-stone;
 
 // Spacing
-$inline-code-padding-vertical: $space-extra-small;
-$inline-code-padding-horizontal: $space-small;
+$inline-code-padding: $space-inline-code;
 
-// Typography
-$inline-code-font-family: 'Source Code Pro', 'Monaco', 'Menlo', 'Consolas', monospace;
-$inline-code-font-size: $font-size-sm;
+// Inline code inherits the surrounding size and text color. Blocks are styled in _syntax-override.scss.
+code:not(pre code) {
+  padding: $inline-code-padding;
+  background: $inline-code-bg;
+}
 
-// Border
-$inline-code-border-width: 1px;
-$inline-code-border-radius: 8px;
-// Motion
-$inline-code-transition-duration: $motion-duration-normal;
-$inline-code-transition-easing: $motion-easing-normal;
-
-// Inline code styling (code not inside pre or code blocks)
-code:not(pre code):not(.chroma code) {
-  background-color: $inline-code-bg;
-  color: $inline-code-text;
+code:not(pre code),
+kbd,
+samp {
   font-family: $inline-code-font-family;
   font-size: $inline-code-font-size;
-  font-weight: $font-weight-normal;
-  padding: $inline-code-padding-vertical $inline-code-padding-horizontal;
-  border-radius: $inline-code-border-radius;
-  border: $inline-code-border-width solid $inline-code-border;
-  white-space: nowrap;
+  font-weight: $inline-code-font-weight;
+  overflow-wrap: anywhere;
 }

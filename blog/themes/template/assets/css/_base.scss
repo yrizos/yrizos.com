@@ -1,0 +1,139 @@
+// ============================================
+// BASE
+// ============================================
+
+// Colors
+$base-text: $color-ink;
+$base-muted: $color-muted;
+$base-link: $color-link;
+$base-link-hover: $color-link-hover;
+$base-skip-bg: $color-paper;
+$base-page-bg: $color-paper;
+
+// Spacing
+$base-skip-padding: $space-small $space-normal;
+
+// Sizes
+$base-outline-width: $border-width-medium;
+$base-outline-offset: $border-width-medium;
+$base-link-underline-offset: $link-underline-offset;
+
+// Typography
+$base-font-size-small: $font-size-small;
+$base-font-size-text: $font-size-large;
+$base-font-size-title: $font-size-title;
+$base-font-weight: $font-weight-strong;
+$base-line-height-title: $line-height-title;
+$base-line-height-heading: $line-height-heading;
+$base-letter-spacing-title: $letter-spacing-title;
+$base-letter-spacing-label: $letter-spacing-label;
+
+html {
+  scrollbar-gutter: stable;
+  background: $base-page-bg;
+  font-size: $font-size-root-mobile;
+
+  @include breakpoint('tablet') {
+    font-size: $font-size-root;
+  }
+}
+
+@supports not (scrollbar-gutter: stable) {
+  html {
+    overflow-y: scroll;
+  }
+}
+
+body {
+  margin: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10000;
+  padding: $base-skip-padding;
+  background-color: $base-skip-bg;
+  color: $base-link;
+  transform: translateY(-100%);
+
+  &:focus {
+    transform: none;
+  }
+}
+
+a {
+  color: $base-link;
+  text-decoration: none;
+
+  &:hover {
+    color: $base-link-hover;
+    text-decoration: underline;
+    text-underline-offset: $base-link-underline-offset;
+  }
+
+  &:focus-visible {
+    outline: $base-outline-width solid $base-link;
+    outline-offset: $base-outline-offset;
+  }
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  color: $base-text;
+  font-size: $base-font-size-text;
+  font-weight: $base-font-weight;
+  line-height: $base-line-height-heading;
+}
+
+h1,
+.page-title {
+  font-size: $base-font-size-title;
+  line-height: $base-line-height-title;
+  letter-spacing: $base-letter-spacing-title;
+}
+
+.page-title a {
+  color: $base-text;
+
+  &:hover {
+    color: $base-link;
+    text-decoration: none;
+  }
+}
+
+p {
+  margin: 0;
+}
+
+.label {
+  margin: 0;
+  color: $base-muted;
+  font-size: $base-font-size-small;
+  font-weight: $base-font-weight;
+  line-height: inherit;
+  letter-spacing: $base-letter-spacing-label;
+  text-transform: uppercase;
+}
+
+a.label {
+  color: $base-link;
+}

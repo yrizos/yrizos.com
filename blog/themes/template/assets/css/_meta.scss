@@ -1,0 +1,15 @@
+// ============================================
+// META
+// ============================================
+
+// Colors
+$meta-text: $color-muted;
+
+// Typography
+$meta-font-size: $font-size-small;
+
+.meta {
+  margin: 0;
+  color: $meta-text;
+  font-size: $meta-font-size;
+}

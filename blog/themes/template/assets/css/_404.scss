@@ -2,43 +2,44 @@
 // 404 PAGE
 // ============================================
 
-// 404 page spacing
-$space-404-padding: $space-large;
-$space-404-gap: $space-normal;
+// Colors
+$not-found-bg: $color-paper;
+$not-found-text: $color-ink;
 
-// 404 page typography
-$font-404-title-size: $font-size-3xl;
-$font-404-title-family: $font-family-heading;
+// Spacing
+$not-found-padding: $space-large;
+$not-found-gap: $space-normal;
 
-// 404 page sizes
-$size-404-avatar: $size-avatar;
+// Sizes
+$not-found-avatar-size: $layout-avatar-size;
+
+// Typography
+$not-found-font-family: $font-family-text;
+$not-found-line-height: $line-height-body;
 
 .not-found-page {
   min-height: 100vh;
   margin: 0;
+  background-color: $not-found-bg;
+  color: $not-found-text;
+  font-family: $not-found-font-family;
+  line-height: $not-found-line-height;
 }
 
 .not-found {
-  min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: $space-404-gap;
+  gap: $not-found-gap;
+  min-height: 100vh;
+  padding: $not-found-padding;
   text-align: center;
-  padding: $space-404-padding;
 }
 
 .not-found__avatar {
-  width: $size-404-avatar;
-  height: $size-404-avatar;
-  border-radius: 50%;
-  object-fit: cover;
   display: block;
-}
-
-.not-found__title {
-  font-family: $font-404-title-family;
-  font-size: $font-404-title-size;
-  margin: 0;
+  width: $not-found-avatar-size;
+  height: $not-found-avatar-size;
+  object-fit: cover;
 }
