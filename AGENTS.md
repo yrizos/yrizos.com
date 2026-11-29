@@ -28,7 +28,7 @@ Never:
 - Never do arithmetic on a `_config.scss` global inside a component rule body (e.g. `$space-normal * 2`).
 - Never load fonts from Google Fonts or any other third-party host. Fonts are local files in `blog/themes/template/static/fonts/`.
 - Never use a font family other than Source Sans 3 (all text) and Source Code Pro (`code`, `pre`, `kbd`, `samp`).
-- Never use dark mode, border radius, box shadows, gradients, horizontal rules, arrow glyphs or any color outside the six color tokens.
+- Never use dark mode, border radius, box shadows, gradients, horizontal rules, arrow glyphs or any color outside the eight color tokens.
 - Never use oxblood (`--color-link`) as a background. It is only for link text, the current menu item and focus or hover outlines.
 
 Always:
@@ -119,7 +119,7 @@ git commit -m "feat: add jwt authentication system
 - Put reusable view logic in focused `_partials/`; document non-obvious inputs.
 - Pass partial inputs explicitly, e.g. `dict "key" value` — never through globals.
 - Use semantic markup: appropriate navigation elements; alt text on every image; machine-readable dates via `<time datetime="...">`; external links use `target="_blank" rel="noopener noreferrer"`.
-- Design tokens for color, spacing, typography, and layout live in `_config.scss` only. The six colors and the two font families are `:root` custom properties declared there once, and the SCSS globals point at them.
+- Design tokens for color, spacing, typography, and layout live in `_config.scss` only. The eight colors and the two font families are `:root` custom properties declared there once, and the SCSS globals point at them.
 - Use Hugo Pipes for CSS/JS: unminified in development, minified/fingerprinted/cached in production.
 - Reuse existing layout helpers and tokens; do not introduce ad hoc measurements.
 - Render collections through shared list partials, pre-sorted before rendering, emitting human- and machine-readable metadata together.

@@ -7,6 +7,7 @@
   --color-paper: #FFFFFF;
   --color-stone: #E5E1DB;
   --color-stone-deep: #D9D4CC;
+  --color-stone-dark: #918D89;
   --color-ink: #211E1C;
   --color-muted: #5F5952;
   --color-link: #6E1F27;
@@ -19,6 +20,7 @@
 $color-paper: var(--color-paper);
 $color-stone: var(--color-stone);
 $color-stone-deep: var(--color-stone-deep);
+$color-stone-dark: var(--color-stone-dark);
 $color-ink: var(--color-ink);
 $color-muted: var(--color-muted);
 $color-link: var(--color-link);
@@ -147,6 +149,7 @@ $layout-cover-columns-mobile: 2;
 // Border widths
 $border-width-thin: 1px;
 $border-width-medium: 2px;
+$border-width-thick: 4px;
 
 // Sizes
 $layout-avatar-size: 12rem;

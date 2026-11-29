@@ -27,13 +27,13 @@ The recognition came quickly, and it was uncomfortable. The job is to make the p
 
 One participant put it plainly:
 
-> _I still measure my productivity by code output. If I am not shipping code, I feel unproductive, but the job asks me to make others more productive._
+> I still measure my productivity by code output. If I am not shipping code, I feel unproductive, but the job asks me to make others more productive.
 
 That sentence is the whole transition. A tech lead does not stop being technical. They stop using their own output as the main proof that they are doing the job.
 
 The same recognition shows up a level higher. In [The Subtraction Job](https://blog.talentlms.io/posts/the-subtraction-job/), Konstantinos Chatzinikolakis opens with the manager’s version of it:
 
-> _For most of my first decade as a manager, I measured myself by what I added._
+> For most of my first decade as a manager, I measured myself by what I added.
 
 A tech lead feels it as code shipped, a manager as comments and rewrites added, yet it is the same trap underneath. The work changes before the identity has time to catch up.
 
@@ -75,13 +75,13 @@ The clearest signals were not the comments people offered at the end of the prog
 
 **Estimation changed daily behavior.** The most reported change had less to do with technique than with understanding what an estimate is actually for. One participant put it this way:
 
-> _Estimation is not about getting the number right, it is about surfacing what you do not know._
+> Estimation is not about getting the number right, it is about surfacing what you do not know.
 
 That distinction stuck. A commitment is a promise, while a prediction is only a forecast, and most teams quietly treat the second as if it were the first, then wonder why trust erodes.
 
 **Code review changed first.** One participant described the shift:
 
-> _I stopped writing vague comments like ‘this could be cleaner’ and started naming the actual risk, like ‘if this dual-update is missed, state becomes silently inconsistent.’_
+> I stopped writing vague comments like ‘this could be cleaner’ and started naming the actual risk, like ‘if this dual-update is missed, state becomes silently inconsistent.’
 
 The comments moved from opinion to observation, from preference to consequence. And they showed up in pull requests within days rather than weeks.
 

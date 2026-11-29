@@ -30,6 +30,7 @@ $shell-menu-column-gap: $space-roomy;
 $shell-menu-link-padding: $space-touch 0;
 $shell-aside-list-margin: $space-small 0 0;
 $shell-aside-link-padding: $space-touch 0;
+$shell-aside-link-padding-tablet: $space-extra-small 0;
 $shell-motto-margin: $space-extra-small 0 0;
 
 // Sizes
@@ -243,6 +244,10 @@ $shell-motto-line-height: $line-height-motto;
     color: $shell-text;
     font-size: $shell-ui-size;
     text-decoration: none;
+
+    @include breakpoint('tablet') {
+      padding: $shell-aside-link-padding-tablet;
+    }
 
     &:hover,
     &:active {
