@@ -2,28 +2,58 @@
 // POST SERIES
 // ============================================
 
+// Colors
+$series-border-color: $color-stone;
+
 // Spacing
-$series-gap: $space-extra-small;
+$series-item-padding: $space-small $space-normal;
 $series-number-gap: $space-small;
+$series-margin-bottom: $space-normal;
+$series-cover-margin-top: 0;
+
+// Sizes
+$series-border-width: $border-width-thin;
 
 // Typography
 $series-font-size: $font-size-base;
 $series-current-weight: $font-weight-strong;
 
+.post-series {
+  margin-bottom: $series-margin-bottom;
+  border: $series-border-width solid $series-border-color;
+}
+
+// The box margin alone sets the gap after the box, so it matches the gap before it.
+.post-header:has(.post-series) + .post-cover {
+  margin-top: $series-cover-margin-top;
+}
+
 .post-series-list {
   display: flex;
   flex-direction: column;
-  gap: $series-gap;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .post-series-item {
+  position: relative;
   display: flex;
   gap: $series-number-gap;
   margin: 0;
+  padding: $series-item-padding;
   font-size: $series-font-size;
+
+  & + & {
+    border-top: $series-border-width solid $series-border-color;
+  }
+}
+
+// Stretches the link over the whole item so the full row is clickable and hoverable.
+a.post-series-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
 }
 
 .post-series-number::after {
