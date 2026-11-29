@@ -4,7 +4,7 @@
     {{- range $groups := slice (dict "category" "currently-reading" "title" "Currently reading") (dict "category" "non-fiction" "title" "Recommendations - Non Fiction") (dict "category" "fiction" "title" "Recommendations - Fiction") }}
     <section class="reading-group">
       <h2 class="label" id="{{ $groups.category }}">{{ $groups.title }}<a class="label-anchor" href="#{{ $groups.category }}" aria-label="Link to {{ $groups.title }}">#</a></h2>
-      <ul class="books-list">
+      <ul class="books-list" role="list">
         {{- $allBooks := where (where $.Site.RegularPages "Section" "reading") "Params.category" $groups.category -}}
         {{- $sortedBooks := slice }}
         {{- range $allBooks }}

@@ -9,6 +9,8 @@ $slide-bullet-bg-active: $color-ink;
 $slide-bullet-bg-hover: $color-muted;
 $slide-button-text: $color-link;
 $slide-button-text-hover: $color-link-hover;
+$slide-bullet-bg-forced: $color-forced-inactive;
+$slide-bullet-bg-forced-active: $color-forced-active;
 
 // Spacing
 $slide-viewer-margin: $space-extra-large 0;
@@ -100,4 +102,15 @@ $slide-button-font-size: $font-size-base;
 
 .slide-viewer-bullet--active {
   background-color: $slide-bullet-bg-active;
+}
+
+@media (forced-colors: active) {
+  .slide-viewer-bullet {
+    forced-color-adjust: none;
+    background-color: $slide-bullet-bg-forced;
+  }
+
+  .slide-viewer-bullet--active {
+    background-color: $slide-bullet-bg-forced-active;
+  }
 }

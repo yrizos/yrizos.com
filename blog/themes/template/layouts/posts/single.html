@@ -8,7 +8,7 @@
       {{- if .Params.series_title }}
       <nav class="post-series" aria-labelledby="series-heading">
         <h2 id="series-heading" class="visually-hidden">Series: {{ .Params.series_title }}</h2>
-        <ol class="post-series-list">
+        <ol class="post-series-list" role="list">
           {{- $currentPage := . -}}
           {{- $seriesPages := where site.RegularPages "Params.series_title" .Params.series_title -}}
           {{- $seriesPages = sort $seriesPages "Params.series_order" -}}

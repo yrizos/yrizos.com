@@ -7,8 +7,8 @@
   <nav aria-label="Main">
     <ul class="menu">
       <li><a href="/"{{ if .IsHome }} aria-current="page"{{ end }}>Home</a></li>
-      <li><a href="/writing/"{{ if or (eq $section "writing") (eq $section "speaking") }} aria-current="page"{{ end }}>Writing</a></li>
-      <li><a href="/reading/"{{ if eq $section "reading" }} aria-current="page"{{ end }}>Reading</a></li>
+      <li><a href="/writing/"{{ if eq .RelPermalink "/writing/" }} aria-current="page"{{ else if or (eq $section "writing") (eq $section "speaking") }} aria-current="true"{{ end }}>Writing</a></li>
+      <li><a href="/reading/"{{ if eq .RelPermalink "/reading/" }} aria-current="page"{{ else if eq $section "reading" }} aria-current="true"{{ end }}>Reading</a></li>
       <li><a href="/about/"{{ if eq .RelPermalink "/about/" }} aria-current="page"{{ end }}>About</a></li>
     </ul>
   </nav>

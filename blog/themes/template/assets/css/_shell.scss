@@ -182,7 +182,7 @@ $shell-motto-line-height: $line-height-motto;
       text-underline-offset: $shell-hover-underline-offset;
     }
 
-    &[aria-current='page'] {
+    &[aria-current] {
       color: $shell-link;
       text-decoration: underline;
       text-decoration-thickness: $shell-underline-thickness;

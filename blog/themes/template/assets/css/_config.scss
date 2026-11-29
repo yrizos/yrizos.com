@@ -28,6 +28,10 @@ $color-muted: var(--color-muted);
 $color-link: var(--color-link);
 $color-link-hover: var(--color-link-hover);
 
+// System colors, used only inside forced-colors media queries
+$color-forced-active: CanvasText;
+$color-forced-inactive: GrayText;
+
 // Link underlines
 $link-underline-thickness: 1px;
 $link-underline-offset: 0.2em;

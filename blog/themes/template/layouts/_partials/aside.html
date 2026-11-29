@@ -2,7 +2,7 @@
   {{- with site.Params.projects }}
   <section class="aside-group">
     <h2 class="label">Projects</h2>
-    <ul class="aside-list">
+    <ul class="aside-list" role="list">
       {{- range . }}
       <li><a href="{{ .url }}" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">{{ .name }}</a></li>
       {{- end }}
@@ -11,7 +11,7 @@
   {{- end }}
   <section class="aside-group">
     <h2 class="label">Elsewhere</h2>
-    <ul class="aside-list">
+    <ul class="aside-list" role="list">
       {{- with site.Params.social.linkedin }}
       <li><a href="{{ . }}" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">LinkedIn</a></li>
       {{- end }}

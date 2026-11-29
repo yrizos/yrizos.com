@@ -8,7 +8,7 @@ Renders a labelled list of posts.
   {{- if .title }}
   <h2 class="label posts-list-title">{{ .title }}</h2>
   {{- end }}
-  <ul class="posts-list">
+  <ul class="posts-list" role="list">
     {{- range .pages }}
     <li class="posts-list-item">
       <h3 class="posts-list-heading"><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h3>

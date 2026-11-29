@@ -118,7 +118,7 @@
       startAt: 0,
       perView: 1,
       gap: 0,
-      keyboard: true,
+      keyboard: false,
       animationDuration: 0,
       animationTimingFunc: "ease-in-out",
       swipeThreshold: 80,
@@ -163,9 +163,22 @@
           bullet.removeAttribute("aria-current");
         }
       });
+    });
+
+    // Announce only after the reader changes slides, never on page load
+    glide.on("run", function () {
       if (status) {
         status.textContent =
           "Slide " + (glide.index + 1) + " of " + bullets.length;
+      }
+    });
+
+    // Arrow keys work only while focus is inside the viewer
+    slideViewer.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowLeft") {
+        glide.go("<");
+      } else if (event.key === "ArrowRight") {
+        glide.go(">");
       }
     });
 
