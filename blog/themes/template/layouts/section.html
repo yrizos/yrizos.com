@@ -4,7 +4,7 @@
     <div class="page-content prose">{{ .Content }}</div>
     {{- $pages := cond (eq .Section "writing") (partial "content-pages.html") (sort .Pages "Date" "desc") }}
     {{ range $pages.GroupByDate "2006" }}
-      {{ partial "posts-list.html" (dict "title" .Key "pages" .Pages) }}
+      {{ partial "posts-list.html" (dict "title" .Key "pages" .Pages "anchor" (eq $.Section "writing")) }}
     {{ end }}
   </div>
 {{- end -}}

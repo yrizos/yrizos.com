@@ -193,8 +193,9 @@ a.label {
   color: $base-link-color;
 }
 
-.label-anchor {
+a.label-anchor {
   margin-left: $base-label-anchor-margin-left;
+  text-decoration: none;
 
   &:hover {
     text-decoration: none;
@@ -204,6 +205,7 @@ a.label {
     opacity: $base-label-anchor-opacity;
 
     .label:hover &,
+    h2:hover &,
     &:focus-visible {
       opacity: $base-label-anchor-opacity-active;
     }

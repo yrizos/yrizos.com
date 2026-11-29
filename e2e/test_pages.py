@@ -147,6 +147,15 @@ def test_home(page):
     assert structured["Person"]["sameAs"]
 
 
+def _assert_h2_anchors(page, scope):
+    headings = page.locator(f"{scope} h2")
+    for i in range(headings.count()):
+        heading = headings.nth(i)
+        assert heading.get_attribute("id")
+        link = heading.locator("a.label-anchor")
+        assert link.get_attribute("href") == f"#{heading.get_attribute('id')}"
+
+
 # Lists
 
 
@@ -159,8 +168,10 @@ def test_writing_list_merges_posts_and_talks_by_year(page):
     years = []
     for i in range(sections.count()):
         section = sections.nth(i)
-        year = int(section.locator(".posts-list-title").inner_text())
+        title = section.locator(".posts-list-title")
+        year = int(title.get_attribute("id"))
         years.append(year)
+        assert title.locator("a.label-anchor").get_attribute("href") == f"#{year}"
         dates = _dates(section.locator("time[datetime]"))
         assert dates
         assert all(d.year == year for d in dates)
@@ -188,6 +199,7 @@ def test_post(page, path):
     _dates(page.locator("header.post-header time.post-meta__date"))
     assert re.fullmatch(r"\d+ min read", page.locator(".post-meta__reading").inner_text().strip())
     assert page.locator(".post-content").inner_text().strip()
+    _assert_h2_anchors(page, ".post-content")
 
     license_link = page.locator(".post-license a")
     assert license_link.get_attribute("href") == CC_BY
@@ -364,6 +376,7 @@ def test_about(page):
 
     assert page.locator("article.page h1.page-title").text_content().strip()
     assert page.locator(".page-content").inner_text().strip()
+    _assert_h2_anchors(page, ".page-content")
 
 
 def test_404_page(page):

@@ -3,10 +3,15 @@ Renders a labelled list of posts.
 
 @context {string} title The label to display above the list.
 @context {slice} pages The pages to display in the list, already sorted.
+@context {bool} [anchor] Give the label an id and an anchor link.
 */ -}}
 <section class="posts-list-section">
   {{- if .title }}
+  {{- if .anchor }}
+  <h2 class="label posts-list-title" id="{{ .title }}">{{ .title }}<a class="label-anchor" href="#{{ .title }}" aria-label="Link to {{ .title }}">#</a></h2>
+  {{- else }}
   <h2 class="label posts-list-title">{{ .title }}</h2>
+  {{- end }}
   {{- end }}
   <ul class="posts-list" role="list">
     {{- range .pages }}

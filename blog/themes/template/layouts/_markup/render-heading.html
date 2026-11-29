@@ -1,0 +1,5 @@
+{{- if eq .Level 2 -}}
+<h2 id="{{ .Anchor }}">{{ .Text | safeHTML }}<a class="label-anchor" href="#{{ .Anchor }}" aria-label="Link to {{ .PlainText }}">#</a></h2>
+{{- else -}}
+<h{{ .Level }} id="{{ .Anchor }}">{{ .Text | safeHTML }}</h{{ .Level }}>
+{{- end -}}
