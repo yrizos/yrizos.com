@@ -131,8 +131,8 @@ book: $(PYTHON_STAMP) ## Fill a book's missing isbn and cover (FILE=blog/content
 	@$(PYTHON_RUN) python scripts/book.py --file "$(FILE)"
 
 .PHONY: book-add
-book-add: $(PYTHON_STAMP) ## Add a book (TITLE=... AUTHOR=... ISBN=... ORDER=1000)
-	@$(subst -it ,,$(PYTHON_RUN)) python scripts/book.py --title "$$TITLE" --author "$$AUTHOR" --isbn "$$ISBN" --order "$$ORDER"
+book-add: $(PYTHON_STAMP) ## Add a book (TITLE=... AUTHOR=... ISBN=... ORDER=1000 CATEGORY=currently-reading|non-fiction|fiction)
+	@$(subst -it ,,$(PYTHON_RUN)) python scripts/book.py --title "$$TITLE" --author "$$AUTHOR" --isbn "$$ISBN" --order "$$ORDER" --category "$$CATEGORY"
 
 .PHONY: books
 books: ## Fill the missing isbn and cover of every book

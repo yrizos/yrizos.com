@@ -2,6 +2,7 @@
 title = "Masters of Doom: How Two Guys Created an Empire and Transformed Pop Culture"
 author = "David Kushner"
 order = 360
+category = "non-fiction"
 draft = false
 goodreads_url = "https://www.goodreads.com/book/show/6603887"
 goodreads_book_id = "6603887"

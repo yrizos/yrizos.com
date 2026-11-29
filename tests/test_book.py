@@ -68,11 +68,14 @@ def test_add_book_creates_the_file_named_after_title_and_author(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.setattr(book, "BOOKS", tmp_path)
-    file = book.add_book("Einstein's Dreams", "Alan Lightman", "0000", 1000)
+    file = book.add_book(
+        "Einstein's Dreams", "Alan Lightman", "0000", 1000, "non-fiction"
+    )
     assert file == tmp_path / "einsteins-dreams-alan-lightman.md"
     text = file.read_text(encoding="utf-8")
     assert 'title = "Einstein\'s Dreams"' in text
     assert "order = 1000" in text
+    assert 'category = "non-fiction"' in text
     assert 'isbn = "0000"' in text
 
 
@@ -80,9 +83,9 @@ def test_add_book_refuses_an_existing_file(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.setattr(book, "BOOKS", tmp_path)
-    book.add_book("Example", "Someone", "", 1000)
+    book.add_book("Example", "Someone", "", 1000, "fiction")
     with pytest.raises(SystemExit):
-        book.add_book("Example", "Someone", "", 1000)
+        book.add_book("Example", "Someone", "", 1000, "fiction")
 
 
 def test_slug_matches_the_existing_book_files() -> None:

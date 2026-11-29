@@ -1,10 +1,11 @@
 {{ define "main" }}
   <section class="reading page">
     <h1 class="page-title">Reading</h1>
+    {{- range $groups := slice (dict "category" "currently-reading" "title" "Currently reading") (dict "category" "non-fiction" "title" "Recommendations - Non Fiction") (dict "category" "fiction" "title" "Recommendations - Fiction") }}
     <section class="reading-group">
-      <h2 class="label">Recommendations</h2>
+      <h2 class="label">{{ $groups.title }}</h2>
       <ul class="books-list">
-        {{- $allBooks := where .Site.RegularPages "Section" "reading" -}}
+        {{- $allBooks := where (where $.Site.RegularPages "Section" "reading") "Params.category" $groups.category -}}
         {{- $sortedBooks := slice }}
         {{- range $allBooks }}
           {{- $sortKey := printf "%05d-%s" (int (.Params.order | default 1000)) .Title }}
@@ -36,5 +37,6 @@
         {{- end }}
       </ul>
     </section>
+    {{- end }}
   </section>
 {{ end }}

@@ -25,6 +25,7 @@ def _say(message: str, style: str = "") -> None:
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BOOKS = ROOT / "blog" / "content" / "reading"
 DEFAULT_ORDER = 1000
+CATEGORIES = ["currently-reading", "non-fiction", "fiction"]
 LOOKUP_TIMEOUT = 5
 DOWNLOAD_TIMEOUT = 30
 # A missing cover comes back as a small "no image available" placeholder (1.7 KB seen), so a real cover is far larger.
@@ -207,6 +208,7 @@ NEW_BOOK = """+++
 title = {title}
 author = {author}
 order = {order}
+category = {category}
 draft = false
 goodreads_url = ""
 goodreads_book_id = ""
@@ -222,7 +224,9 @@ def _slug(title: str, author: str) -> str:
     return re.sub(r"\W+", "-", text).strip("-")
 
 
-def add_book(title: str, author: str, isbn: str, order: int) -> pathlib.Path:
+def add_book(
+    title: str, author: str, isbn: str, order: int, category: str
+) -> pathlib.Path:
     """Create the book file with the details given, ready for fill_book to complete."""
     file = BOOKS / f"{_slug(title, author)}.md"
     if file.exists():
@@ -232,6 +236,7 @@ def add_book(title: str, author: str, isbn: str, order: int) -> pathlib.Path:
             title=json.dumps(title, ensure_ascii=False),
             author=json.dumps(author, ensure_ascii=False),
             order=order,
+            category=json.dumps(category),
             isbn=json.dumps(isbn),
         ),
         encoding="utf-8",
@@ -295,11 +300,14 @@ def main() -> None:
     parser.add_argument("--author")
     parser.add_argument("--isbn", default="")
     parser.add_argument("--order", type=int, default=DEFAULT_ORDER)
+    parser.add_argument("--category", choices=CATEGORIES)
     args = parser.parse_args()
     if args.title:
         if not args.author:
             parser.error("--author is required with --title")
-        file = add_book(args.title, args.author, args.isbn, args.order)
+        if not args.category:
+            parser.error("--category is required with --title")
+        file = add_book(args.title, args.author, args.isbn, args.order, args.category)
     elif args.file:
         file = args.file
     else:
