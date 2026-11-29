@@ -2,6 +2,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 {{- $homeTitle := printf "%s | Dad | Coder | Reader | Gamer" site.Title -}}
 {{- $fallbackImage := "images/avatar/avatar-600x600.jpg" | absURL -}}
+{{- $langParts := split (site.LanguageCode | default "en-US") "-" -}}
+{{- $ogLocale := printf "%s_%s" (index $langParts 0) (upper (index $langParts (sub (len $langParts) 1))) -}}
 <title>{{ if .IsHome }}{{ $homeTitle }}{{ else }}{{ printf "%s | %s" .Title site.Title }}{{ end }}</title>
 {{- if eq .Kind "404" }}
 <meta name="robots" content="noindex">
@@ -21,7 +23,7 @@
   <meta property="og:site_name" content="{{ site.Title }}">
   <meta property="og:url" content="{{ .Permalink }}">
   <meta property="og:description" content="{{ $description }}">
-  <meta property="og:locale" content="{{ site.LanguageCode | replace "-" "_" | default "en_US" }}">
+  <meta property="og:locale" content="{{ $ogLocale }}">
   <meta property="og:image" content="{{ $fallbackImage }}">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="{{ $homeTitle }}">
@@ -40,7 +42,7 @@
       {{- $rawDescription = "Books I'm currently reading and my favorite reads." -}}
     {{- end }}
   {{- end }}
-  {{- $description := strings.TrimSpace (truncate 160 (plainify $rawDescription)) -}}
+  {{- $description := strings.TrimSpace (truncate 160 (plainify $rawDescription | htmlUnescape)) -}}
   {{- if $description }}
     <meta name="description" content="{{ $description }}">
   {{- end }}
@@ -49,7 +51,7 @@
   <meta property="og:title" content="{{ .Title }}">
   <meta property="og:site_name" content="{{ site.Title }}">
   <meta property="og:url" content="{{ .Permalink }}">
-  <meta property="og:locale" content="{{ site.LanguageCode | replace "-" "_" | default "en_US" }}">
+  <meta property="og:locale" content="{{ $ogLocale }}">
   <meta property="og:image" content="{{ $fallbackImage }}">
   {{- if $description }}
     <meta property="og:description" content="{{ $description }}">
@@ -66,7 +68,7 @@
   {{- end }}
 {{- else if .IsPage }}
   {{- $rawDescription := .Params.description | default .Params.summary | default .Summary | default .Content -}}
-  {{- $description := strings.TrimSpace (truncate 160 (plainify $rawDescription)) -}}
+  {{- $description := strings.TrimSpace (truncate 160 (plainify $rawDescription | htmlUnescape)) -}}
   {{- if $description }}
     <meta name="description" content="{{ $description }}">
   {{- end }}
@@ -76,7 +78,7 @@
   <meta property="og:title" content="{{ .Title }}">
   <meta property="og:site_name" content="{{ site.Title }}">
   <meta property="og:url" content="{{ .Permalink }}">
-  <meta property="og:locale" content="{{ site.LanguageCode | replace "-" "_" | default "en_US" }}">
+  <meta property="og:locale" content="{{ $ogLocale }}">
   {{- if $description }}
     <meta property="og:description" content="{{ $description }}">
   {{- end }}

@@ -35,7 +35,7 @@
     <figure class="post-cover">
       <picture>
         <source srcset="{{ $webp.RelPermalink }}" type="image/webp">
-        <img src="{{ $imageResource.RelPermalink }}" alt="{{ .Params.imageAlt | default .Title }}" width="{{ $imageResource.Width }}" height="{{ $imageResource.Height }}" loading="eager" class="post-cover-img">
+        <img src="{{ $imageResource.RelPermalink }}" alt="{{ .Params.imageAlt | default .Title }}" width="{{ $imageResource.Width }}" height="{{ $imageResource.Height }}" loading="eager" fetchpriority="high" class="post-cover-img">
       </picture>
     </figure>
     {{- end }}

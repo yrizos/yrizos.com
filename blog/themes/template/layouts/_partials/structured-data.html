@@ -3,91 +3,56 @@
 {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "name": {{ site.Title | jsonify }},
-  "url": {{ .Permalink | jsonify }},
-  "description": {{ (site.Params.description | default site.Title) | jsonify }}
+  "name": {{ site.Title }},
+  "url": {{ .Permalink }},
+  "description": {{ (site.Params.description | default site.Title) }}
 }
 </script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Person",
-  "name": {{ site.Title | jsonify }},
-  "url": {{ .Permalink | jsonify }}{{- if site.Params.social.linkedin }},
+  "name": {{ site.Title }},
+  "url": {{ .Permalink }}{{- if site.Params.social.linkedin }},
   "sameAs": [
-    {{ site.Params.social.linkedin | jsonify }}{{- if site.Params.social.github }},
-    {{ site.Params.social.github | jsonify }}{{- end }}{{- if site.Params.social.medium }},
-    {{ site.Params.social.medium | jsonify }}{{- end }}{{- if site.Params.social.goodreads }},
-    {{ site.Params.social.goodreads | jsonify }}{{- end }}
+    {{ site.Params.social.linkedin }}{{- if site.Params.social.github }},
+    {{ site.Params.social.github }}{{- end }}{{- if site.Params.social.medium }},
+    {{ site.Params.social.medium }}{{- end }}{{- if site.Params.social.goodreads }},
+    {{ site.Params.social.goodreads }}{{- end }}
   ]{{- end }}
 }
 </script>
 {{- else if .IsPage }}
   {{- $isArticle := or (eq .Section "writing") (eq .Params.type "posts") (eq .Params.type "talk") -}}
-  {{- $isTalk := or (eq .Section "speaking") (eq .Params.type "talk") -}}
   {{- if $isArticle }}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": {{ .Title | jsonify }},
-  "url": {{ .Permalink | jsonify }},
+  "headline": {{ .Title }},
+  "url": {{ .Permalink }},
   {{- with .PublishDate | default .Date }}
-  "datePublished": {{ .Format "2006-01-02T15:04:05Z07:00" | jsonify }},
+  "datePublished": {{ .Format "2006-01-02T15:04:05Z07:00" }},
   {{- end }}
   {{- with .Lastmod }}
-  "dateModified": {{ .Format "2006-01-02T15:04:05Z07:00" | jsonify }},
+  "dateModified": {{ .Format "2006-01-02T15:04:05Z07:00" }},
   {{- end }}
   "author": {
     "@type": "Person",
-    "name": {{ site.Title | jsonify }},
-    "url": {{ site.Home.Permalink | jsonify }}
+    "name": {{ site.Title }},
+    "url": {{ site.Home.Permalink }}
   },
   "publisher": {
     "@type": "Person",
-    "name": {{ site.Title | jsonify }}
+    "name": {{ site.Title }}
   }{{- $description := .Params.description | default .Params.summary | default .Summary | default "" -}}{{ if $description }},
-  "description": {{ (strings.TrimSpace (truncate 160 (plainify $description))) | jsonify }}{{ end }}{{- with .Params.image }},
-  "image": {{ . | absURL | jsonify }}{{ end }}{{- with .Params.tags }},
-  "keywords": {{ . | jsonify }}{{ end }},
+  "description": {{ (strings.TrimSpace (truncate 160 (plainify $description | htmlUnescape))) }}{{ end }}{{- with .Params.image }},
+  "image": {{ . | absURL }}{{ end }}{{- with .Params.tags }},
+  "keywords": {{ . }}{{ end }},
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": {{ .Permalink | jsonify }}
+    "@id": {{ .Permalink }}
   }
-}
-</script>
-  {{- end }}
-  {{- if $isTalk }}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Event",
-  "name": {{ .Title | jsonify }}{{- if .Params.subtitle }},
-  "alternateName": {{ .Params.subtitle | jsonify }}{{- end }},
-  "url": {{ .Permalink | jsonify }}{{- with .Params.event }},
-  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-  "eventStatus": "https://schema.org/EventScheduled",
-  "location": {
-    "@type": "Place"{{- with $.Params.venue }},
-    "name": {{ . | jsonify }}{{- end }}
-  },
-  "organizer": {
-    "@type": "Organization",
-    "name": {{ . | jsonify }}{{- with $.Params.event_url }},
-    "url": {{ . | jsonify }}{{- end }}
-  }{{- end }}{{- with .PublishDate | default .Date }},
-  "startDate": {{ .Format "2006-01-02T15:04:05Z07:00" | jsonify }}{{- end }}{{- $description := .Params.description | default .Params.summary | default .Summary | default "" -}}{{ if $description }},
-  "description": {{ (strings.TrimSpace (truncate 160 (plainify $description))) | jsonify }}{{ end }}{{- with .Params.image }},
-  "image": {{ . | absURL | jsonify }}{{ end }},
-  "performer": {
-    "@type": "Person",
-    "name": {{ site.Title | jsonify }},
-    "url": {{ site.Home.Permalink | jsonify }}
-  }{{- with .Params.co_presenter }},
-  "additionalPerformer": {
-    "@type": "Person",
-    "name": {{ . | jsonify }}
-  }{{- end }}
 }
 </script>
   {{- end }}
@@ -95,13 +60,13 @@
 {
   "@context": "https://schema.org",
   "@type": "Person",
-  "name": {{ site.Title | jsonify }},
-  "url": {{ site.Home.Permalink | jsonify }}{{- if site.Params.social.linkedin }},
+  "name": {{ site.Title }},
+  "url": {{ site.Home.Permalink }}{{- if site.Params.social.linkedin }},
   "sameAs": [
-    {{ site.Params.social.linkedin | jsonify }}{{- if site.Params.social.github }},
-    {{ site.Params.social.github | jsonify }}{{- end }}{{- if site.Params.social.medium }},
-    {{ site.Params.social.medium | jsonify }}{{- end }}{{- if site.Params.social.goodreads }},
-    {{ site.Params.social.goodreads | jsonify }}{{- end }}
+    {{ site.Params.social.linkedin }}{{- if site.Params.social.github }},
+    {{ site.Params.social.github }}{{- end }}{{- if site.Params.social.medium }},
+    {{ site.Params.social.medium }}{{- end }}{{- if site.Params.social.goodreads }},
+    {{ site.Params.social.goodreads }}{{- end }}
   ]{{- end }}
 }
 </script>
