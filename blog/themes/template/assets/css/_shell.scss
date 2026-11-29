@@ -109,15 +109,11 @@ $shell-motto-line-height: $line-height-motto;
 
   @include breakpoint('tablet') {
     max-width: $shell-inner-max-width;
+    text-align: right;
   }
 }
 
-.site-aside-inner {
-  text-align: right;
-}
-
 .site-header-inner {
-  text-align: right;
   gap: $shell-header-gap-mobile;
 
   @include breakpoint('tablet') {
