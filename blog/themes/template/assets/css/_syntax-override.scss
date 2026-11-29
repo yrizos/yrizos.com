@@ -16,6 +16,7 @@ $code-focus-color: $color-link;
 // The negative inline margin outdents the panel so code lines up with the paragraph text.
 $code-block-outdent: -$space-roomy;
 $code-block-margin: $space-large $code-block-outdent;
+$code-block-margin-tablet: $space-large 0;
 $code-pad-left: unquote("max(#{$space-roomy}, env(safe-area-inset-left))");
 $code-pad-right: unquote("max(#{$space-roomy}, env(safe-area-inset-right))");
 $code-head-padding: $space-normal $code-pad-right 0 $code-pad-left;
@@ -41,6 +42,10 @@ figure.code,
 div.highlight {
   margin: $code-block-margin;
   background: $code-bg;
+
+  @include breakpoint('tablet') {
+    margin: $code-block-margin-tablet;
+  }
 }
 
 figure.code div.highlight {
