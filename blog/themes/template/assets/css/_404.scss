@@ -3,12 +3,18 @@
 // ============================================
 
 // Colors
-$not-found-bg: $color-paper;
+$not-found-bg: $color-stone;
+$not-found-avatar-bg: $color-paper;
 $not-found-text: $color-ink;
+$not-found-title-color: $color-muted;
 
 // Spacing
 $not-found-padding: $space-large;
-$not-found-gap: $space-normal;
+$not-found-avatar-gap: $space-large;
+$not-found-avatar-top: -($space-bottom + $space-huge);
+$not-found-title-gap: $space-extra-small;
+$not-found-text-gap: $space-extra-large;
+$not-found-avatar-padding: $space-normal;
 
 // Sizes
 $not-found-avatar-size: $layout-avatar-size;
@@ -16,6 +22,13 @@ $not-found-avatar-size: $layout-avatar-size;
 // Typography
 $not-found-font-family: $font-family-text;
 $not-found-line-height: $line-height-body;
+$not-found-code-font-size: $font-size-display;
+$not-found-code-line-height: 1;
+$not-found-code-font-weight: $font-weight-strong;
+$not-found-title-font-size: $font-size-large;
+$not-found-title-letter-spacing: $letter-spacing-label;
+$not-found-title-font-weight: $font-weight-strong;
+$not-found-text-font-size: $font-size-large;
 
 .not-found-page {
   min-height: 100vh;
@@ -31,7 +44,6 @@ $not-found-line-height: $line-height-body;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: $not-found-gap;
   min-height: 100vh;
   padding: $not-found-padding;
   text-align: center;
@@ -41,5 +53,32 @@ $not-found-line-height: $line-height-body;
   display: block;
   width: $not-found-avatar-size;
   height: $not-found-avatar-size;
+  box-sizing: content-box;
+  padding: $not-found-avatar-padding;
+  border-radius: 50%;
+  background-color: $not-found-avatar-bg;
+  margin-top: $not-found-avatar-top;
+  margin-bottom: $not-found-avatar-gap;
   object-fit: cover;
+}
+
+.not-found__code {
+  margin: 0;
+  font-size: $not-found-code-font-size;
+  font-weight: $not-found-code-font-weight;
+  line-height: $not-found-code-line-height;
+}
+
+.not-found__title {
+  margin: $not-found-title-gap 0 0;
+  color: $not-found-title-color;
+  font-size: $not-found-title-font-size;
+  font-weight: $not-found-title-font-weight;
+  letter-spacing: $not-found-title-letter-spacing;
+  text-transform: uppercase;
+}
+
+.not-found__text {
+  margin: $not-found-text-gap 0 0;
+  font-size: $not-found-text-font-size;
 }
