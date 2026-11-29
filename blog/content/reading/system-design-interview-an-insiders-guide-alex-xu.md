@@ -1,5 +1,5 @@
 +++
-title = "System Design Interview – An insider's guide"
+title = "System Design Interview"
 author = "Alex Xu"
 order = 1000
 category = "currently-reading"
