@@ -213,7 +213,7 @@ def _check_series(page, title: str) -> None:
     numbers = [int(n) for n in nav.locator(".post-series-number").all_inner_texts()]
     assert numbers == sorted(numbers)
     assert len(set(numbers)) == count
-    assert nav.locator("h3").text_content().startswith("Series:")
+    assert nav.locator("h2").text_content().startswith("Series:")
     assert nav.locator(".post-series-item--current").count() == 1
     current = nav.locator('[aria-current="location"]')
     assert current.count() == 1

@@ -151,14 +151,22 @@
     }
 
     // Update active bullet on slide change
+    const status = slideViewer.querySelector("[data-slide-status]");
+
     glide.on(["mount.after", "run"], function () {
       bullets.forEach(function (bullet, index) {
         if (index === glide.index) {
           bullet.classList.add("slide-viewer-bullet--active");
+          bullet.setAttribute("aria-current", "true");
         } else {
           bullet.classList.remove("slide-viewer-bullet--active");
+          bullet.removeAttribute("aria-current");
         }
       });
+      if (status) {
+        status.textContent =
+          "Slide " + (glide.index + 1) + " of " + bullets.length;
+      }
     });
 
     bullets.forEach(function (bullet, index) {

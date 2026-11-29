@@ -8,6 +8,7 @@ $prose-text: $color-ink;
 $prose-rule: $color-stone;
 $prose-quote-rule: $color-stone-dark;
 $prose-quote-bg: $color-stone;
+$prose-focus-color: $color-link;
 
 // Spacing
 $prose-paragraph-margin: 0 0 $space-paragraph;
@@ -22,6 +23,8 @@ $prose-underline-thickness: $link-underline-thickness;
 $prose-underline-offset: $link-underline-offset;
 $prose-rule-width: $border-width-thin;
 $prose-quote-rule-width: $border-width-thick;
+$prose-focus-width: $border-width-medium;
+$prose-focus-offset: $border-width-medium;
 
 // Typography
 $prose-font-size: $font-size-large;
@@ -95,11 +98,18 @@ $prose-weight-strong: $font-weight-strong;
     height: auto;
   }
 
-  table {
-    display: block;
+  .table-scroll {
     max-width: 100%;
     margin: $prose-paragraph-margin;
     overflow-x: auto;
+
+    &:focus-visible {
+      outline: $prose-focus-width solid $prose-focus-color;
+      outline-offset: $prose-focus-offset;
+    }
+  }
+
+  table {
     border-collapse: collapse;
     font-size: $prose-font-size;
     line-height: $prose-line-height;

@@ -17,7 +17,8 @@
   "sameAs": [
     {{ site.Params.social.linkedin | jsonify }}{{- if site.Params.social.github }},
     {{ site.Params.social.github | jsonify }}{{- end }}{{- if site.Params.social.medium }},
-    {{ site.Params.social.medium | jsonify }}{{- end }}
+    {{ site.Params.social.medium | jsonify }}{{- end }}{{- if site.Params.social.goodreads }},
+    {{ site.Params.social.goodreads | jsonify }}{{- end }}
   ]{{- end }}
 }
 </script>
@@ -46,7 +47,7 @@
     "@type": "Person",
     "name": {{ site.Title | jsonify }}
   }{{- $description := .Params.description | default .Params.summary | default .Summary | default "" -}}{{ if $description }},
-  "description": {{ (strings.TrimSpace (truncate 200 (plainify $description))) | jsonify }}{{ end }}{{- with .Params.image }},
+  "description": {{ (strings.TrimSpace (truncate 160 (plainify $description))) | jsonify }}{{ end }}{{- with .Params.image }},
   "image": {{ . | absURL | jsonify }}{{ end }}{{- with .Params.tags }},
   "keywords": {{ . | jsonify }}{{ end }},
   "mainEntityOfPage": {
@@ -76,7 +77,7 @@
     "url": {{ . | jsonify }}{{- end }}
   }{{- end }}{{- with .PublishDate | default .Date }},
   "startDate": {{ .Format "2006-01-02T15:04:05Z07:00" | jsonify }}{{- end }}{{- $description := .Params.description | default .Params.summary | default .Summary | default "" -}}{{ if $description }},
-  "description": {{ (strings.TrimSpace (truncate 200 (plainify $description))) | jsonify }}{{ end }}{{- with .Params.image }},
+  "description": {{ (strings.TrimSpace (truncate 160 (plainify $description))) | jsonify }}{{ end }}{{- with .Params.image }},
   "image": {{ . | absURL | jsonify }}{{ end }},
   "performer": {
     "@type": "Person",
@@ -99,7 +100,8 @@
   "sameAs": [
     {{ site.Params.social.linkedin | jsonify }}{{- if site.Params.social.github }},
     {{ site.Params.social.github | jsonify }}{{- end }}{{- if site.Params.social.medium }},
-    {{ site.Params.social.medium | jsonify }}{{- end }}
+    {{ site.Params.social.medium | jsonify }}{{- end }}{{- if site.Params.social.goodreads }},
+    {{ site.Params.social.goodreads | jsonify }}{{- end }}
   ]{{- end }}
 }
 </script>

@@ -5,7 +5,7 @@
 {{- $slides = sort $slides "Name" -}}
 {{- $slideCount := len $slides -}}
 {{- if gt $slideCount 0 -}}
-<div class="slide-viewer" data-slides-dir="{{ $slidesDir }}" data-slide-count="{{ $slideCount }}">
+<div class="slide-viewer" role="region" aria-label="Slides" data-slides-dir="{{ $slidesDir }}" data-slide-count="{{ $slideCount }}">
   <div class="slide-viewer-picture">
     <div class="glide">
       <div class="glide__track" data-glide-el="track">
@@ -33,6 +33,7 @@
     </div>
     <button class="slide-viewer-arrow slide-viewer-arrow--right" aria-label="Next slide">Next</button>
   </div>
+  <p class="visually-hidden" aria-live="polite" data-slide-status></p>
 </div>
 {{- end -}}
 {{- end -}}

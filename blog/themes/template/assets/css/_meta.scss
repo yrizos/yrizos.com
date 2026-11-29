@@ -5,6 +5,10 @@
 // Colors
 $meta-text: $color-muted;
 
+// Sizes
+$meta-link-underline-thickness: $link-underline-thickness;
+$meta-link-underline-offset: $link-underline-offset;
+
 // Typography
 $meta-font-size: $font-size-small;
 
@@ -12,4 +16,10 @@ $meta-font-size: $font-size-small;
   margin: 0;
   color: $meta-text;
   font-size: $meta-font-size;
+
+  a {
+    text-decoration: underline;
+    text-decoration-thickness: $meta-link-underline-thickness;
+    text-underline-offset: $meta-link-underline-offset;
+  }
 }

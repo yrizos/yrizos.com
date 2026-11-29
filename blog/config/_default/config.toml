@@ -2,6 +2,23 @@ baseURL = 'http://www.example.com/'
 languageCode = 'en-us'
 title = 'Yannis Rizos'
 theme = 'template'
+pluralizeListTitles = false
+
+[[cascade]]
+  [cascade.build]
+    render = 'never'
+    list = 'always'
+  [cascade.target]
+    path = '{/reading/**}'
+    kind = 'page'
+
+[[cascade]]
+  [cascade.build]
+    render = 'never'
+    list = 'always'
+  [cascade.target]
+    path = '/speaking'
+    kind = 'section'
 
 [outputs]
   home = ['HTML', 'Feed', 'Robots', 'Humans']

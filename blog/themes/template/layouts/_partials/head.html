@@ -1,8 +1,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ printf "%s | %s" .Title site.Title }}{{ end }}</title>
-{{- $canonicalURL := .Params.canonical_url | default .Permalink -}}
+{{- $homeTitle := printf "%s | Dad | Coder | Reader | Gamer" site.Title -}}
+{{- $fallbackImage := "images/avatar/avatar-600x600.jpg" | absURL -}}
+<title>{{ if .IsHome }}{{ $homeTitle }}{{ else }}{{ printf "%s | %s" .Title site.Title }}{{ end }}</title>
+{{- if eq .Kind "404" }}
+<meta name="robots" content="noindex">
+{{- else }}
+{{- $canonicalURL := .Params.canonical_url | default .Permalink }}
 <link rel="canonical" href="{{ $canonicalURL }}">
+{{- end }}
 <link rel="icon" type="image/png" sizes="180x180" href="{{ "images/avatar/avatar-180x180-rounded.png" | relURL }}">
 <link rel="icon" type="image/x-icon" href="{{ "images/avatar/avatar-180x180-rounded.ico" | relURL }}">
 <link rel="apple-touch-icon" sizes="180x180" href="{{ "images/avatar/avatar-180x180-rounded.png" | relURL }}">
@@ -11,14 +17,16 @@
   <meta name="description" content="{{ $description }}">
   <meta name="author" content="{{ site.Title }}">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="{{ site.Title }}">
+  <meta property="og:title" content="{{ $homeTitle }}">
   <meta property="og:site_name" content="{{ site.Title }}">
   <meta property="og:url" content="{{ .Permalink }}">
   <meta property="og:description" content="{{ $description }}">
   <meta property="og:locale" content="{{ site.LanguageCode | replace "-" "_" | default "en_US" }}">
+  <meta property="og:image" content="{{ $fallbackImage }}">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="{{ site.Title }}">
+  <meta name="twitter:title" content="{{ $homeTitle }}">
   <meta name="twitter:description" content="{{ $description }}">
+  <meta name="twitter:image" content="{{ $fallbackImage }}">
   {{- with site.Params.social.twitter }}
   <meta name="twitter:site" content="{{ . }}">
   <meta name="twitter:creator" content="{{ . }}">
@@ -32,7 +40,7 @@
       {{- $rawDescription = "Books I'm currently reading and my favorite reads." -}}
     {{- end }}
   {{- end }}
-  {{- $description := strings.TrimSpace (truncate 200 (plainify $rawDescription)) -}}
+  {{- $description := strings.TrimSpace (truncate 160 (plainify $rawDescription)) -}}
   {{- if $description }}
     <meta name="description" content="{{ $description }}">
   {{- end }}
@@ -42,11 +50,13 @@
   <meta property="og:site_name" content="{{ site.Title }}">
   <meta property="og:url" content="{{ .Permalink }}">
   <meta property="og:locale" content="{{ site.LanguageCode | replace "-" "_" | default "en_US" }}">
+  <meta property="og:image" content="{{ $fallbackImage }}">
   {{- if $description }}
     <meta property="og:description" content="{{ $description }}">
   {{- end }}
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="{{ .Title }}">
+  <meta name="twitter:image" content="{{ $fallbackImage }}">
   {{- if $description }}
     <meta name="twitter:description" content="{{ $description }}">
   {{- end }}
@@ -56,7 +66,7 @@
   {{- end }}
 {{- else if .IsPage }}
   {{- $rawDescription := .Params.description | default .Params.summary | default .Summary | default .Content -}}
-  {{- $description := strings.TrimSpace (truncate 200 (plainify $rawDescription)) -}}
+  {{- $description := strings.TrimSpace (truncate 160 (plainify $rawDescription)) -}}
   {{- if $description }}
     <meta name="description" content="{{ $description }}">
   {{- end }}
@@ -107,7 +117,9 @@
       <meta name="twitter:image" content="{{ . | absURL }}">
     {{- end }}
   {{- else }}
+    <meta property="og:image" content="{{ $fallbackImage }}">
     <meta name="twitter:card" content="summary">
+    <meta name="twitter:image" content="{{ $fallbackImage }}">
   {{- end }}
   <meta name="twitter:title" content="{{ .Title }}">
   {{- if $description }}

@@ -6,7 +6,7 @@ type = "posts"
 canonical_url = "https://blog.talentlms.io/posts/the-job-before-the-job/"
 image = "images/writing/the-job-before-the-job.png"
 imageAlt = "Painterly planning wall covered with layered papers, loose diagrams, connecting lines, and sticky notes."
-tags = ["engineering-leadership", "engineering-mangement", "professional-development"]
+tags = ["engineering-leadership", "engineering-management", "professional-development"]
 +++
 
 Back in January, I sat across from a tech lead on a video call and asked what had surprised them most about the role. The answer came back without hesitation: “Nobody tells you that writing code stops being the job.” Then they added the part that lingered: “And nobody tells you that you’ll miss it.”

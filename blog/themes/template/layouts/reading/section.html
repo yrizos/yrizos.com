@@ -18,7 +18,7 @@
         {{- if $imageResource }}
         {{- $webp := $imageResource.Resize (printf "%dx webp" $imageResource.Width) }}
         <li class="book-item" itemscope itemtype="https://schema.org/Book">
-          <a class="book-link" href="{{ .page.Params.goodreads_url }}" target="_blank" rel="noopener noreferrer">
+          <a class="book-link" href="{{ .page.Params.goodreads_url }}" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">
             <span class="book-cover">
               <img src="{{ $webp.RelPermalink }}" alt="" loading="lazy" itemprop="image" class="book-cover-img">
             </span>
