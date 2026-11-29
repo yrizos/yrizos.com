@@ -20,7 +20,7 @@ PROGRESS_WIDTH = "parseFloat(document.getElementById('reading-progress').style.w
 # Reading progress
 
 
-@pytest.mark.parametrize("path", ["/", "/writing/", "/speaking/"])
+@pytest.mark.parametrize("path", ["/", "/writing/"])
 def test_reading_progress_is_hidden_on_lists(page, path):
     visit(page, path)
 

@@ -5,6 +5,7 @@ import tomllib
 import xml.etree.ElementTree as ET
 from datetime import datetime
 from email.utils import parsedate_to_datetime
+from pathlib import Path
 from urllib.parse import urlparse
 
 import pytest
@@ -19,7 +20,9 @@ CANONICAL_TEXT = {
     "www.starttech.vc": "www.starttech.vc/blog",
     "blog.talentlms.io": "blog.talentlms.io",
 }
-CC_BY = "https://creativecommons.org/licenses/by/4.0/"
+CONFIG = Path("blog/config/_default/config.toml")
+CATEGORIES = ["currently-reading", "non-fiction", "fiction"]
+CC_BY ="https://creativecommons.org/licenses/by/4.0/"
 
 
 def _dates(locator) -> list[datetime]:
@@ -64,9 +67,11 @@ def test_navigation(page, path):
 def test_current_menu_item(page, path, label):
     visit(page, path)
 
-    current = page.locator('nav[aria-label="Main"] a[aria-current="page"]')
+    current = page.locator('nav[aria-label="Main"] a[aria-current]')
     assert current.count() == 1
     assert current.inner_text() == label
+    expected = "true" if path in (POSTS[0], TALKS[0]) else "page"
+    assert current.get_attribute("aria-current") == expected
 
 
 @pytest.mark.parametrize("path", ["/", "/writing/", "/reading/", "/about/"])
@@ -100,8 +105,8 @@ def test_aside_comes_after_main_with_projects_and_elsewhere(page, path):
 def test_home(page):
     visit(page, "/")
 
-    assert page.title() == _site_title(page)
-    assert page.locator("main .label").all_text_contents() == ["Latest", "Recent writing", "About"]
+    assert page.title() == f"{_site_title(page)} | Dad | Coder | Reader | Gamer"
+    assert page.locator("main .label").all_text_contents() == ["Latest", "Recent writing"]
 
     hero = page.locator(".home-latest h1 a")
     expect(hero).not_to_be_empty()
@@ -110,15 +115,14 @@ def test_home(page):
     assert page.locator(".home-latest .more-link").get_attribute("href") == hero_href
 
     listed = _hrefs(page.locator(".posts-list-item h3 a"))
-    assert 0 < len(listed) <= 5
+    limit = tomllib.loads(CONFIG.read_text(encoding="utf-8"))["params"]["recentPostsLimit"]
+    assert 0 < len(listed) <= limit
     assert hero_href not in listed
     dates = _dates(page.locator(".posts-list-item time[datetime]"))
     assert dates == sorted(dates, reverse=True)
     assert _dates(page.locator(".home-latest time[datetime]"))[0] >= dates[0]
 
     assert page.locator(".home-recent .more-link").get_attribute("href") == "/writing/"
-    assert page.locator(".home-about .more-link").get_attribute("href") == "/about/"
-    assert page.locator(".home-about .intro p").count() == 2
     assert page.locator("main h1").count() == 1
     feed = page.locator('link[rel="alternate"][type="application/rss+xml"]')
     assert feed.get_attribute("href") == f"{BASE}/feed.xml"
@@ -130,7 +134,7 @@ def test_home(page):
 def test_writing_list_merges_posts_and_talks_by_year(page):
     visit(page, "/writing/")
 
-    expect(page.locator("h1.section-posts-title")).to_have_text("All posts")
+    expect(page.locator("h1.section-posts-title")).to_have_text("Writing")
 
     sections = page.locator(".posts-list-section")
     years = []
@@ -146,14 +150,6 @@ def test_writing_list_merges_posts_and_talks_by_year(page):
 
     listed = set(_hrefs(page.locator(".posts-list-item h3 a")))
     assert listed == set(POSTS) | set(TALKS)
-
-
-def test_speaking_list_has_only_talks(page):
-    visit(page, "/speaking/")
-
-    expect(page.locator("h1.section-posts-title")).to_have_text("All posts")
-    assert set(_hrefs(page.locator(".posts-list-item h3 a"))) == set(TALKS)
-    assert page.locator(".posts-list-item").count() == page.locator(".posts-list-item .talk-meta").count()
 
 
 # Posts
@@ -296,14 +292,14 @@ def test_reading_lists_every_book_in_order(page):
     visit(page, "/reading/")
 
     expect(page.locator("h1")).to_have_text("Reading")
-    assert page.locator("main .label").all_text_contents() == ["Recommendations"]
+    assert page.locator("main .label").all_text_contents() == ["Currently reading#", "Recommendations - Non Fiction#", "Recommendations - Fiction#"]
     items = page.locator(".book-item")
     titles = items.locator('meta[itemprop="name"]').evaluate_all("els => els.map(e => e.content)")
     assert len(titles) == len(set(titles)) == items.count()
     assert set(titles) == set(expected)
 
-    orders = [int(expected[t].get("order", 1000)) for t in titles]
-    assert orders == sorted(orders)
+    keys = [(CATEGORIES.index(expected[t]["category"]), int(expected[t].get("order", 1000)), t) for t in titles]
+    assert keys == sorted(keys)
 
     for i, title in enumerate(titles):
         book, item = expected[title], items.nth(i)
@@ -312,9 +308,14 @@ def test_reading_lists_every_book_in_order(page):
         link = item.locator("a.book-link")
         assert link.get_attribute("href") == book["goodreads_url"]
         assert link.get_attribute("target") == "_blank"
-        assert item.locator("figcaption, .book-title, .book-author").count() == 0
+        assert item.locator(".book-title").inner_text().strip() == title.split(": ")[0]
+        if author:
+            assert item.locator(".book-author").inner_text().strip() == author
+            assert item.locator('meta[itemprop="author"]').get_attribute("content") == author
+        else:
+            assert item.locator(".book-author").count() == 0
         cover = item.locator("img.book-cover-img")
-        assert cover.get_attribute("alt") == f"Cover of the book {title} by {author}"
+        assert cover.get_attribute("alt") == ""
         isbn = item.locator('meta[itemprop="isbn"]')
         if book.get("isbn"):
             assert isbn.get_attribute("content") == str(book["isbn"])
@@ -336,7 +337,8 @@ def test_404_page(page):
     visit(page, "/404.html")
 
     assert page.locator("body.not-found-page").count() == 1
-    expect(page.locator("h1.not-found__title")).to_have_text("404 Not Found")
+    expect(page.locator("h1.not-found__code")).to_have_text("404")
+    expect(page.locator("p.not-found__title")).to_have_text("Not Found")
     assert page.locator("header.site-header, footer.site-footer").count() == 0
     avatar = page.locator("img.not-found__avatar")
     assert avatar.get_attribute("alt")
