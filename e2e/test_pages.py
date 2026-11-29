@@ -18,8 +18,8 @@ CANONICAL_TEXT = {
     "dev.to": "dev.to/yrizos",
     "medium.com": "medium.com/@yrizos",
     "www.medium.com": "medium.com/@yrizos",
-    "www.starttech.vc": "www.starttech.vc/blog",
-    "blog.talentlms.io": "blog.talentlms.io",
+    "www.starttech.vc": "Starttech Ventures Blog",
+    "blog.talentlms.io": "TalentLMS Engineering Blog",
 }
 CONFIG = Path("blog/config/_default/config.toml")
 CATEGORIES = ["currently-reading", "non-fiction", "fiction"]
