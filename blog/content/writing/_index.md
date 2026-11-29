@@ -2,8 +2,10 @@
 title = "Writing"
 +++
 
-I write to figure out what I think, usually long after the moment that needed the answer. A simple question at a conference took me four months to answer, and being asked to slow down took considerably longer.
+A young engineer once asked me [what architecture is](/writing/what-is-architecture/), on the way to grab a coffee at a conference. I answered badly. It took me four months to come up with a better answer.
 
-Most of it comes back to engineering leadership, software architecture and what augmented coding does to the people who build software. I also have… opinions about books, and a habit of dragging science fiction into conversations about work.
+That's how most of my writing starts. Something happens at work and I don't have a good answer, so I keep turning it over until I do. Being [asked to slow down](/writing/the-fastest-engineer-in-the-room/) took me years.
 
-Everything here appeared elsewhere first, including the [TalentLMS Engineering blog](https://blog.talentlms.io/).
+Most of it comes back to engineering leadership, software architecture and what augmented coding is doing to the people who build software. I also have… opinions about books, and I can't seem to stop dragging science fiction into conversations about work.
+
+Everything here ran somewhere else first, including the [TalentLMS Engineering blog](https://blog.talentlms.io/).
