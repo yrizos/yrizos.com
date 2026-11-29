@@ -31,6 +31,10 @@ description: Writing or changing Hugo templates, partials or layouts in blog/lay
 - Write external links with `target="_blank" rel="noopener noreferrer"`.
 - Trim generated whitespace with `{{-` and `-}}`.
 
+## E2E tests
+
+After changing rendered output, update the tests in `e2e/` that no longer match, following the `writing-e2e-tests` skill. Page content and labels are checked in `e2e/test_pages.py`. Layout and design rules are checked in `e2e/test_layout.py`.
+
 ## Assets
 
 Use Hugo Pipes for CSS and JS: unminified in development, minified, fingerprinted and cached in production.

@@ -70,6 +70,7 @@ One format per section, only the fields listed.
 
 - Inspect the working tree before editing.
 - Run the most relevant check for the change through its `make` target.
+- Any change to site output (templates, SCSS, `main.js`, content labels) updates the tests in `e2e/` that no longer match, in the same change.
 - Run `make fix` before declaring work complete.
 - Read changed files back from disk. The filesystem is the source of truth, not the chat history.
 

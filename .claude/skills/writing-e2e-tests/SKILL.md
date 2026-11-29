@@ -1,6 +1,6 @@
 ---
 name: writing-e2e-tests
-description: Writing or changing the Playwright end-to-end tests in e2e/.
+description: Writing or changing the Playwright end-to-end tests in e2e/. Also after any change to templates, SCSS or main.js that makes an existing test out of date.
 ---
 
 # Writing E2E tests

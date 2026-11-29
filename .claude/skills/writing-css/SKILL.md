@@ -72,4 +72,8 @@ Defined once in `_config.scss`.
 - Add a new gap to `_config.scss` as a factor of the base. Never use a literal gap.
 - `em` is allowed only where size must follow the surrounding text: the paragraph margin (`$space-paragraph`), underline offsets and inline `code` (`font-size: 1em`). Each is still a token.
 
+## E2E tests
+
+After changing styles, update the tests in `e2e/` that no longer match, following the `writing-e2e-tests` skill. Layout and design rules are checked in `e2e/test_layout.py`.
+
 Done when every variable traces to a `_config.scss` global and no rule body holds a literal or a global.
