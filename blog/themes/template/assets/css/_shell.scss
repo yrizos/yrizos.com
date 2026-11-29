@@ -11,18 +11,20 @@ $shell-link-hover: $color-link-hover;
 $shell-motto-color: $color-ink;
 
 // Spacing
-$shell-header-padding-mobile: $space-roomy $space-roomy $space-small;
+$shell-band-padding-left: unquote("max(#{$space-roomy}, env(safe-area-inset-left))");
+$shell-band-padding-right: unquote("max(#{$space-roomy}, env(safe-area-inset-right))");
+$shell-header-padding-mobile: $space-roomy $shell-band-padding-right $space-small $shell-band-padding-left;
 $shell-header-padding-tablet: $space-giant $space-extra-large $space-extra-large;
-$shell-header-padding-desktop: $space-section $space-gutter $space-extra-large;
-$shell-header-gap-mobile: $space-small;
+$shell-header-padding-desktop: $space-section $space-gutter $space-huge;
+$shell-header-gap-mobile: $space-cozy;
 $shell-header-gap: $space-large;
-$shell-main-padding-mobile: $space-extra-large $space-roomy $space-giant;
-$shell-main-padding-tablet: $space-giant $space-huge $space-wide;
+$shell-main-padding-mobile: $space-extra-large $shell-band-padding-right $space-giant $shell-band-padding-left;
+$shell-main-padding-tablet: $space-giant $space-extra-large $space-wide;
 $shell-main-padding-desktop: $space-section $space-wide $space-bottom;
-$shell-aside-padding-mobile: $space-extra-large $space-roomy $space-huge;
+$shell-aside-padding-mobile: $space-extra-large $shell-band-padding-right calc(#{$space-huge} + env(safe-area-inset-bottom)) $shell-band-padding-left;
 $shell-aside-padding-tablet: 0 $space-extra-large $space-giant;
 $shell-aside-padding-desktop: 0 $space-gutter $space-section;
-$shell-aside-gap-mobile: $space-large;
+$shell-aside-gap-mobile: $space-large $space-roomy;
 $shell-aside-gap: $space-extra-large;
 $shell-menu-column-gap: $space-roomy;
 $shell-menu-link-padding: $space-touch 0;
@@ -38,6 +40,7 @@ $shell-underline-offset: $link-underline-offset-current;
 $shell-hover-underline-offset: $link-underline-offset;
 $shell-column-left: $layout-column-left;
 $shell-column-right: $layout-column-right;
+$shell-aside-column-min: $layout-aside-column-min;
 
 // Typography
 $shell-font-family: $font-family-text;
@@ -218,9 +221,13 @@ $shell-motto-line-height: $line-height-motto;
 }
 
 .site-aside-inner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax($shell-aside-column-min, 1fr));
   gap: $shell-aside-gap-mobile;
 
   @include breakpoint('tablet') {
+    display: flex;
+    flex-direction: column;
     gap: $shell-aside-gap;
   }
 }

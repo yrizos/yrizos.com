@@ -39,6 +39,7 @@ $posts-list-title-line-height: $line-height-heading;
   font-size: $posts-list-title-size;
   font-weight: $posts-list-title-weight;
   line-height: $posts-list-title-line-height;
+  text-wrap: balance;
 
   &:hover,
   &:focus-visible {

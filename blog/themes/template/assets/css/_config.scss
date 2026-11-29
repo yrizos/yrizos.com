@@ -34,14 +34,16 @@ $link-underline-thickness-current: 2px;
 // BREAKPOINTS
 // ============================================
 
-// Mobile first. Mobile is the default (640px and narrower), so it has no query.
+// Mobile first. Mobile is the default (below 768px), so it has no query.
 // Written in em so the queries behave the same under browser zoom.
-//   mobile   640px and narrower
-//   tablet   641px and up
-//   desktop  1025px and up
+//   mobile   below 768px
+//   tablet   768px and up
+//   desktop  1200px and up
+//   wide     1600px and up
 $breakpoints: (
-  'tablet': 40.0625em,
-  'desktop': 64.0625em
+  'tablet': 48em,
+  'desktop': 75em,
+  'wide': 100em
 );
 
 @mixin breakpoint($name) {
@@ -92,9 +94,11 @@ $space-inline-code: 0.1em 0.3em;
 $font-family-text: var(--font-text);
 $font-family-code: var(--font-mono);
 
-// Root font size: 14px on mobile, 16px on tablet and desktop (percentages respect the reader's browser font setting)
-$font-size-root-mobile: 87.5%;
+// Root font size: 15px on mobile, 16px on tablet, 17px on desktop, 18px on wide (percentages respect the reader's browser font setting)
+$font-size-root-mobile: 93.75%;
 $font-size-root: 100%;
+$font-size-root-desktop: 106.25%;
+$font-size-root-wide: 112.5%;
 
 // Base font size. Every other font size is a multiple of it.
 $font-size-base: 1rem;
@@ -106,6 +110,7 @@ $font-size-inline: 1em;
 $font-size-small: $font-size-base * 0.875;
 $font-size-large: $font-size-base * 1.25;
 $font-size-title: $font-size-base * 2.25;
+$font-size-title-mobile: $font-size-base * 2;
 
 // Font weights: 400 for text, 600 for headings, titles, labels and the site name
 $font-weight-normal: 400;
@@ -132,6 +137,7 @@ $letter-spacing-title: -0.01em;
 // Widths
 $layout-content-max-width: 42rem;
 $layout-aside-inner-max-width: 15rem;
+$layout-aside-column-min: 9rem;
 $layout-column-left: 40%;
 $layout-column-right: 60%;
 $layout-cover-aspect-ratio: 2 / 3;

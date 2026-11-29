@@ -22,6 +22,7 @@ $base-link-underline-offset: $link-underline-offset;
 $base-font-size-small: $font-size-small;
 $base-font-size-text: $font-size-large;
 $base-font-size-title: $font-size-title;
+$base-font-size-title-mobile: $font-size-title-mobile;
 $base-font-weight: $font-weight-strong;
 $base-line-height-title: $line-height-title;
 $base-line-height-heading: $line-height-heading;
@@ -35,6 +36,14 @@ html {
 
   @include breakpoint('tablet') {
     font-size: $font-size-root;
+  }
+
+  @include breakpoint('desktop') {
+    font-size: $font-size-root-desktop;
+  }
+
+  @include breakpoint('wide') {
+    font-size: $font-size-root-wide;
   }
 }
 
@@ -106,9 +115,14 @@ h6 {
 
 h1,
 .page-title {
-  font-size: $base-font-size-title;
+  font-size: $base-font-size-title-mobile;
   line-height: $base-line-height-title;
   letter-spacing: $base-letter-spacing-title;
+  text-wrap: balance;
+
+  @include breakpoint('tablet') {
+    font-size: $base-font-size-title;
+  }
 }
 
 .page-title a {

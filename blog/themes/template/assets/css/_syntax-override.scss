@@ -16,12 +16,14 @@ $code-focus-color: $color-link;
 // The negative inline margin outdents the panel so code lines up with the paragraph text.
 $code-block-outdent: -$space-roomy;
 $code-block-margin: $space-large $code-block-outdent;
-$code-head-padding: $space-normal $space-roomy 0;
+$code-pad-left: unquote("max(#{$space-roomy}, env(safe-area-inset-left))");
+$code-pad-right: unquote("max(#{$space-roomy}, env(safe-area-inset-right))");
+$code-head-padding: $space-normal $code-pad-right 0 $code-pad-left;
 $code-head-gap: $space-normal;
 $code-pre-padding: $space-comfortable 0;
 $code-pre-padding-headed: $space-normal 0 $space-comfortable;
-$code-pre-padding-plain: $space-comfortable $space-roomy;
-$code-line-padding: 0 $space-roomy;
+$code-pre-padding-plain: $space-comfortable $code-pad-right $space-comfortable $code-pad-left;
+$code-line-padding: 0 $code-pad-right 0 $code-pad-left;
 
 // Sizes
 $code-focus-width: $border-width-medium;
