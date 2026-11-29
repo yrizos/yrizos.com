@@ -8,6 +8,8 @@ $prose-text-color: $color-ink;
 $prose-cell-border-color: $color-stone;
 $prose-quote-border-color: $color-stone-dark;
 $prose-quote-bg: $color-stone;
+$prose-bullet-color: $color-stone-dark;
+$prose-number-color: $color-muted;
 
 // Spacing
 $prose-paragraph-margin: 0 0 $space-paragraph;
@@ -27,6 +29,7 @@ $prose-font-size: $font-size-base;
 $prose-h2-font-size: $font-size-large;
 $prose-line-height: $line-height-prose;
 $prose-strong-font-weight: $font-weight-strong;
+$prose-number-font-weight: $font-weight-strong;
 
 .prose {
   color: $prose-text-color;
@@ -75,6 +78,20 @@ $prose-strong-font-weight: $font-weight-strong;
 
   li {
     margin: $prose-list-item-margin;
+  }
+
+  ul {
+    list-style-type: square;
+  }
+
+  ul > li::marker {
+    color: $prose-bullet-color;
+  }
+
+  ol > li::marker {
+    color: $prose-number-color;
+    font-weight: $prose-number-font-weight;
+    font-variant-numeric: tabular-nums;
   }
 
   blockquote {

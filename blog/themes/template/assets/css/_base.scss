@@ -8,6 +8,7 @@ $base-text-color: $color-ink;
 $base-label-color: $color-muted;
 $base-link-color: $color-link;
 $base-link-hover-color: $color-link-hover;
+$base-prose-link-underline-color: $color-stone-dark;
 $base-skip-link-bg: $color-paper;
 $base-page-bg: $color-paper;
 
@@ -136,6 +137,17 @@ pre:focus-visible,
   text-underline-offset: $base-link-underline-offset;
 }
 
+// Links in running text are ink, and link color on hover
+.prose a {
+  color: $base-text-color;
+  text-decoration-color: $base-prose-link-underline-color;
+
+  &:hover {
+    color: $base-link-color;
+    text-decoration-color: currentcolor;
+  }
+}
+
 h1,
 h2,
 h3,
@@ -195,6 +207,7 @@ a.label {
 
 a.label-anchor {
   margin-left: $base-label-anchor-margin-left;
+  color: $base-link-color;
   text-decoration: none;
 
   &:hover {
