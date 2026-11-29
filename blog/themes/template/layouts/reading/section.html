@@ -17,13 +17,16 @@
         {{- $imageResource := resources.Get .page.Params.image }}
         {{- if $imageResource }}
         {{- $webp := $imageResource.Resize (printf "%dx webp" $imageResource.Width) }}
-        {{- $altText := printf "Cover of the book %s by %s" .page.Title .page.Params.author }}
         <li class="book-item" itemscope itemtype="https://schema.org/Book">
           <a class="book-link" href="{{ .page.Params.goodreads_url }}" target="_blank" rel="noopener noreferrer">
             <span class="book-cover">
-              <img src="{{ $webp.RelPermalink }}" alt="{{ $altText }}" loading="lazy" itemprop="image" class="book-cover-img">
+              <img src="{{ $webp.RelPermalink }}" alt="" loading="lazy" itemprop="image" class="book-cover-img">
             </span>
+            <span class="book-title">{{ index (split .page.Title ": ") 0 }}</span>
           </a>
+          {{- with .page.Params.author }}
+          <span class="book-author">{{ . }}</span>
+          {{- end }}
           <meta itemprop="name" content="{{ .page.Title }}">
           {{- with .page.Params.author }}
           <meta itemprop="author" content="{{ . }}">

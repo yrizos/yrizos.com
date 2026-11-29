@@ -5,12 +5,19 @@
 // Colors
 $books-cover-bg: $color-stone;
 $books-outline: $color-link;
+$books-title-color: $color-ink;
+$books-title-hover-color: $color-link;
+$books-author-color: $color-muted;
 
 // Spacing
 $books-group-margin-top: $space-huge;
 $books-list-margin: $space-comfortable 0 0;
-$books-gap-mobile: $space-normal;
-$books-gap: $space-comfortable;
+$books-column-gap-mobile: $space-normal;
+$books-column-gap: $space-comfortable;
+$books-row-gap-mobile: $space-large;
+$books-row-gap: $space-extra-large;
+$books-title-margin-top: $space-cozy;
+$books-author-margin-top: $space-extra-small;
 
 // Sizes
 $books-columns-mobile: $layout-cover-columns-mobile;
@@ -18,6 +25,15 @@ $books-columns: $layout-cover-columns;
 $books-outline-width: $border-width-medium;
 $books-outline-offset: $border-width-medium;
 $books-cover-aspect-ratio: $layout-cover-aspect-ratio;
+$books-title-underline-thickness: $link-underline-thickness-current;
+$books-title-underline-offset: $link-underline-offset-current;
+
+// Typography
+$books-title-font-size: $font-size-base;
+$books-title-font-weight: $font-weight-strong;
+$books-title-line-height: $line-height-heading;
+$books-author-font-size: $font-size-small;
+$books-author-line-height: $line-height-heading;
 
 .reading-group {
   margin-top: $books-group-margin-top;
@@ -26,13 +42,16 @@ $books-cover-aspect-ratio: $layout-cover-aspect-ratio;
 .books-list {
   display: grid;
   grid-template-columns: repeat($books-columns-mobile, 1fr);
-  gap: $books-gap-mobile;
+  align-items: start;
+  column-gap: $books-column-gap-mobile;
+  row-gap: $books-row-gap-mobile;
   margin: $books-list-margin;
   padding: 0;
   list-style: none;
 
   @include breakpoint('tablet') {
-    gap: $books-gap;
+    column-gap: $books-column-gap;
+    row-gap: $books-row-gap;
   }
 
   @include breakpoint('desktop') {
@@ -41,22 +60,59 @@ $books-cover-aspect-ratio: $layout-cover-aspect-ratio;
 }
 
 .book-item {
+  display: flex;
+  flex-direction: column;
   margin: 0;
 }
 
 .book-link {
-  display: block;
+  display: flex;
+  flex-direction: column;
 
   &:hover,
   &:focus-visible {
-    outline: $books-outline-width solid $books-outline;
-    outline-offset: $books-outline-offset;
     text-decoration: none;
+
+    .book-cover {
+      outline: $books-outline-width solid $books-outline;
+      outline-offset: $books-outline-offset;
+    }
   }
+
+  &:hover .book-title {
+    color: $books-title-hover-color;
+  }
+
+  &:focus-visible {
+    outline: none;
+
+    .book-title {
+      text-decoration: underline;
+      text-decoration-thickness: $books-title-underline-thickness;
+      text-underline-offset: $books-title-underline-offset;
+    }
+  }
+}
+
+.book-title {
+  margin-top: $books-title-margin-top;
+  color: $books-title-color;
+  font-size: $books-title-font-size;
+  font-weight: $books-title-font-weight;
+  line-height: $books-title-line-height;
+  text-wrap: balance;
+}
+
+.book-author {
+  margin-top: $books-author-margin-top;
+  color: $books-author-color;
+  font-size: $books-author-font-size;
+  line-height: $books-author-line-height;
 }
 
 .book-cover {
   display: block;
+  min-height: 0;
   aspect-ratio: $books-cover-aspect-ratio;
   background-color: $books-cover-bg;
 }

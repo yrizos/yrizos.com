@@ -28,6 +28,7 @@ $shell-aside-gap-mobile: $space-large $space-roomy;
 $shell-aside-gap: $space-extra-large;
 $shell-menu-column-gap: $space-roomy;
 $shell-menu-link-padding: $space-touch 0;
+$shell-menu-link-padding-tablet: $space-extra-small 0;
 $shell-aside-list-margin: $space-small 0 0;
 $shell-aside-link-padding: $space-touch 0;
 $shell-aside-link-padding-tablet: $space-extra-small 0;
@@ -101,14 +102,18 @@ $shell-motto-line-height: $line-height-motto;
   flex-direction: column;
   width: 100%;
   max-width: none;
-  text-align: left;
 
   @include breakpoint('tablet') {
     max-width: $shell-inner-max-width;
   }
 }
 
+.site-aside-inner {
+  text-align: right;
+}
+
 .site-header-inner {
+  text-align: right;
   gap: $shell-header-gap-mobile;
 
   @include breakpoint('tablet') {
@@ -162,6 +167,10 @@ $shell-motto-line-height: $line-height-motto;
     color: $shell-text;
     font-size: $shell-ui-size;
     text-decoration: none;
+
+    @include breakpoint('tablet') {
+      padding: $shell-menu-link-padding-tablet;
+    }
 
     &:hover,
     &:active {
