@@ -1,3 +1,6 @@
+{{- /*
+Renders the main script, minified and fingerprinted in production.
+*/ -}}
 {{- with resources.Get "js/main.js" }}
   {{- $opts := dict
     "minify" (not hugo.IsDevelopment)

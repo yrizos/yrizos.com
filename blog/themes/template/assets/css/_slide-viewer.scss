@@ -7,8 +7,7 @@ $slide-placeholder-bg: $color-stone;
 $slide-bullet-bg: $color-stone-dark;
 $slide-bullet-bg-active: $color-ink;
 $slide-bullet-bg-hover: $color-muted;
-$slide-button-text: $color-link;
-$slide-button-text-hover: $color-link-hover;
+$slide-viewer-arrow-color: $color-link;
 $slide-bullet-bg-forced: $color-forced-inactive;
 $slide-bullet-bg-forced-active: $color-forced-active;
 
@@ -17,15 +16,12 @@ $slide-viewer-margin: $space-extra-large 0;
 $slide-controls-margin-top: $space-normal;
 $slide-controls-gap: $space-normal;
 $slide-bullets-gap: $space-small;
-$slide-button-padding: $space-touch 0;
+$slide-viewer-arrow-padding: $space-touch 0;
 
 // Sizes
 $slide-bullet-size: $size-bullet;
-$slide-outline-width: $border-width-medium;
-$slide-underline-offset: $link-underline-offset;
 
-// Typography
-$slide-button-font-size: $font-size-base;
+// The hover and focus styles of the arrows and bullets live in _base.scss.
 
 .slide-viewer {
   width: 100%;
@@ -35,12 +31,6 @@ $slide-button-font-size: $font-size-base;
 .slide-viewer-picture {
   overflow: hidden;
   background-color: $slide-placeholder-bg;
-}
-
-.slide-image {
-  display: block;
-  width: 100%;
-  height: auto;
 }
 
 .slide-viewer-controls {
@@ -62,24 +52,12 @@ $slide-button-font-size: $font-size-base;
 }
 
 .slide-viewer-arrow {
-  padding: $slide-button-padding;
+  padding: $slide-viewer-arrow-padding;
   border: 0;
   background: none;
-  color: $slide-button-text;
+  color: $slide-viewer-arrow-color;
   font-family: inherit;
-  font-size: $slide-button-font-size;
   cursor: pointer;
-
-  &:hover {
-    color: $slide-button-text-hover;
-    text-decoration: underline;
-    text-underline-offset: $slide-underline-offset;
-  }
-
-  &:focus-visible {
-    outline: $slide-outline-width solid $slide-button-text;
-    outline-offset: $slide-outline-width;
-  }
 }
 
 .slide-viewer-bullet {
@@ -93,18 +71,13 @@ $slide-button-font-size: $font-size-base;
   &:hover {
     background-color: $slide-bullet-bg-hover;
   }
-
-  &:focus-visible {
-    outline: $slide-outline-width solid $slide-button-text;
-    outline-offset: $slide-outline-width;
-  }
 }
 
 .slide-viewer-bullet--active {
   background-color: $slide-bullet-bg-active;
 }
 
-@media (forced-colors: active) {
+@include media-feature('forced-colors') {
   .slide-viewer-bullet {
     forced-color-adjust: none;
     background-color: $slide-bullet-bg-forced;

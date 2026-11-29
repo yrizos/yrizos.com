@@ -7,16 +7,15 @@ $series-border-color: $color-stone;
 
 // Spacing
 $series-item-padding: $space-small $space-normal;
-$series-number-gap: $space-small;
+$series-item-gap: $space-small;
 $series-margin-bottom: $space-normal;
-$series-cover-margin-top: 0;
+$series-cover-margin-top: $space-none;
 
 // Sizes
 $series-border-width: $border-width-thin;
 
 // Typography
-$series-font-size: $font-size-base;
-$series-current-weight: $font-weight-strong;
+$series-current-font-weight: $font-weight-strong;
 
 .post-series {
   margin-bottom: $series-margin-bottom;
@@ -31,18 +30,13 @@ $series-current-weight: $font-weight-strong;
 .post-series-list {
   display: flex;
   flex-direction: column;
-  margin: 0;
-  padding: 0;
-  list-style: none;
 }
 
 .post-series-item {
   position: relative;
   display: flex;
-  gap: $series-number-gap;
-  margin: 0;
+  gap: $series-item-gap;
   padding: $series-item-padding;
-  font-size: $series-font-size;
 
   & + & {
     border-top: $series-border-width solid $series-border-color;
@@ -50,7 +44,8 @@ $series-current-weight: $font-weight-strong;
 }
 
 // Stretches the link over the whole item so the full row is clickable and hoverable.
-a.post-series-link::after {
+// The current item is a span without href, so it is skipped.
+.post-series-link[href]::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -61,5 +56,5 @@ a.post-series-link::after {
 }
 
 .post-series-item--current .post-series-link {
-  font-weight: $series-current-weight;
+  font-weight: $series-current-font-weight;
 }

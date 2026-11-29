@@ -1,135 +1,97 @@
+{{- /*
+Renders the contents of <head>: metadata, social tags, structured data, fonts, styles and scripts.
+
+@context {page} . The page being rendered.
+*/ -}}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 {{- $homeTitle := printf "%s | Dad | Coder | Reader | Gamer" site.Title -}}
-{{- $fallbackImage := "images/avatar/avatar-600x600.jpg" | absURL -}}
-{{- $langParts := split (site.LanguageCode | default "en-US") "-" -}}
-{{- $ogLocale := printf "%s_%s" (index $langParts 0) (upper (index $langParts (sub (len $langParts) 1))) -}}
 <title>{{ if .IsHome }}{{ $homeTitle }}{{ else }}{{ printf "%s | %s" .Title site.Title }}{{ end }}</title>
 {{- if eq .Kind "404" }}
 <meta name="robots" content="noindex">
 {{- else }}
-{{- $canonicalURL := .Params.canonical_url | default .Permalink }}
-<link rel="canonical" href="{{ $canonicalURL }}">
+<link rel="canonical" href="{{ .Params.canonical_url | default .Permalink }}">
 {{- end }}
 <link rel="icon" type="image/png" sizes="180x180" href="{{ "images/avatar/avatar-180x180-rounded.png" | relURL }}">
 <link rel="icon" type="image/x-icon" href="{{ "images/avatar/avatar-180x180-rounded.ico" | relURL }}">
 <link rel="apple-touch-icon" sizes="180x180" href="{{ "images/avatar/avatar-180x180-rounded.png" | relURL }}">
-{{- if .IsHome }}
-  {{- $description := site.Params.description | default site.Title -}}
-  <meta name="description" content="{{ $description }}">
-  <meta name="author" content="{{ site.Title }}">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="{{ $homeTitle }}">
-  <meta property="og:site_name" content="{{ site.Title }}">
-  <meta property="og:url" content="{{ .Permalink }}">
-  <meta property="og:description" content="{{ $description }}">
-  <meta property="og:locale" content="{{ $ogLocale }}">
-  <meta property="og:image" content="{{ $fallbackImage }}">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="{{ $homeTitle }}">
-  <meta name="twitter:description" content="{{ $description }}">
-  <meta name="twitter:image" content="{{ $fallbackImage }}">
-  {{- with site.Params.social.twitter }}
-  <meta name="twitter:site" content="{{ . }}">
-  <meta name="twitter:creator" content="{{ . }}">
-  {{- end }}
-{{- else if .IsSection }}
-  {{- $rawDescription := .Params.description | default .Summary | default .Content -}}
-  {{- if not $rawDescription }}
-    {{- if eq .Section "writing" }}
-      {{- $rawDescription = "Articles about building systems meant to last, software architecture, engineering leadership, and the decisions that matter when building for the long term." -}}
-    {{- else if eq .Section "reading" }}
-      {{- $rawDescription = "Books I'm currently reading and my favorite reads." -}}
+{{- if or .IsHome .IsSection .IsPage }}
+  {{- $title := cond .IsHome $homeTitle .Title -}}
+  {{- $fallbackImage := "images/avatar/avatar-600x600.jpg" | absURL -}}
+  {{- $langParts := split (site.LanguageCode | default "en-US") "-" -}}
+  {{- $ogLocale := printf "%s_%s" (index $langParts 0) (upper (index $langParts (sub (len $langParts) 1))) -}}
+  {{- $isArticle := and .IsPage (partial "is-article.html" .) -}}
+  {{- $description := "" -}}
+  {{- if .IsHome }}
+    {{- $description = site.Params.description | default site.Title -}}
+  {{- else }}
+    {{- $rawDescription := .Params.description | default .Params.summary | default .Summary | default .Content -}}
+    {{- if and .IsSection (not $rawDescription) }}
+      {{- if eq .Section "writing" }}
+        {{- $rawDescription = "Articles about building systems meant to last, software architecture, engineering leadership, and the decisions that matter when building for the long term." -}}
+      {{- else if eq .Section "reading" }}
+        {{- $rawDescription = "Books I'm currently reading and my favorite reads." -}}
+      {{- end }}
     {{- end }}
+    {{- $description = strings.TrimSpace (truncate 160 (plainify $rawDescription | htmlUnescape)) -}}
   {{- end }}
-  {{- $description := strings.TrimSpace (truncate 160 (plainify $rawDescription | htmlUnescape)) -}}
   {{- if $description }}
-    <meta name="description" content="{{ $description }}">
+<meta name="description" content="{{ $description }}">
   {{- end }}
-  <meta name="author" content="{{ site.Title }}">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="{{ .Title }}">
-  <meta property="og:site_name" content="{{ site.Title }}">
-  <meta property="og:url" content="{{ .Permalink }}">
-  <meta property="og:locale" content="{{ $ogLocale }}">
-  <meta property="og:image" content="{{ $fallbackImage }}">
+<meta name="author" content="{{ site.Title }}">
+<meta property="og:type" content="{{ if $isArticle }}article{{ else }}website{{ end }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:locale" content="{{ $ogLocale }}">
   {{- if $description }}
-    <meta property="og:description" content="{{ $description }}">
-  {{- end }}
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="{{ .Title }}">
-  <meta name="twitter:image" content="{{ $fallbackImage }}">
-  {{- if $description }}
-    <meta name="twitter:description" content="{{ $description }}">
-  {{- end }}
-  {{- with site.Params.social.twitter }}
-  <meta name="twitter:site" content="{{ . }}">
-  <meta name="twitter:creator" content="{{ . }}">
-  {{- end }}
-{{- else if .IsPage }}
-  {{- $rawDescription := .Params.description | default .Params.summary | default .Summary | default .Content -}}
-  {{- $description := strings.TrimSpace (truncate 160 (plainify $rawDescription | htmlUnescape)) -}}
-  {{- if $description }}
-    <meta name="description" content="{{ $description }}">
-  {{- end }}
-  <meta name="author" content="{{ site.Title }}">
-  {{- $isArticle := or (eq .Section "writing") (eq .Params.type "posts") (eq .Params.type "talk") -}}
-  <meta property="og:type" content="{{ if $isArticle }}article{{ else }}website{{ end }}">
-  <meta property="og:title" content="{{ .Title }}">
-  <meta property="og:site_name" content="{{ site.Title }}">
-  <meta property="og:url" content="{{ .Permalink }}">
-  <meta property="og:locale" content="{{ $ogLocale }}">
-  {{- if $description }}
-    <meta property="og:description" content="{{ $description }}">
+<meta property="og:description" content="{{ $description }}">
   {{- end }}
   {{- if $isArticle }}
     {{- with .PublishDate | default .Date }}
-      <meta property="article:published_time" content="{{ .Format "2006-01-02T15:04:05Z07:00" }}">
+<meta property="article:published_time" content="{{ .Format "2006-01-02T15:04:05Z07:00" }}">
     {{- end }}
     {{- with .Lastmod }}
-      <meta property="article:modified_time" content="{{ .Format "2006-01-02T15:04:05Z07:00" }}">
+<meta property="article:modified_time" content="{{ .Format "2006-01-02T15:04:05Z07:00" }}">
     {{- end }}
-    <meta property="article:author" content="{{ site.Title }}">
+<meta property="article:author" content="{{ site.Title }}">
     {{- if .Section }}
-      <meta property="article:section" content="{{ .Section | title }}">
+<meta property="article:section" content="{{ .Section | title }}">
     {{- end }}
     {{- with .Params.tags }}
       {{- range first 10 . }}
-        <meta property="article:tag" content="{{ . }}">
+<meta property="article:tag" content="{{ . }}">
       {{- end }}
     {{- end }}
   {{- end }}
-  {{- with .Params.image }}
+  {{- with cond .IsPage .Params.image "" }}
     {{- $imageResource := resources.Get . }}
-    {{- if $imageResource }}
-      <meta property="og:image" content="{{ $imageResource | absURL }}">
-      <meta property="og:image:width" content="{{ $imageResource.Width }}">
-      <meta property="og:image:height" content="{{ $imageResource.Height }}">
-      {{- with $.Params.imageAlt | default $.Title }}
-        <meta property="og:image:alt" content="{{ . | plainify }}">
-      {{- end }}
-      <meta name="twitter:card" content="summary_large_image">
-      <meta name="twitter:image" content="{{ $imageResource | absURL }}">
+    {{- $imageURL := . | absURL }}
+    {{- with $imageResource }}
+      {{- $imageURL = . | absURL }}
+<meta property="og:image" content="{{ $imageURL }}">
+<meta property="og:image:width" content="{{ .Width }}">
+<meta property="og:image:height" content="{{ .Height }}">
     {{- else }}
-      <meta property="og:image" content="{{ . | absURL }}">
-      {{- with $.Params.imageAlt | default $.Title }}
-        <meta property="og:image:alt" content="{{ . | plainify }}">
-      {{- end }}
-      <meta name="twitter:card" content="summary_large_image">
-      <meta name="twitter:image" content="{{ . | absURL }}">
+<meta property="og:image" content="{{ $imageURL }}">
     {{- end }}
+    {{- with $.Params.imageAlt | default $.Title }}
+<meta property="og:image:alt" content="{{ . | plainify }}">
+    {{- end }}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ $imageURL }}">
   {{- else }}
-    <meta property="og:image" content="{{ $fallbackImage }}">
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:image" content="{{ $fallbackImage }}">
+<meta property="og:image" content="{{ $fallbackImage }}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="{{ $fallbackImage }}">
   {{- end }}
-  <meta name="twitter:title" content="{{ .Title }}">
+<meta name="twitter:title" content="{{ $title }}">
   {{- if $description }}
-    <meta name="twitter:description" content="{{ $description }}">
+<meta name="twitter:description" content="{{ $description }}">
   {{- end }}
   {{- with site.Params.social.twitter }}
-  <meta name="twitter:site" content="{{ . }}">
-  <meta name="twitter:creator" content="{{ . }}">
+<meta name="twitter:site" content="{{ . }}">
+<meta name="twitter:creator" content="{{ . }}">
   {{- end }}
 {{- end }}
 {{- with site.Home.OutputFormats.Get "Feed" }}
@@ -137,30 +99,12 @@
 {{- end }}
 {{ partial "structured-data.html" . }}
 <link rel="preload" href="{{ "fonts/source-sans-3-latin-wght-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
-{{- if and (or (eq .Type "talk") (eq .Params.type "talk")) .Params.slides_dir -}}
-{{- range slice "vendor/glide/glide.core.min.css" }}
-  {{- with resources.Get . }}
-    {{- if hugo.IsDevelopment }}
-<link rel="stylesheet" href="{{ .RelPermalink }}">
-    {{- else }}
-      {{- with . | fingerprint }}
-<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
-      {{- end }}
-    {{- end }}
-  {{- end }}
+{{- if and (eq .Type "talk") .Params.slides_dir }}
+{{ partial "head/vendor.html" "vendor/glide/glide.core.min.css" }}
+{{ partial "head/vendor.html" "vendor/glide/glide.min.js" }}
 {{- end }}
-{{- with resources.Get "vendor/glide/glide.min.js" }}
-  {{- if hugo.IsDevelopment }}
-<script src="{{ .RelPermalink }}"></script>
-  {{- else }}
-    {{- with . | fingerprint }}
-<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous"></script>
-    {{- end }}
-  {{- end }}
-{{- end }}
-{{- end -}}
 {{ partialCached "head/css.html" . }}
 {{ partialCached "head/js.html" . }}
 {{- with site.Params.analytics.goatcounter }}
-<script data-goatcounter="{{ . }}" async src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="{{ . }}" async src="https://gc.zgo.at/count.js"></script>
 {{- end }}

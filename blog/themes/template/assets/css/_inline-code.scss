@@ -2,16 +2,16 @@
 // INLINE CODE
 // ============================================
 
-// Typography
-$inline-code-font-family: $font-family-code;
-$inline-code-font-size: $font-size-inline;
-$inline-code-font-weight: $font-weight-normal;
-
 // Colors
 $inline-code-bg: $color-stone;
 
 // Spacing
 $inline-code-padding: $space-inline-code;
+
+// Typography
+$inline-code-font-family: $font-family-code;
+$inline-code-font-size: $font-size-inline;
+$inline-code-font-weight: $font-weight-normal;
 
 // Inline code inherits the surrounding size and text color. Blocks are styled in _syntax-override.scss.
 code:not(pre code) {

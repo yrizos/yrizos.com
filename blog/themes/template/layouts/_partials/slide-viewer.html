@@ -1,22 +1,26 @@
-{{- $slidesDir := .Params.slides_dir -}}
+{{- /*
+Renders the slide carousel of a talk.
+
+@context {page} page The talk, with the slides_dir parameter naming a folder under assets/images/.
+*/ -}}
+{{- $slidesDir := .page.Params.slides_dir -}}
 {{- if $slidesDir -}}
-{{- $slidePattern := printf "images/%s/slide-*.png" $slidesDir -}}
-{{- $slides := resources.Match $slidePattern -}}
-{{- $slides = sort $slides "Name" -}}
+{{- $slides := sort (resources.Match (printf "images/%s/slide-*.png" $slidesDir)) "Name" -}}
 {{- $slideCount := len $slides -}}
 {{- if gt $slideCount 0 -}}
 <div class="slide-viewer" role="region" aria-label="Slides" data-slides-dir="{{ $slidesDir }}" data-slide-count="{{ $slideCount }}">
   <div class="slide-viewer-picture">
     <div class="glide">
       <div class="glide__track" data-glide-el="track">
-        <ul class="glide__slides">
+        <ul class="glide__slides" role="list">
           {{- range $index, $slide := $slides -}}
           <li class="glide__slide">
             <img
               src="{{ $slide.RelPermalink }}"
-              alt=""
-              aria-hidden="true"
-              loading="lazy"
+              alt="Slide {{ add $index 1 }} of {{ $slideCount }}"
+              width="{{ $slide.Width }}"
+              height="{{ $slide.Height }}"
+              {{ if gt $index 0 }}loading="lazy"{{ end }}
               class="slide-image">
           </li>
           {{- end -}}
@@ -25,13 +29,13 @@
     </div>
   </div>
   <div class="slide-viewer-controls">
-    <button class="slide-viewer-arrow slide-viewer-arrow--left" aria-label="Previous slide">Previous</button>
+    <button type="button" class="slide-viewer-arrow slide-viewer-arrow--left" aria-label="Previous slide">Previous</button>
     <div class="slide-viewer-bullets">
       {{- range $index := (seq 0 (sub $slideCount 1)) -}}
-      <button class="slide-viewer-bullet" aria-label="Go to slide {{ add $index 1 }}"></button>
+      <button type="button" class="slide-viewer-bullet" aria-label="Go to slide {{ add $index 1 }}"></button>
       {{- end -}}
     </div>
-    <button class="slide-viewer-arrow slide-viewer-arrow--right" aria-label="Next slide">Next</button>
+    <button type="button" class="slide-viewer-arrow slide-viewer-arrow--right" aria-label="Next slide">Next</button>
   </div>
   <p class="visually-hidden" aria-live="polite" data-slide-status></p>
 </div>

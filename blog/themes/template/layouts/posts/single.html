@@ -1,7 +1,7 @@
-{{ define "main" }}
+{{- define "main" -}}
   <article class="post">
     <header class="post-header">
-      <a class="label" href="/writing/">Writing</a>
+      <a class="label" href="{{ (site.GetPage "/writing").RelPermalink }}">Writing</a>
       <h1 class="page-title post-title">{{ .Title }}</h1>
       {{ partial "post-meta.html" (dict "page" .) }}
 
@@ -28,28 +28,22 @@
       {{- end }}
     </header>
 
-    {{- if .Params.image }}
-    {{- $imageResource := resources.Get .Params.image }}
-    {{- if $imageResource }}
-    {{- $webp := $imageResource.Resize (printf "%dx webp" $imageResource.Width) }}
+    {{- with .Params.image }}
+    {{- with resources.Get . }}
+    {{- $webp := .Resize (printf "%dx webp" .Width) }}
     <figure class="post-cover">
       <picture>
         <source srcset="{{ $webp.RelPermalink }}" type="image/webp">
-        <img src="{{ $imageResource.RelPermalink }}" alt="{{ .Params.imageAlt | default .Title }}" width="{{ $imageResource.Width }}" height="{{ $imageResource.Height }}" loading="eager" fetchpriority="high" class="post-cover-img">
+        <img src="{{ .RelPermalink }}" alt="{{ $.Params.imageAlt | default $.Title }}" width="{{ .Width }}" height="{{ .Height }}" loading="eager" fetchpriority="high" class="post-cover-img">
       </picture>
     </figure>
     {{- end }}
     {{- end }}
 
     <div class="post-content prose">
-      {{ .Content | replaceRE `<hr\s*/?>` "" | safeHTML }}
+      {{ partial "content.html" . }}
     </div>
 
-    <footer class="post-footer">
-      {{- if .Params.canonical_url }}
-      {{ partial "canonical-url-notice.html" . }}
-      {{- end }}
-      <p class="meta post-license"><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab" aria-label="CC BY 4.0: Creative Commons Attribution 4.0 License">CC BY 4.0</a></p>
-    </footer>
+    {{ partial "article-footer.html" . }}
   </article>
-{{ end }}
+{{- end -}}

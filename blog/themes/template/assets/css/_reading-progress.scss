@@ -7,12 +7,13 @@ $reading-progress-bg: $color-ink;
 
 // Sizes
 $reading-progress-height: $size-progress-bar-height;
+$reading-progress-z-index: $z-index-progress;
 
 .reading-progress {
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 9999;
+  z-index: $reading-progress-z-index;
   width: 0%;
   height: $reading-progress-height;
   background-color: $reading-progress-bg;

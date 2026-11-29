@@ -1,15 +1,11 @@
-{{ define "main" }}
+{{- define "main" -}}
   {{- $limit := site.Params.recentPostsLimit | default 5 -}}
-  {{- $all := sort (union (where site.RegularPages "Section" "writing") (where site.RegularPages "Section" "speaking")) "Date" "desc" -}}
+  {{- $all := partial "content-pages.html" -}}
   {{- if $all }}{{ with index $all 0 }}
   <section class="home-latest">
     <p class="label">Latest</p>
     <h1 class="page-title"><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h1>
-    {{- if eq .Type "talk" -}}
-      {{ partial "talk-meta.html" (dict "page" . "isList" true) }}
-    {{- else -}}
-      {{ partial "post-meta.html" (dict "page" .) }}
-    {{- end }}
+    {{ partial "entry-meta.html" . }}
     {{- with .Params.description | default .Summary }}
     <div class="lede">{{ . }}</div>
     {{- end }}
@@ -18,6 +14,6 @@
   {{- end }}{{ end }}
   <div class="home-section home-recent">
     {{ partial "posts-list.html" (dict "title" "Recent writing" "pages" (first $limit (after 1 $all))) }}
-    <a class="more-link" href="/writing/">All posts</a>
+    <a class="more-link" href="{{ (site.GetPage "/writing").RelPermalink }}">All posts</a>
   </div>
-{{ end }}
+{{- end -}}

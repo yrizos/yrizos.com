@@ -1,0 +1,6 @@
+{{- /*
+Renders the page content without horizontal rules.
+
+@context {page} . The page whose content to render.
+*/ -}}
+{{ .Content | replaceRE `<hr\s*/?>` "" | safeHTML }}

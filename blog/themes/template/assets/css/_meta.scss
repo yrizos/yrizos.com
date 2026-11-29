@@ -3,23 +3,12 @@
 // ============================================
 
 // Colors
-$meta-text: $color-muted;
-
-// Sizes
-$meta-link-underline-thickness: $link-underline-thickness;
-$meta-link-underline-offset: $link-underline-offset;
+$meta-text-color: $color-muted;
 
 // Typography
 $meta-font-size: $font-size-small;
 
 .meta {
-  margin: 0;
-  color: $meta-text;
+  color: $meta-text-color;
   font-size: $meta-font-size;
-
-  a {
-    text-decoration: underline;
-    text-decoration-thickness: $meta-link-underline-thickness;
-    text-underline-offset: $meta-link-underline-offset;
-  }
 }

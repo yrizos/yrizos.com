@@ -1,14 +1,8 @@
-<!DOCTYPE html>
-<html lang="{{ site.Language.LanguageCode }}" dir="{{ or site.Language.LanguageDirection `ltr` }}">
-  <head>
-    {{ partial "head.html" . }}
-  </head>
-  <body class="not-found-page">
-    <main class="not-found">
-      <img src="{{ "images/avatar/avatar-192x192.jpg" | relURL }}" alt="{{ site.Title }}" class="not-found__avatar">
-      <h1 class="not-found__code">404</h1>
-      <p class="not-found__title">Not Found</p>
-      <p class="not-found__text">Nothing lives at this address. Try the <a href="{{ "/" | relURL }}">homepage</a>.</p>
-    </main>
-  </body>
-</html>
+{{- define "chrome" }}
+  <main class="not-found" id="main" tabindex="-1">
+    <img src="{{ "images/avatar/avatar-192x192.jpg" | relURL }}" alt="{{ site.Title }}" width="192" height="192" class="not-found__avatar">
+    <h1 class="not-found__code">404</h1>
+    <p class="not-found__title">Not Found</p>
+    <p class="not-found__text">Nothing lives at this address. Try the <a href="{{ "/" | relURL }}">homepage</a>.</p>
+  </main>
+{{- end }}

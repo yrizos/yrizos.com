@@ -3,58 +3,46 @@
 // ============================================
 
 // Colors
-$shell-paper: $color-paper;
-$shell-stone: $color-stone;
-$shell-text: $color-ink;
-$shell-link: $color-link;
-$shell-link-hover: $color-link-hover;
-$shell-motto-color: $color-ink;
+$shell-band-bg: $color-stone;
+$shell-text-color: $color-ink;
+$shell-link-color: $color-link;
 $shell-motto-divider-color: $color-stone-mid;
 
 // Spacing
-$shell-band-padding-left: unquote("max(#{$space-roomy}, env(safe-area-inset-left))");
-$shell-band-padding-right: unquote("max(#{$space-roomy}, env(safe-area-inset-right))");
-$shell-header-padding-mobile: $space-roomy $shell-band-padding-right $space-small $shell-band-padding-left;
+$shell-header-padding-mobile: $space-roomy $space-safe-right $space-small $space-safe-left;
 $shell-header-padding-tablet: $space-giant $space-extra-large $space-extra-large;
 $shell-header-padding-desktop: $space-section $space-gutter $space-huge;
 $shell-header-gap-mobile: $space-cozy;
 $shell-header-gap: $space-large;
-$shell-main-padding-mobile: $space-extra-large $shell-band-padding-right $space-giant $shell-band-padding-left;
+$shell-main-padding-mobile: $space-extra-large $space-safe-right $space-giant $space-safe-left;
 $shell-main-padding-tablet: $space-giant $space-extra-large $space-wide;
 $shell-main-padding-desktop: $space-section $space-wide $space-bottom;
-$shell-aside-padding-mobile: $space-extra-large $shell-band-padding-right calc(#{$space-huge} + env(safe-area-inset-bottom)) $shell-band-padding-left;
+$shell-aside-padding-mobile: $space-extra-large $space-safe-right $space-safe-bottom $space-safe-left;
 $shell-aside-padding-tablet: 0 $space-extra-large $space-giant;
 $shell-aside-padding-desktop: 0 $space-gutter $space-section;
 $shell-aside-gap-mobile: $space-large $space-roomy;
 $shell-aside-gap: $space-extra-large;
 $shell-menu-column-gap: $space-roomy;
-$shell-menu-link-padding: $space-touch 0;
-$shell-menu-link-padding-tablet: $space-extra-small 0;
 $shell-aside-list-margin: $space-small 0 0;
-$shell-aside-link-padding: $space-touch 0;
-$shell-aside-link-padding-tablet: $space-extra-small 0;
+$shell-link-padding: $space-touch 0;
+$shell-link-padding-tablet: $space-extra-small 0;
 $shell-motto-margin: $space-extra-small 0 0;
 $shell-motto-divider-margin: 0 $space-small;
 
 // Sizes
+$shell-min-height: $size-viewport;
 $shell-inner-max-width: $layout-aside-inner-max-width;
 $shell-content-max-width: $layout-content-max-width;
-$shell-underline-thickness: $link-underline-thickness-current;
-$shell-underline-offset: $link-underline-offset-current;
-$shell-hover-underline-offset: $link-underline-offset;
+$shell-link-hover-underline-offset: $link-underline-offset;
 $shell-column-left: $layout-column-left;
 $shell-column-right: $layout-column-right;
 $shell-aside-column-min: $layout-aside-column-min;
 
 // Typography
-$shell-font-family: $font-family-text;
-$shell-line-height: $line-height-body;
-$shell-name-size: $font-size-large;
+$shell-name-font-size: $font-size-large;
+$shell-name-font-weight: $font-weight-strong;
 $shell-name-line-height: $line-height-name;
-$shell-ui-size: $font-size-base;
-$shell-weight: $font-weight-strong;
-$shell-motto-size: $font-size-base;
-$shell-motto-weight: $font-weight-normal;
+$shell-motto-font-weight: $font-weight-normal;
 $shell-motto-line-height: $line-height-motto;
 
 .site {
@@ -65,10 +53,6 @@ $shell-motto-line-height: $line-height-motto;
     'nav'
     'main'
     'aside';
-  background-color: $shell-paper;
-  color: $shell-text;
-  font-family: $shell-font-family;
-  line-height: $shell-line-height;
 
   @include breakpoint('tablet') {
     grid-template-columns: $shell-column-left $shell-column-right;
@@ -76,20 +60,28 @@ $shell-motto-line-height: $line-height-motto;
     grid-template-areas:
       'nav main'
       'aside main';
-    min-height: 100vh;
+    min-height: $shell-min-height;
+  }
+}
+
+// The two stone bands, the header on top and the aside below it
+.site-header,
+.site-aside {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  background-color: $shell-band-bg;
+
+  @include breakpoint('tablet') {
+    align-items: flex-end;
   }
 }
 
 .site-header {
   grid-area: nav;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
   padding: $shell-header-padding-mobile;
-  background-color: $shell-stone;
 
   @include breakpoint('tablet') {
-    align-items: flex-end;
     padding: $shell-header-padding-tablet;
   }
 
@@ -103,7 +95,6 @@ $shell-motto-line-height: $line-height-motto;
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: none;
 
   @include breakpoint('tablet') {
     max-width: $shell-inner-max-width;
@@ -120,14 +111,14 @@ $shell-motto-line-height: $line-height-motto;
 }
 
 .site-name {
-  color: $shell-text;
-  font-size: $shell-name-size;
-  font-weight: $shell-weight;
+  color: $shell-text-color;
+  font-size: $shell-name-font-size;
+  font-weight: $shell-name-font-weight;
   line-height: $shell-name-line-height;
   white-space: nowrap;
 
   &:hover {
-    color: $shell-text;
+    color: $shell-text-color;
     text-decoration: none;
   }
 }
@@ -135,9 +126,7 @@ $shell-motto-line-height: $line-height-motto;
 .site-motto {
   display: none;
   margin: $shell-motto-margin;
-  color: $shell-motto-color;
-  font-size: $shell-motto-size;
-  font-weight: $shell-motto-weight;
+  font-weight: $shell-motto-font-weight;
   line-height: $shell-motto-line-height;
   white-space: nowrap;
 
@@ -156,46 +145,39 @@ $shell-motto-line-height: $line-height-motto;
   flex-direction: row;
   flex-wrap: wrap;
   column-gap: $shell-menu-column-gap;
-  margin: 0;
-  padding: 0;
-  list-style: none;
 
   @include breakpoint('tablet') {
     flex-direction: column;
   }
+}
 
-  a {
-    display: block;
-    padding: $shell-menu-link-padding;
-    color: $shell-text;
-    font-size: $shell-ui-size;
-    text-decoration: none;
+.menu a,
+.aside-list a {
+  display: block;
+  padding: $shell-link-padding;
+  color: $shell-text-color;
 
-    @include breakpoint('tablet') {
-      padding: $shell-menu-link-padding-tablet;
-    }
-
-    &:hover,
-    &:active {
-      color: $shell-link;
-      text-decoration: underline;
-      text-underline-offset: $shell-hover-underline-offset;
-    }
-
-    &[aria-current] {
-      color: $shell-link;
-      text-decoration: underline;
-      text-decoration-thickness: $shell-underline-thickness;
-      text-underline-offset: $shell-underline-offset;
-    }
+  @include breakpoint('tablet') {
+    padding: $shell-link-padding-tablet;
   }
+
+  &:hover,
+  &:active {
+    color: $shell-link-color;
+    text-decoration: underline;
+    text-underline-offset: $shell-link-hover-underline-offset;
+  }
+}
+
+.menu a[aria-current] {
+  color: $shell-link-color;
+  @include current-underline;
 }
 
 .site-main {
   grid-area: main;
   min-width: 0;
   padding: $shell-main-padding-mobile;
-  background-color: $shell-paper;
 
   @include breakpoint('tablet') {
     padding: $shell-main-padding-tablet;
@@ -217,14 +199,9 @@ $shell-motto-line-height: $line-height-motto;
 
 .site-aside {
   grid-area: aside;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
   padding: $shell-aside-padding-mobile;
-  background-color: $shell-stone;
 
   @include breakpoint('tablet') {
-    align-items: flex-end;
     padding: $shell-aside-padding-tablet;
   }
 
@@ -240,32 +217,10 @@ $shell-motto-line-height: $line-height-motto;
 
   @include breakpoint('tablet') {
     display: flex;
-    flex-direction: column;
     gap: $shell-aside-gap;
   }
 }
 
 .aside-list {
   margin: $shell-aside-list-margin;
-  padding: 0;
-  list-style: none;
-
-  a {
-    display: block;
-    padding: $shell-aside-link-padding;
-    color: $shell-text;
-    font-size: $shell-ui-size;
-    text-decoration: none;
-
-    @include breakpoint('tablet') {
-      padding: $shell-aside-link-padding-tablet;
-    }
-
-    &:hover,
-    &:active {
-      color: $shell-link;
-      text-decoration: underline;
-      text-underline-offset: $shell-hover-underline-offset;
-    }
-  }
 }

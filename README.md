@@ -13,23 +13,34 @@ Hugo-powered personal blog, built and served entirely through Docker so no local
 │   ├── archetypes/            # Default front matter templates for new posts
 │   ├── config/                # Environment-specific Hugo configuration files
 │   ├── content/               # Markdown content files rendered into pages
-│   ├── layouts/                # Hugo templates and partials that shape the site
+│   ├── assets/                 # Site-level images processed by Hugo
+│   ├── layouts/                # Site-specific overrides of the theme (404, feed, robots, humans, canonical notice)
 │   ├── public/                 # Generated static output after building
 │   ├── resources/              # Hugo cache and processed pipeline artifacts
-│   ├── static/                 # Static assets (images, JS, CSS) served as-is
-│   └── themes/                 # Theme packages pulled into the site
+│   ├── static/                 # Static assets (images, slides) served as-is
+│   └── themes/
+│       └── template/           # The site theme
+│           ├── assets/         # SCSS (css/), JavaScript (js/) and vendored libraries (vendor/)
+│           ├── layouts/        # Page templates, _partials/ and _markup/ render hooks
+│           └── static/         # Fonts (fonts/)
+├── e2e/                        # Playwright end-to-end tests run against a production build
 ├── scripts/                    # Utility scripts that support the blog workflow
-│   ├── fetch_posts.py          # CLI entry point for post fetching
-│   ├── posts/                  # Post fetching package
-│   │   ├── blog_post.py        # BlogPost data transfer object
-│   │   ├── cli.py              # Common utilities and CLI
-│   │   ├── fetch_medium.py     # Medium-specific fetching logic
-│   │   └── fetch_devto.py      # Dev.to-specific fetching logic
-│   └── pdf_to_images.py        # PDF slide conversion to images
-├── tests/                       # Pytest suite for the Python scripts
-├── Dockerfile.python            # Docker image for Python scripts with dependencies
-├── Makefile                     # Docker-based development commands
-└── CNAME                        # Domain configuration used when deploying the site
+│   ├── __main__.py             # CLI entry point
+│   ├── book.py                 # Adds books and fills in their ISBN and cover
+│   ├── common.py               # Shared helpers
+│   ├── slides.py               # PDF slide conversion to images
+│   └── posts/                  # Post importing package
+│       ├── devto.py            # Dev.to-specific fetching logic
+│       ├── feed.py             # Feed parsing
+│       ├── importer.py         # Converts fetched posts into Hugo Markdown
+│       ├── medium.py           # Medium-specific fetching logic
+│       └── model.py            # Post data model
+├── tests/                      # Pytest suite for the Python scripts
+├── Dockerfile.e2e              # Docker image for the end-to-end tests
+├── Dockerfile.python           # Docker image for Python scripts with dependencies
+├── Makefile                    # Docker-based development commands
+├── pyproject.toml              # Python tooling configuration
+└── CNAME                       # Domain configuration used when deploying the site
 ```
 
 ## Local Development
@@ -87,9 +98,11 @@ pre-commit install --hook-type commit-msg
 pre-commit install --hook-type pre-push
 ```
 
-This installs checks for staged files, Conventional Commit messages, and signatures on commits being pushed.
+This installs checks for staged files, Conventional Commit messages, and the end-to-end tests before a push.
 
-The file checks include whitespace and conflict markers, YAML/TOML/JSON validation, large-file checks, Gitleaks secret scanning, Ruff for Python scripts, and actionlint for GitHub Actions workflows.
+The file checks include whitespace, line endings, conflict markers and case conflicts, YAML and TOML validation, large-file checks, private key detection, Gitleaks secret scanning, Ruff for Python scripts, and actionlint for GitHub Actions workflows. A Hugo build runs when files under `blog/` change, and book files must have `goodreads_url` and `image`.
+
+`pre-commit run --all-files` only covers the commit stage. The end-to-end tests run on push, or on demand with `make e2e`.
 
 Run the checks on staged files manually:
 

@@ -1,0 +1,18 @@
+{{- /*
+Renders a vendored stylesheet or script, fingerprinted in production.
+
+@context {string} . The asset path under assets/, such as "vendor/glide/glide.min.js".
+*/ -}}
+{{- with resources.Get . }}
+  {{- $asset := . }}
+  {{- $attrs := "" }}
+  {{- if not hugo.IsDevelopment }}
+    {{- $asset = fingerprint . }}
+    {{- $attrs = printf ` integrity="%s" crossorigin="anonymous"` $asset.Data.Integrity }}
+  {{- end }}
+  {{- if eq .MediaType.SubType "css" }}
+<link rel="stylesheet" href="{{ $asset.RelPermalink }}"{{ $attrs | safeHTMLAttr }}>
+  {{- else }}
+<script src="{{ $asset.RelPermalink }}"{{ $attrs | safeHTMLAttr }} defer></script>
+  {{- end }}
+{{- end }}

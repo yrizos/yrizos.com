@@ -32,11 +32,21 @@ $color-link-hover: var(--color-link-hover);
 $color-forced-active: CanvasText;
 $color-forced-inactive: GrayText;
 
-// Link underlines
+// ============================================
+// LINKS
+// ============================================
+
 $link-underline-thickness: 1px;
 $link-underline-offset: 0.2em;
 $link-underline-offset-current: 0.35em;
 $link-underline-thickness-current: 2px;
+
+// The underline of the current item
+@mixin current-underline {
+  text-decoration: underline;
+  text-decoration-thickness: $link-underline-thickness-current;
+  text-underline-offset: $link-underline-offset-current;
+}
 
 // ============================================
 // BREAKPOINTS
@@ -64,6 +74,23 @@ $breakpoints: (
   }
 }
 
+// Media features other than width. Together with breakpoint, the only mixins that emit a media query.
+$media-features: (
+  'motion-ok': '(prefers-reduced-motion: no-preference)',
+  'hover': '(hover: hover)',
+  'forced-colors': '(forced-colors: active)'
+);
+
+@mixin media-feature($name) {
+  @if map-has-key($media-features, $name) {
+    @media #{map-get($media-features, $name)} {
+      @content;
+    }
+  } @else {
+    @error "Unknown media feature: #{$name}";
+  }
+}
+
 // ============================================
 // SPACING
 // ============================================
@@ -71,8 +98,8 @@ $breakpoints: (
 // Base gap. Every other gap is a multiple of it.
 $space-base: 1rem;
 
+$space-none: 0;
 $space-extra-small: $space-base * 0.25;
-$space-compact: $space-base * 0.375;
 $space-small: $space-base * 0.5;
 $space-touch: $space-base * 0.625;
 $space-cozy: $space-base * 0.75;
@@ -87,6 +114,14 @@ $space-gutter: $space-base * 4;
 $space-section: $space-base * 4.5;
 $space-wide: $space-base * 5;
 $space-bottom: $space-base * 6;
+
+// Pulls the 404 avatar up so the block looks centered
+$space-avatar-lift: $space-base * -9;
+
+// Side and bottom padding that keeps content clear of device safe areas
+$space-safe-left: unquote("max(#{$space-roomy}, env(safe-area-inset-left))");
+$space-safe-right: unquote("max(#{$space-roomy}, env(safe-area-inset-right))");
+$space-safe-bottom: calc(#{$space-huge} + env(safe-area-inset-bottom));
 
 // Paragraph spacing follows the paragraph's own font size
 $space-paragraph: 1.5em;
@@ -114,7 +149,7 @@ $font-size-base: 1rem;
 // Relative size for text that must follow its surroundings, such as inline code
 $font-size-inline: 1em;
 
-// The four sizes
+// Font sizes, each a multiple of the base
 $font-size-small: $font-size-base * 0.875;
 $font-size-large: $font-size-base * 1.25;
 $font-size-heading: $font-size-base * 1.625;
@@ -130,11 +165,14 @@ $font-weight-strong: 600;
 $line-height-title: 1.2;
 $line-height-name: 1.3;
 $line-height-motto: 1.4;
+$line-height-display: 1;
 $line-height-heading: 1.35;
-$line-height-code: 1.5;
 $line-height-lede: 1.55;
 $line-height-body: 1.6;
 $line-height-prose: 1.65;
+
+// Code
+$tab-size-code: 4;
 
 // Letter spacing
 $letter-spacing-label: 0.08em;
@@ -160,6 +198,16 @@ $border-width-medium: 2px;
 $border-width-thick: 4px;
 
 // Sizes
-$layout-avatar-size: 12rem;
+$size-viewport: 100vh;
+$size-avatar: 12rem;
 $size-bullet: $space-base * 1.25;
 $size-progress-bar-height: 3px;
+
+// Stacking
+$z-index-progress: 9999;
+$z-index-skip-link: 10000;
+
+// Visibility
+$opacity-hidden: 0;
+$opacity-visible: 1;
+$transform-offscreen: translateY(-100%);

@@ -1,0 +1,6 @@
+{{- /*
+Returns the writing and speaking pages, newest first.
+
+@returns {page.Pages}
+*/ -}}
+{{- return sort (union (where site.RegularPages "Section" "writing") (where site.RegularPages "Section" "speaking")) "Date" "desc" -}}

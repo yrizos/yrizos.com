@@ -1,6 +1,6 @@
 ---
 name: add-book
-description: Add a book to the reading page. Asks for title, author, isbn, order and category, then discovers the Goodreads link, cover and description.
+description: Add a book to the reading page. Asks for title, author, order and category, then finds the ISBN, the Goodreads link, the cover and the description.
 ---
 
 # Add a book

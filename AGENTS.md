@@ -22,14 +22,14 @@ Never:
 - Never mix TOML and YAML front matter within one content section.
 - Never invent front matter fields.
 - Never automate, bypass, or auto-answer the yes/no/exit confirmation prompt in `make fetch-medium` or `make fetch-devto` — it is the only guard against duplicate or unwanted content.
-- Never redeclare the HTML skeleton in a page template — `baseof.html` owns `header`/`main`/`aside`; page templates fill blocks only.
+- Never redeclare the HTML skeleton in a page template — `baseof.html` owns `header`/`main`/`aside`; page templates fill blocks only. `404.html` fills the `chrome` block to leave out the header and aside.
 - Never rewrite runtime markup strings in `main.js` for state changes — toggle classes or swap icon names instead.
-- Never put a global SCSS token or a literal value directly in a component rule body — use component variables (see SCSS component system).
+- Never put a global SCSS token or a literal value directly in a component rule body — use component variables (see SCSS component system). Structural literals are allowed: `0`, `100%`, `1fr`, `auto`, `none` and the clip values of the visually-hidden rule.
 - Never do arithmetic on a `_config.scss` global inside a component rule body (e.g. `$space-normal * 2`).
 - Never load fonts from Google Fonts or any other third-party host. Fonts are local files in `blog/themes/template/static/fonts/`.
 - Never use a font family other than Source Sans 3 (all text) and Source Code Pro (`code`, `pre`, `kbd`, `samp`).
-- Never use dark mode, border radius, box shadows, gradients, horizontal rules, arrow glyphs or any color outside the eight color tokens.
-- Never use oxblood (`--color-link`) as a background. It is only for link text, the current menu item and focus or hover outlines.
+- Never use dark mode, border radius, box shadows, gradients, horizontal rules, arrow glyphs or any color outside the nine color tokens. The exceptions are the circular 404 avatar (`border-radius: 50%` on `.not-found__avatar`), the one rule drawn by `.post-footer::before`, and the system colors inside `forced-colors` queries.
+- Never use oxblood (`--color-link`) as a background. It is only for link text, the current menu item, focus or hover outlines, syntax keywords and slide-viewer control text.
 
 Always:
 - Always check both `blog/layouts/` and `blog/themes/template/layouts/` before assuming a layout is single-sourced. `blog/layouts/` overrides the theme copy for site-specific behavior; edit the theme copy for the general case.
@@ -119,7 +119,7 @@ git commit -m "feat: add jwt authentication system
 - Put reusable view logic in focused `_partials/`; document non-obvious inputs.
 - Pass partial inputs explicitly, e.g. `dict "key" value` — never through globals.
 - Use semantic markup: appropriate navigation elements; alt text on every image; machine-readable dates via `<time datetime="...">`; external links use `target="_blank" rel="noopener noreferrer"`.
-- Design tokens for color, spacing, typography, and layout live in `_config.scss` only. The eight colors and the two font families are `:root` custom properties declared there once, and the SCSS globals point at them.
+- Design tokens for color, spacing, typography, and layout live in `_config.scss` only. The nine colors and the two font families are `:root` custom properties declared there once, and the SCSS globals point at them.
 - Use Hugo Pipes for CSS/JS: unminified in development, minified/fingerprinted/cached in production.
 - Reuse existing layout helpers and tokens; do not introduce ad hoc measurements.
 - Render collections through shared list partials, pre-sorted before rendering, emitting human- and machine-readable metadata together.
@@ -135,16 +135,16 @@ Generic code-quality guidance (kept per instruction not to remove information, f
 
 ## SCSS component system
 
-Applies to `blog/themes/template/assets/css/_*.scss`, except `_config.scss`.
+Applies to `blog/themes/template/assets/css/_*.scss`, except `_config.scss` and `_fonts.scss`. `_fonts.scss` only declares `@font-face` rules and has no component variables.
 
 Every component file must follow this order:
 1. Component variables at the top, grouped: Colors, Spacing, Sizes, Typography (add Motion only for a link color transition of at most 150ms).
 2. Variable values reference `_config.scss` globals only. Derived colors (`lighten()`/`darken()`) are not allowed.
 3. Rule bodies use component variables only (see Boundaries).
 
-Media queries use the `breakpoint` mixin (see "Breakpoints, font sizes and gaps").
+Media queries use the `breakpoint` and `media-feature` mixins (see "Breakpoints, font sizes and gaps").
 
-Naming: `$component-element-property` — e.g. `$series-number-bg`, `$series-items-gap`, `$series-number-font-size`, `$series-font-weight`.
+Naming: `$component-element-property` — e.g. `$series-border-color`, `$series-item-padding`, `$series-item-gap`, `$series-current-font-weight`.
 
 New component pattern:
 ```scss
@@ -183,21 +183,22 @@ Breakpoints, the base font size and the base gap are defined once in `_config.sc
 
 | Name | Starts at | Query |
 |---|---|---|
-| mobile | default (640px and narrower) | none, it is the base style |
-| tablet | 641px | `min-width: 40.0625em` |
-| desktop | 1025px | `min-width: 64.0625em` |
+| mobile | default (below 768px) | none, it is the base style |
+| tablet | 768px | `min-width: 48em` |
+| desktop | 1200px | `min-width: 75em` |
+| wide | 1600px | `min-width: 100em` |
 
 Breakpoint rules:
 - Write styles mobile first. The base rule is the mobile style.
-- Override upward with `@include breakpoint('tablet' | 'desktop')`.
-- Never write a raw `@media` width. The mixin in `_config.scss` is the only place that emits a media query.
+- Override upward with `@include breakpoint('tablet' | 'desktop' | 'wide')`.
+- Never write a raw `@media` query. The `breakpoint` mixin (width) and the `media-feature` mixin (`motion-ok`, `hover`, `forced-colors`) in `_config.scss` are the only places that emit a media query.
 - Never use `max-width` queries.
 - To change a breakpoint, change it in the `$breakpoints` map in `_config.scss` only.
 
 Font size rules:
 - `$font-size-base` is the one base font size. It is `1rem`.
-- `_base.scss` sets the root `html` size: `$font-size-root-mobile` (87.5%, 14px) on mobile and `$font-size-root` (100%, 16px) from tablet up. Percentages respect the reader's browser font setting.
-- Only four sizes exist, each `$font-size-base` times a factor in `_config.scss`: `$font-size-small` (0.875), `$font-size-base` (1), `$font-size-large` (1.25) and `$font-size-title` (2.25).
+- `_base.scss` sets the root `html` size: `$font-size-root-mobile` (93.75%, 15px) on mobile, `$font-size-root` (100%, 16px) from tablet, `$font-size-root-desktop` (106.25%, 17px) from desktop and `$font-size-root-wide` (112.5%, 18px) from wide. Percentages respect the reader's browser font setting.
+- Only these sizes exist, each `$font-size-base` times a factor in `_config.scss`: `$font-size-small` (0.875), `$font-size-base` (1), `$font-size-large` (1.25), `$font-size-heading` (1.625), `$font-size-title` (2.25), `$font-size-title-mobile` (2) and `$font-size-display` (8, the 404 code). `$font-size-inline` (`1em`) is the one relative size.
 - Only two weights exist: `$font-weight-normal` (400) and `$font-weight-strong` (600).
 - A new size is a design change. Never use a literal font size.
 - Font sizes are `rem` tokens. Do not use `em` scales for font sizes.
@@ -220,11 +221,12 @@ Use exactly the format and fields defined for each section. Do not mix TOML and 
 - `blog/content/speaking/*.md`
   - YAML
   - required: `title`, `subtitle`, `date`, `draft`, `type="talk"`, `event`, `event_url`, `venue`, `slides_pdf`, `slides_dir`, `slide_count`, `image`, `tags`
-  - optional: `co_presenter`
+  - optional: `co_presenter`, `description`
   - `slides_pdf` must already exist under `blog/static/slides/`
 - `blog/content/reading/*.md` (book files, not `_index.md`)
   - TOML
-  - required: `title`, `author`, `draft`, `goodreads_url`, `goodreads_book_id`, `isbn`, `image`
+  - required: `title`, `author`, `draft`, `goodreads_url`, `goodreads_book_id`, `isbn`, `image`, `category`, `order`
+  - optional: `description`
 - `blog/content/reading/_index.md`
   - only `title`
 

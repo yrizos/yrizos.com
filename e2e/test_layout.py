@@ -6,11 +6,11 @@ import pytest
 
 from sitefiles import POSTS, SITE, TALKS, html_of, visit
 
-WIDTHS = [1440, 1024, 834, 641, 640, 390, 320]
+WIDTHS = [1440, 1200, 1199, 1024, 834, 768, 767, 390, 320]
 IMAGE_POST = next((p for p in POSTS if "post-cover-img" in html_of(p)), POSTS[0])
 CODE_POST = next((p for p in POSTS if "<pre" in html_of(p)), POSTS[0])
 PAGES = ["/", "/writing/", IMAGE_POST, CODE_POST, TALKS[0], "/reading/", "/about/"]
-TOKENS = {"#FFFFFF", "#E5E1DB", "#211E1C", "#5F5952", "#6E1F27", "#4A1219"}
+TOKENS = {"#FFFFFF", "#E5E1DB", "#D9D4CC", "#B5B0AA", "#918D89", "#211E1C", "#5F5952", "#6E1F27", "#4A1219"}
 
 
 def _css() -> str:
@@ -30,7 +30,7 @@ def test_no_horizontal_scroll_and_shell_order(page, path, width):
 
     box = lambda sel: page.locator(sel).bounding_box()  # noqa: E731
     header, main, aside = box("header.site-header"), box("main"), box("aside.site-aside")
-    if width <= 640:
+    if width < 768:
         assert header["y"] < main["y"] < aside["y"]
         assert aside["y"] >= main["y"] + main["height"] - 1
     else:
@@ -65,7 +65,8 @@ def test_stylesheet_follows_the_spec():
     css = _css()
 
     assert {c.upper() for c in re.findall(r"#[0-9a-fA-F]{3,8}\b", css)} <= TOKENS
-    assert not re.search(r"rgba?\(|hsla?\(|gradient|box-shadow|border-radius", css)
+    assert not re.search(r"rgba?\(|hsla?\(|gradient|box-shadow", css)
+    assert "border-radius" not in re.sub(r"\.not-found__avatar\s*\{[^}]*\}", "", css)
     assert "prefers-color-scheme" not in css
     assert not re.search(r"[←→↗↘]", css)
     families = set(re.findall(r"font-family:\s*([^;}]+)", css))

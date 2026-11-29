@@ -1,14 +1,9 @@
-{{ define "main" }}
+{{- define "main" -}}
   <div class="section-posts">
-    <h1 class="page-title section-posts-title">Writing</h1>
-    {{- $pages := .Pages -}}
-    {{- if eq .Section "writing" -}}
-      {{- $speakingPages := where .Site.RegularPages "Section" "speaking" -}}
-      {{- $pages = union $pages $speakingPages -}}
-    {{- end -}}
-    {{- $pages = sort $pages "Date" "desc" -}}
+    <h1 class="page-title section-posts-title">{{ .Title }}</h1>
+    {{- $pages := cond (eq .Section "writing") (partial "content-pages.html") (sort .Pages "Date" "desc") }}
     {{ range $pages.GroupByDate "2006" }}
-      {{ partial "posts-list.html" (dict "title" .Key "pages" (sort .Pages "Date" "desc")) }}
+      {{ partial "posts-list.html" (dict "title" .Key "pages" .Pages) }}
     {{ end }}
   </div>
-{{ end }}
+{{- end -}}

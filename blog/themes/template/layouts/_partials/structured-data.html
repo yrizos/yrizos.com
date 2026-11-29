@@ -1,3 +1,8 @@
+{{- /*
+Renders the JSON-LD structured data: WebSite on the home page, BlogPosting on articles and Person on both.
+
+@context {page} . The page being rendered.
+*/ -}}
 {{- if .IsHome }}
 <script type="application/ld+json">
 {
@@ -8,23 +13,7 @@
   "description": {{ (site.Params.description | default site.Title) }}
 }
 </script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": {{ site.Title }},
-  "url": {{ .Permalink }}{{- if site.Params.social.linkedin }},
-  "sameAs": [
-    {{ site.Params.social.linkedin }}{{- if site.Params.social.github }},
-    {{ site.Params.social.github }}{{- end }}{{- if site.Params.social.medium }},
-    {{ site.Params.social.medium }}{{- end }}{{- if site.Params.social.goodreads }},
-    {{ site.Params.social.goodreads }}{{- end }}
-  ]{{- end }}
-}
-</script>
-{{- else if .IsPage }}
-  {{- $isArticle := or (eq .Section "writing") (eq .Params.type "posts") (eq .Params.type "talk") -}}
-  {{- if $isArticle }}
+{{- else if and .IsPage (partial "is-article.html" .) }}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -55,19 +44,19 @@
   }
 }
 </script>
+{{- end }}
+{{- if or .IsHome .IsPage }}
+  {{- $sameAs := slice }}
+  {{- range partial "social-links.html" }}
+    {{- $sameAs = $sameAs | append .url }}
   {{- end }}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Person",
   "name": {{ site.Title }},
-  "url": {{ site.Home.Permalink }}{{- if site.Params.social.linkedin }},
-  "sameAs": [
-    {{ site.Params.social.linkedin }}{{- if site.Params.social.github }},
-    {{ site.Params.social.github }}{{- end }}{{- if site.Params.social.medium }},
-    {{ site.Params.social.medium }}{{- end }}{{- if site.Params.social.goodreads }},
-    {{ site.Params.social.goodreads }}{{- end }}
-  ]{{- end }}
+  "url": {{ site.Home.Permalink }}{{ with $sameAs }},
+  "sameAs": {{ . }}{{ end }}
 }
 </script>
 {{- end }}

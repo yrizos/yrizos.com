@@ -1,13 +1,19 @@
+{{- /*
+Renders the site name, motto and main menu.
+
+@context {page} . The page being rendered, used to mark the current menu item.
+*/ -}}
 {{- $section := .Section -}}
+{{- $writingURL := (site.GetPage "/writing").RelPermalink -}}
 <div class="site-header-inner">
-  <div class="site-identity">
+  <div>
     <a class="site-name" href="/">{{ site.Title }}</a>
     <p class="site-motto">Dad<span class="site-motto-divider" aria-hidden="true">|</span>Coder<span class="site-motto-divider" aria-hidden="true">|</span>Reader<span class="site-motto-divider" aria-hidden="true">|</span>Gamer</p>
   </div>
   <nav aria-label="Main">
-    <ul class="menu">
+    <ul class="menu" role="list">
       <li><a href="/"{{ if .IsHome }} aria-current="page"{{ end }}>Home</a></li>
-      <li><a href="/writing/"{{ if eq .RelPermalink "/writing/" }} aria-current="page"{{ else if or (eq $section "writing") (eq $section "speaking") }} aria-current="true"{{ end }}>Writing</a></li>
+      <li><a href="{{ $writingURL }}"{{ if eq .RelPermalink $writingURL }} aria-current="page"{{ else if or (eq $section "writing") (eq $section "speaking") }} aria-current="true"{{ end }}>Writing</a></li>
       <li><a href="/reading/"{{ if eq .RelPermalink "/reading/" }} aria-current="page"{{ else if eq $section "reading" }} aria-current="true"{{ end }}>Reading</a></li>
       <li><a href="/about/"{{ if eq .RelPermalink "/about/" }} aria-current="page"{{ end }}>About</a></li>
     </ul>

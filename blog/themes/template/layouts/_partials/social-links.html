@@ -1,0 +1,13 @@
+{{- /*
+Returns the configured social profiles in display order.
+
+@returns {slice} A slice of dicts with the keys "name" and "url".
+*/ -}}
+{{- $links := slice -}}
+{{- range slice (dict "key" "linkedin" "name" "LinkedIn") (dict "key" "github" "name" "GitHub") (dict "key" "medium" "name" "Medium") (dict "key" "goodreads" "name" "Goodreads") -}}
+  {{- $name := .name -}}
+  {{- with index site.Params.social .key -}}
+    {{- $links = $links | append (dict "name" $name "url" .) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $links -}}

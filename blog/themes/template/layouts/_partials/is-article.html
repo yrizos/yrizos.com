@@ -1,0 +1,7 @@
+{{- /*
+Reports whether a page is an article (post or talk).
+
+@context {page} . The page to check.
+@returns {bool}
+*/ -}}
+{{- return (or (eq .Section "writing") (eq .Params.type "posts") (eq .Params.type "talk")) -}}

@@ -1,6 +1,11 @@
+{{- /*
+Renders the aside: projects and elsewhere links.
+
+@context {page} . The page being rendered. Projects and social links come from the site config.
+*/ -}}
 <div class="site-aside-inner">
   {{- with site.Params.projects }}
-  <section class="aside-group">
+  <section>
     <h2 class="label">Projects</h2>
     <ul class="aside-list" role="list">
       {{- range . }}
@@ -9,20 +14,11 @@
     </ul>
   </section>
   {{- end }}
-  <section class="aside-group">
+  <section>
     <h2 class="label">Elsewhere</h2>
     <ul class="aside-list" role="list">
-      {{- with site.Params.social.linkedin }}
-      <li><a href="{{ . }}" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">LinkedIn</a></li>
-      {{- end }}
-      {{- with site.Params.social.github }}
-      <li><a href="{{ . }}" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">GitHub</a></li>
-      {{- end }}
-      {{- with site.Params.social.medium }}
-      <li><a href="{{ . }}" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Medium</a></li>
-      {{- end }}
-      {{- with site.Params.social.goodreads }}
-      <li><a href="{{ . }}" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Goodreads</a></li>
+      {{- range partial "social-links.html" }}
+      <li><a href="{{ .url }}" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">{{ .name }}</a></li>
       {{- end }}
       {{- with site.Home.OutputFormats.Get "Feed" }}
       <li><a href="{{ .RelPermalink }}">RSS feed</a></li>

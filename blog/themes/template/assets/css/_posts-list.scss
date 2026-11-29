@@ -2,52 +2,47 @@
 // POSTS LIST
 // ============================================
 
+// Colors
+$posts-list-heading-hover-color: $color-link;
+
 // Spacing
 $posts-list-margin: $space-comfortable 0 0;
 $posts-list-gap: $space-roomy;
 $posts-list-item-gap: $space-extra-small;
-$posts-list-year-margin-top: $space-huge;
-
-// Colors
-$posts-list-title-color: $color-ink;
-$posts-list-title-hover-color: $color-link;
+$posts-list-section-margin-top: $space-huge;
 
 // Typography
-$posts-list-title-size: $font-size-large;
-$posts-list-title-weight: $font-weight-strong;
-$posts-list-title-line-height: $line-height-heading;
+$posts-list-heading-font-size: $font-size-large;
+$posts-list-heading-font-weight: $font-weight-strong;
+$posts-list-heading-line-height: $line-height-heading;
 
 .posts-list {
   display: flex;
   flex-direction: column;
   gap: $posts-list-gap;
   margin: $posts-list-margin;
-  padding: 0;
-  list-style: none;
 }
 
 .posts-list-item {
   display: flex;
   flex-direction: column;
   gap: $posts-list-item-gap;
-  margin: 0;
 }
 
+// The ink color and the hover color come from _base.scss.
 .posts-list-heading a {
   display: block;
-  color: $posts-list-title-color;
-  font-size: $posts-list-title-size;
-  font-weight: $posts-list-title-weight;
-  line-height: $posts-list-title-line-height;
+  font-size: $posts-list-heading-font-size;
+  font-weight: $posts-list-heading-font-weight;
+  line-height: $posts-list-heading-line-height;
   text-wrap: balance;
 
-  &:hover,
   &:focus-visible {
-    color: $posts-list-title-hover-color;
+    color: $posts-list-heading-hover-color;
     text-decoration: none;
   }
 }
 
 .section-posts .posts-list-section {
-  margin-top: $posts-list-year-margin-top;
+  margin-top: $posts-list-section-margin-top;
 }

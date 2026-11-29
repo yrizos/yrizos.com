@@ -4,7 +4,6 @@
 
 // Colors
 $books-cover-bg: $color-stone;
-$books-outline: $color-link;
 $books-title-color: $color-ink;
 $books-title-hover-color: $color-link;
 $books-author-color: $color-muted;
@@ -22,14 +21,9 @@ $books-author-margin-top: $space-extra-small;
 // Sizes
 $books-columns-mobile: $layout-cover-columns-mobile;
 $books-columns: $layout-cover-columns;
-$books-outline-width: $border-width-medium;
-$books-outline-offset: $border-width-medium;
 $books-cover-aspect-ratio: $layout-cover-aspect-ratio;
-$books-title-underline-thickness: $link-underline-thickness-current;
-$books-title-underline-offset: $link-underline-offset-current;
 
 // Typography
-$books-title-font-size: $font-size-base;
 $books-title-font-weight: $font-weight-strong;
 $books-title-line-height: $line-height-heading;
 $books-author-font-size: $font-size-small;
@@ -46,8 +40,6 @@ $books-author-line-height: $line-height-heading;
   column-gap: $books-column-gap-mobile;
   row-gap: $books-row-gap-mobile;
   margin: $books-list-margin;
-  padding: 0;
-  list-style: none;
 
   @include breakpoint('tablet') {
     column-gap: $books-column-gap;
@@ -62,9 +54,9 @@ $books-author-line-height: $line-height-heading;
 .book-item {
   display: flex;
   flex-direction: column;
-  margin: 0;
 }
 
+// The outline around the cover comes from _base.scss.
 .book-link {
   display: flex;
   flex-direction: column;
@@ -72,11 +64,6 @@ $books-author-line-height: $line-height-heading;
   &:hover,
   &:focus-visible {
     text-decoration: none;
-
-    .book-cover {
-      outline: $books-outline-width solid $books-outline;
-      outline-offset: $books-outline-offset;
-    }
   }
 
   &:hover .book-title {
@@ -87,9 +74,7 @@ $books-author-line-height: $line-height-heading;
     outline: none;
 
     .book-title {
-      text-decoration: underline;
-      text-decoration-thickness: $books-title-underline-thickness;
-      text-underline-offset: $books-title-underline-offset;
+      @include current-underline;
     }
   }
 }
@@ -97,7 +82,6 @@ $books-author-line-height: $line-height-heading;
 .book-title {
   margin-top: $books-title-margin-top;
   color: $books-title-color;
-  font-size: $books-title-font-size;
   font-weight: $books-title-font-weight;
   line-height: $books-title-line-height;
   text-wrap: balance;

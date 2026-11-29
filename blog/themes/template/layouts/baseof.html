@@ -3,22 +3,24 @@
 <head>
   {{ partial "head.html" . }}
 </head>
-<body>
+<body{{ if eq .Kind "404" }} class="not-found-page"{{ end }}>
   <a class="skip-link" href="#main">Skip to content</a>
   <span id="new-tab" hidden>Opens in a new tab</span>
   <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+  {{- block "chrome" . }}
   <div class="site">
     <header class="site-header">
       {{ partial "header.html" . }}
     </header>
     <main class="site-main" id="main" tabindex="-1">
       <div class="container">
-        {{ block "main" . }}{{ end }}
+        {{- block "main" . }}{{ end }}
       </div>
     </main>
     <aside class="site-aside" aria-label="Projects and elsewhere">
       {{ partial "aside.html" . }}
     </aside>
   </div>
+  {{- end }}
 </body>
 </html>

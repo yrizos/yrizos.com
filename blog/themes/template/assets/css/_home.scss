@@ -3,23 +3,15 @@
 // ============================================
 
 // Spacing
-$home-latest-gap: $space-normal;
 $home-section-margin-top-mobile: $space-giant;
 $home-section-margin-top: $space-section;
 $home-more-link-padding: $space-small 0;
-$home-all-posts-margin-top: $space-roomy;
+$home-more-link-margin-top: $space-roomy;
 
 // Typography
-$home-lede-size: $font-size-large;
+$home-lede-font-size: $font-size-large;
 $home-lede-line-height: $line-height-lede;
-$home-more-link-weight: $font-weight-strong;
-
-.home-latest {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: $home-latest-gap;
-}
+$home-more-link-font-weight: $font-weight-strong;
 
 .home-section {
   margin-top: $home-section-margin-top-mobile;
@@ -30,17 +22,16 @@ $home-more-link-weight: $font-weight-strong;
 }
 
 .lede {
-  margin: 0;
-  font-size: $home-lede-size;
+  font-size: $home-lede-font-size;
   line-height: $home-lede-line-height;
 }
 
 .more-link {
   display: inline-block;
   padding: $home-more-link-padding;
-  font-weight: $home-more-link-weight;
+  font-weight: $home-more-link-font-weight;
 }
 
 .home-recent .more-link {
-  margin-top: $home-all-posts-margin-top;
+  margin-top: $home-more-link-margin-top;
 }

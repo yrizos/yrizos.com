@@ -4,44 +4,42 @@
 // ============================================
 
 // Colors
-$prose-text: $color-ink;
-$prose-rule: $color-stone;
-$prose-quote-rule: $color-stone-dark;
+$prose-text-color: $color-ink;
+$prose-cell-border-color: $color-stone;
+$prose-quote-border-color: $color-stone-dark;
 $prose-quote-bg: $color-stone;
-$prose-focus-color: $color-link;
 
 // Spacing
 $prose-paragraph-margin: 0 0 $space-paragraph;
 $prose-heading-margin: $space-extra-large 0 $space-cozy;
 $prose-list-padding: $space-roomy;
 $prose-list-item-margin: 0 0 $space-small;
-$prose-nested-list-margin: 0;
-$prose-list-paragraph-margin: 0;
+$prose-nested-margin: $space-none;
 $prose-quote-padding: $space-normal $space-roomy;
 $prose-cell-padding: $space-small $space-normal $space-small 0;
 
 // Sizes
-$prose-underline-thickness: $link-underline-thickness;
-$prose-underline-offset: $link-underline-offset;
-$prose-rule-width: $border-width-thin;
-$prose-quote-rule-width: $border-width-thick;
-$prose-focus-width: $border-width-medium;
-$prose-focus-offset: $border-width-medium;
+$prose-cell-border-width: $border-width-thin;
+$prose-quote-border-width: $border-width-thick;
 
 // Typography
 $prose-font-size: $font-size-large;
 $prose-h2-font-size: $font-size-heading;
 $prose-line-height: $line-height-prose;
-$prose-heading-line-height: $line-height-heading;
-$prose-weight-strong: $font-weight-strong;
+$prose-strong-font-weight: $font-weight-strong;
 
 .prose {
-  color: $prose-text;
+  color: $prose-text-color;
+
+  p,
+  li,
+  table {
+    font-size: $prose-font-size;
+    line-height: $prose-line-height;
+  }
 
   p {
     margin: $prose-paragraph-margin;
-    font-size: $prose-font-size;
-    line-height: $prose-line-height;
   }
 
   h2,
@@ -50,29 +48,15 @@ $prose-weight-strong: $font-weight-strong;
   h5,
   h6 {
     margin: $prose-heading-margin;
-    font-size: $prose-font-size;
-    font-weight: $prose-weight-strong;
-    line-height: $prose-heading-line-height;
   }
 
   h2 {
     font-size: $prose-h2-font-size;
   }
 
-  a {
-    text-decoration: underline;
-    text-decoration-thickness: $prose-underline-thickness;
-    text-underline-offset: $prose-underline-offset;
-  }
-
   strong,
   b {
-    font-weight: $prose-weight-strong;
-  }
-
-  em,
-  i {
-    font-style: italic;
+    font-weight: $prose-strong-font-weight;
   }
 
   ul,
@@ -84,25 +68,20 @@ $prose-weight-strong: $font-weight-strong;
   }
 
   li > ul,
-  li > ol {
-    margin: $prose-nested-list-margin;
-  }
-
+  li > ol,
   li > p {
-    margin: $prose-list-paragraph-margin;
+    margin: $prose-nested-margin;
   }
 
   li {
     margin: $prose-list-item-margin;
-    font-size: $prose-font-size;
-    line-height: $prose-line-height;
   }
 
   blockquote {
     margin: $prose-paragraph-margin;
     padding: $prose-quote-padding;
     background: $prose-quote-bg;
-    border-left: $prose-quote-rule-width solid $prose-quote-rule;
+    border-left: $prose-quote-border-width solid $prose-quote-border-color;
 
     > :last-child {
       margin-bottom: 0;
@@ -118,27 +97,20 @@ $prose-weight-strong: $font-weight-strong;
     max-width: 100%;
     margin: $prose-paragraph-margin;
     overflow-x: auto;
-
-    &:focus-visible {
-      outline: $prose-focus-width solid $prose-focus-color;
-      outline-offset: $prose-focus-offset;
-    }
   }
 
   table {
     border-collapse: collapse;
-    font-size: $prose-font-size;
-    line-height: $prose-line-height;
   }
 
   th,
   td {
     padding: $prose-cell-padding;
-    border-bottom: $prose-rule-width solid $prose-rule;
+    border-bottom: $prose-cell-border-width solid $prose-cell-border-color;
     text-align: left;
   }
 
   th {
-    font-weight: $prose-weight-strong;
+    font-weight: $prose-strong-font-weight;
   }
 }

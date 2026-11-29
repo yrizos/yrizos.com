@@ -1,0 +1,7 @@
+{{- /*
+Renders the publication date of a post or talk as a <time> element.
+
+@context {page} page The post or talk.
+@context {string} class The class for the <time> element.
+*/ -}}
+<time class="{{ .class }}" datetime="{{ .page.Date | time.Format "2006-01-02T15:04:05-07:00" }}">{{ .page.Date | time.Format ":date_long" }}</time>

@@ -11,7 +11,7 @@
     const isPage = document.querySelector(".page");
     const isTalk = document.querySelector(".talk");
     if (!isPost && !isPage && !isTalk) {
-      progressBar.style.display = "none";
+      progressBar.hidden = true;
       return;
     }
 
@@ -99,16 +99,7 @@
 (function () {
   "use strict";
 
-  function initSlideViewer() {
-    const slideViewer = document.querySelector(".slide-viewer");
-    if (!slideViewer) return;
-
-    // Check if Glide is available
-    if (typeof Glide === "undefined") {
-      console.warn("Glide.js is not loaded");
-      return;
-    }
-
+  function initSlideViewer(slideViewer) {
     const glideElement = slideViewer.querySelector(".glide");
     if (!glideElement) return;
 
@@ -133,10 +124,19 @@
     const rightArrow = slideViewer.querySelector(".slide-viewer-arrow--right");
     const bullets = slideViewer.querySelectorAll(".slide-viewer-bullet");
 
-    // Set first bullet as active on load
-    if (bullets.length > 0) {
-      bullets[0].classList.add("slide-viewer-bullet--active");
+    function setActiveBullet(activeIndex) {
+      bullets.forEach(function (bullet, index) {
+        const isActive = index === activeIndex;
+        bullet.classList.toggle("slide-viewer-bullet--active", isActive);
+        if (isActive) {
+          bullet.setAttribute("aria-current", "true");
+        } else {
+          bullet.removeAttribute("aria-current");
+        }
+      });
     }
+
+    setActiveBullet(0);
 
     if (leftArrow) {
       leftArrow.addEventListener("click", function () {
@@ -154,15 +154,7 @@
     const status = slideViewer.querySelector("[data-slide-status]");
 
     glide.on(["mount.after", "run"], function () {
-      bullets.forEach(function (bullet, index) {
-        if (index === glide.index) {
-          bullet.classList.add("slide-viewer-bullet--active");
-          bullet.setAttribute("aria-current", "true");
-        } else {
-          bullet.classList.remove("slide-viewer-bullet--active");
-          bullet.removeAttribute("aria-current");
-        }
-      });
+      setActiveBullet(glide.index);
     });
 
     // Announce only after the reader changes slides, never on page load
@@ -184,11 +176,7 @@
 
     bullets.forEach(function (bullet, index) {
       bullet.addEventListener("click", function () {
-        // Set active immediately on click
-        bullets.forEach(function (b) {
-          b.classList.remove("slide-viewer-bullet--active");
-        });
-        bullet.classList.add("slide-viewer-bullet--active");
+        setActiveBullet(index);
         glide.go("=" + index);
       });
     });
@@ -196,8 +184,11 @@
 
   // Initialize on DOM ready, wait for Glide to be available
   function tryInit() {
+    const slideViewer = document.querySelector(".slide-viewer");
+    if (!slideViewer) return;
+
     if (typeof Glide !== "undefined") {
-      initSlideViewer();
+      initSlideViewer(slideViewer);
     } else {
       // Retry if Glide hasn't loaded yet
       setTimeout(tryInit, 50);

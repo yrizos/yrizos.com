@@ -1,0 +1,17 @@
+{{- /*
+Renders the "Originally published at" notice for a page with a canonical URL.
+
+@context {page} page The page with a canonical_url parameter.
+*/ -}}
+{{- $url := .page.Params.canonical_url -}}
+{{- $host := strings.TrimPrefix "www." (urls.Parse $url).Host -}}
+{{- $labels := dict
+  "dev.to" "dev.to/yrizos"
+  "medium.com" "medium.com/@yrizos"
+  "starttech.vc" "www.starttech.vc/blog"
+  "blog.talentlms.io" "blog.talentlms.io"
+-}}
+{{- $displayText := index $labels $host | default $url -}}
+<p class="meta post-original-notice">
+  Originally published at <a href="{{ $url }}" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab"><span>{{ $displayText }}</span></a>
+</p>

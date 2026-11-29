@@ -1,10 +1,13 @@
+{{- /*
+Renders the date, slide count and event of a talk.
+
+@context {page} page The talk.
+@context {bool} isList Whether the talk is shown in a list. The event is then not a link.
+*/ -}}
 {{- $page := .page -}}
-{{- $isList := .isList | default false -}}
-{{- $dateMachine := $page.Date | time.Format "2006-01-02T15:04:05-07:00" -}}
-{{- $dateHuman := $page.Date | time.Format ":date_long" -}}
-<p class="meta talk-meta"><time class="talk-meta__date" datetime="{{ $dateMachine }}">{{ $dateHuman }}</time>
-  {{- with $page.Params.slide_count }} <span aria-hidden="true">·</span> <span class="talk-meta__slides">{{ . }} slides</span>{{ end }} <span aria-hidden="true">·</span>
-  {{ if and $page.Params.event_url (not $isList) -}}
+<p class="meta talk-meta">{{ partial "entry-date.html" (dict "page" $page "class" "talk-meta__date") }}
+  {{- with $page.Params.slide_count }} <span aria-hidden="true">·</span> <span>{{ . }} slides</span>{{ end }} <span aria-hidden="true">·</span>
+  {{ if and $page.Params.event_url (not .isList) -}}
     <a href="{{ $page.Params.event_url }}" class="talk-meta__event" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">{{ $page.Params.event }}</a>
   {{- else -}}
     <span class="talk-meta__event">{{ $page.Params.event }}</span>

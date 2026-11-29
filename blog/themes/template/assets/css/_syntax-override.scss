@@ -5,51 +5,44 @@
 // Colors
 $code-bg: $color-stone;
 $code-highlight-bg: $color-stone-deep;
-$code-text: $color-ink;
-$code-keyword: $color-link;
-$code-comment: $color-muted;
-$code-string: $color-muted;
-$code-file-text: $color-muted;
-$code-focus-color: $color-link;
+$code-text-color: $color-ink;
+$code-keyword-color: $color-link;
+$code-comment-color: $color-muted;
+$code-string-color: $color-muted;
+$code-file-color: $color-muted;
 
 // Spacing
 // The negative inline margin outdents the panel so code lines up with the paragraph text.
 $code-block-outdent: -$space-roomy;
 $code-block-margin: $space-large $code-block-outdent;
 $code-block-margin-tablet: $space-large 0;
-$code-pad-left: unquote("max(#{$space-roomy}, env(safe-area-inset-left))");
-$code-pad-right: unquote("max(#{$space-roomy}, env(safe-area-inset-right))");
-$code-head-padding: $space-normal $code-pad-right 0 $code-pad-left;
+$code-head-padding: $space-normal $space-safe-right 0 $space-safe-left;
 $code-head-gap: $space-normal;
 $code-pre-padding: $space-comfortable 0;
 $code-pre-padding-headed: $space-normal 0 $space-comfortable;
-$code-pre-padding-plain: $space-comfortable $code-pad-right $space-comfortable $code-pad-left;
-$code-line-padding: 0 $code-pad-right 0 $code-pad-left;
+$code-pre-padding-plain: $space-comfortable $space-safe-right $space-comfortable $space-safe-left;
+$code-pre-padding-headed-plain: $space-normal $space-safe-right $space-comfortable $space-safe-left;
+$code-line-padding: 0 $space-safe-right 0 $space-safe-left;
 
 // Sizes
-$code-focus-width: $border-width-medium;
+// The ring itself comes from _base.scss. Inside the scroll box it has to sit inside the block.
 $code-focus-offset: -$border-width-medium;
 
 // Typography
 $code-font-family: $font-family-code;
 $code-font-size: $font-size-base;
 $code-line-height: $line-height-body;
-$code-tab-size: 4;
+$code-tab-size: $tab-size-code;
 $code-file-font-size: $font-size-small;
 
-// The render hook wraps blocks in figure.code. Blocks that bypass it still get the same panel.
-figure.code,
-div.highlight {
+// The render hook wraps every block in .code.
+.code {
   margin: $code-block-margin;
   background: $code-bg;
 
   @include breakpoint('tablet') {
     margin: $code-block-margin-tablet;
   }
-}
-
-figure.code div.highlight {
-  margin: 0;
 }
 
 .code-head {
@@ -64,30 +57,24 @@ figure.code div.highlight {
   min-width: 0;
   margin-left: auto;
   overflow: hidden;
-  color: $code-file-text;
+  color: $code-file-color;
   font-family: $code-font-family;
   font-size: $code-file-font-size;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-pre,
-.chroma {
-  background: none;
-}
-
 pre {
   margin: 0;
   padding: $code-pre-padding;
   overflow-x: auto;
-  color: $code-text;
+  color: $code-text-color;
   font-family: $code-font-family;
   font-size: $code-font-size;
   line-height: $code-line-height;
   tab-size: $code-tab-size;
 
   &:focus-visible {
-    outline: $code-focus-width solid $code-focus-color;
     outline-offset: $code-focus-offset;
   }
 }
@@ -101,12 +88,15 @@ pre:not(.chroma) {
   padding: $code-pre-padding-headed;
 }
 
+.code-head + .highlight pre:not(.chroma) {
+  padding: $code-pre-padding-headed-plain;
+}
+
 pre code {
   display: block;
   width: max-content;
   min-width: 100%;
   font-family: $code-font-family;
-  font-size: $code-font-size;
 }
 
 .chroma {
@@ -122,20 +112,19 @@ pre code {
 
   // Token colors: oxblood keywords and attributes, muted comments and strings, ink for the rest.
   .k, .kc, .kd, .kn, .kp, .kr, .kt, .cp, .cpf {
-    color: $code-keyword;
+    color: $code-keyword-color;
   }
 
   .c, .ch, .cm, .c1, .cs {
-    color: $code-comment;
+    color: $code-comment-color;
     font-style: italic;
   }
 
   .s, .sa, .sb, .sc, .dl, .sd, .s2, .se, .sh, .si, .sx, .sr, .s1, .ss {
-    color: $code-string;
+    color: $code-string-color;
   }
 
   .err {
-    color: $code-text;
-    background: none;
+    color: $code-text-color;
   }
 }

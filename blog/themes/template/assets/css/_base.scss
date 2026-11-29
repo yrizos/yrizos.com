@@ -1,54 +1,68 @@
 // ============================================
 // BASE
+// Also holds the rule groups shared by several components.
 // ============================================
 
 // Colors
-$base-text: $color-ink;
-$base-muted: $color-muted;
-$base-link: $color-link;
-$base-link-hover: $color-link-hover;
-$base-skip-bg: $color-paper;
+$base-text-color: $color-ink;
+$base-label-color: $color-muted;
+$base-link-color: $color-link;
+$base-link-hover-color: $color-link-hover;
+$base-skip-link-bg: $color-paper;
 $base-page-bg: $color-paper;
 
 // Spacing
-$base-skip-padding: $space-small $space-normal;
-$base-anchor-gap: $space-small;
+$base-skip-link-padding: $space-small $space-normal;
+$base-label-anchor-margin-left: $space-small;
+$base-header-gap: $space-normal;
 
 // Sizes
 $base-outline-width: $border-width-medium;
 $base-outline-offset: $border-width-medium;
+$base-link-underline-thickness: $link-underline-thickness;
 $base-link-underline-offset: $link-underline-offset;
+$base-skip-link-z-index: $z-index-skip-link;
+$base-skip-link-transform: $transform-offscreen;
+$base-label-anchor-opacity: $opacity-hidden;
+$base-label-anchor-opacity-active: $opacity-visible;
 
 // Typography
-$base-font-size-small: $font-size-small;
-$base-font-size-text: $font-size-large;
-$base-font-size-title: $font-size-title;
-$base-font-size-title-mobile: $font-size-title-mobile;
-$base-font-weight: $font-weight-strong;
-$base-line-height-title: $line-height-title;
-$base-line-height-heading: $line-height-heading;
-$base-letter-spacing-title: $letter-spacing-title;
-$base-letter-spacing-label: $letter-spacing-label;
+$base-font-family: $font-family-text;
+$base-line-height: $line-height-body;
+$base-root-font-size-mobile: $font-size-root-mobile;
+$base-root-font-size-tablet: $font-size-root;
+$base-root-font-size-desktop: $font-size-root-desktop;
+$base-root-font-size-wide: $font-size-root-wide;
+$base-heading-font-size: $font-size-large;
+$base-heading-font-weight: $font-weight-strong;
+$base-heading-line-height: $line-height-heading;
+$base-title-font-size: $font-size-title;
+$base-title-font-size-mobile: $font-size-title-mobile;
+$base-title-line-height: $line-height-title;
+$base-title-letter-spacing: $letter-spacing-title;
+$base-label-font-size: $font-size-small;
+$base-label-font-weight: $font-weight-strong;
+$base-label-letter-spacing: $letter-spacing-label;
 
 html {
   scrollbar-gutter: stable;
   background: $base-page-bg;
-  font-size: $font-size-root-mobile;
+  font-size: $base-root-font-size-mobile;
 
-  @media (prefers-reduced-motion: no-preference) {
+  @include media-feature('motion-ok') {
     scroll-behavior: smooth;
   }
 
   @include breakpoint('tablet') {
-    font-size: $font-size-root;
+    font-size: $base-root-font-size-tablet;
   }
 
   @include breakpoint('desktop') {
-    font-size: $font-size-root-desktop;
+    font-size: $base-root-font-size-desktop;
   }
 
   @include breakpoint('wide') {
-    font-size: $font-size-root-wide;
+    font-size: $base-root-font-size-wide;
   }
 }
 
@@ -59,7 +73,9 @@ html {
 }
 
 body {
-  margin: 0;
+  color: $base-text-color;
+  font-family: $base-font-family;
+  line-height: $base-line-height;
 }
 
 .visually-hidden {
@@ -78,11 +94,11 @@ body {
   position: absolute;
   top: 0;
   left: 0;
-  z-index: 10000;
-  padding: $base-skip-padding;
-  background-color: $base-skip-bg;
-  color: $base-link;
-  transform: translateY(-100%);
+  z-index: $base-skip-link-z-index;
+  padding: $base-skip-link-padding;
+  background-color: $base-skip-link-bg;
+  color: $base-link-color;
+  transform: $base-skip-link-transform;
 
   &:focus {
     transform: none;
@@ -90,19 +106,35 @@ body {
 }
 
 a {
-  color: $base-link;
+  color: $base-link-color;
   text-decoration: none;
+}
 
-  &:hover {
-    color: $base-link-hover;
-    text-decoration: underline;
-    text-underline-offset: $base-link-underline-offset;
-  }
+a:hover,
+.slide-viewer-arrow:hover {
+  color: $base-link-hover-color;
+  text-decoration: underline;
+  text-underline-offset: $base-link-underline-offset;
+}
 
-  &:focus-visible {
-    outline: $base-outline-width solid $base-link;
-    outline-offset: $base-outline-offset;
-  }
+// The focus ring. The code block ring only moves inward, see _syntax-override.scss.
+a:focus-visible,
+pre:focus-visible,
+.table-scroll:focus-visible,
+.slide-viewer-arrow:focus-visible,
+.slide-viewer-bullet:focus-visible,
+.book-link:hover .book-cover,
+.book-link:focus-visible .book-cover {
+  outline: $base-outline-width solid $base-link-color;
+  outline-offset: $base-outline-offset;
+}
+
+// Underlined links inside running text and meta lines
+.prose a,
+.meta a {
+  text-decoration: underline;
+  text-decoration-thickness: $base-link-underline-thickness;
+  text-underline-offset: $base-link-underline-offset;
 }
 
 h1,
@@ -112,29 +144,30 @@ h4,
 h5,
 h6 {
   margin: 0;
-  color: $base-text;
-  font-size: $base-font-size-text;
-  font-weight: $base-font-weight;
-  line-height: $base-line-height-heading;
+  color: $base-text-color;
+  font-size: $base-heading-font-size;
+  font-weight: $base-heading-font-weight;
+  line-height: $base-heading-line-height;
 }
 
-h1,
-.page-title {
-  font-size: $base-font-size-title-mobile;
-  line-height: $base-line-height-title;
-  letter-spacing: $base-letter-spacing-title;
+h1 {
+  font-size: $base-title-font-size-mobile;
+  line-height: $base-title-line-height;
+  letter-spacing: $base-title-letter-spacing;
   text-wrap: balance;
 
   @include breakpoint('tablet') {
-    font-size: $base-font-size-title;
+    font-size: $base-title-font-size;
   }
 }
 
-.page-title a {
-  color: $base-text;
+// Titles that link: ink text, oxblood on hover, never underlined
+.page-title a,
+.posts-list-heading a {
+  color: $base-text-color;
 
   &:hover {
-    color: $base-link;
+    color: $base-link-color;
     text-decoration: none;
   }
 }
@@ -143,35 +176,65 @@ p {
   margin: 0;
 }
 
-.label {
-  margin: 0;
-  color: $base-muted;
-  font-size: $base-font-size-small;
-  font-weight: $base-font-weight;
-  line-height: inherit;
-  letter-spacing: $base-letter-spacing-label;
+.label,
+.not-found__title {
+  color: $base-label-color;
+  font-weight: $base-label-font-weight;
+  letter-spacing: $base-label-letter-spacing;
   text-transform: uppercase;
 }
 
+.label {
+  margin: 0;
+  font-size: $base-label-font-size;
+  line-height: inherit;
+}
+
 a.label {
-  color: $base-link;
+  color: $base-link-color;
 }
 
 .label-anchor {
-  margin-left: $base-anchor-gap;
-  color: $base-link;
+  margin-left: $base-label-anchor-margin-left;
 
   &:hover {
-    color: $base-link-hover;
     text-decoration: none;
   }
 
-  @media (hover: hover) {
-    opacity: 0;
+  @include media-feature('hover') {
+    opacity: $base-label-anchor-opacity;
 
     .label:hover &,
     &:focus-visible {
-      opacity: 1;
+      opacity: $base-label-anchor-opacity-active;
     }
   }
+}
+
+// Lists without bullets. A component that needs a margin sets its own.
+.menu,
+.aside-list,
+.posts-list,
+.post-series-list,
+.books-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// Blocks that stack their children from the top
+.post-header,
+.home-latest {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $base-header-gap;
+}
+
+// Images that fill their container
+.post-cover img,
+.slide-image {
+  display: block;
+  width: 100%;
+  height: auto;
 }

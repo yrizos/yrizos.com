@@ -1,3 +1,6 @@
+{{- /*
+Renders the main stylesheet, minified and fingerprinted in production.
+*/ -}}
 {{- with resources.Get "css/main.scss" | css.Sass }}
   {{- if hugo.IsDevelopment }}
     <link rel="stylesheet" href="{{ .RelPermalink }}">
