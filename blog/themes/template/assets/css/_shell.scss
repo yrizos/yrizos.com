@@ -126,12 +126,17 @@ $shell-motto-line-height: $line-height-motto;
 }
 
 .site-motto {
+  display: none;
   margin: $shell-motto-margin;
   color: $shell-motto-color;
   font-size: $shell-motto-size;
   font-weight: $shell-motto-weight;
   line-height: $shell-motto-line-height;
   white-space: nowrap;
+
+  @include breakpoint('tablet') {
+    display: block;
+  }
 }
 
 .menu {
