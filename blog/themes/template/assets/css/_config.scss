@@ -52,14 +52,16 @@ $link-underline-thickness-current: 2px;
 // BREAKPOINTS
 // ============================================
 
-// Mobile first. Mobile is the default (below 768px), so it has no query.
+// Mobile first. Mobile is the default (below 896px), so it has no query.
 // Written in em so the queries behave the same under browser zoom.
-//   mobile   below 768px
-//   tablet   768px and up
+//   mobile   below 896px
+//   portrait 768px and up, used only for the header row of title left and menu right
+//   tablet   896px and up
 //   desktop  1200px and up
 //   wide     1600px and up
 $breakpoints: (
-  'tablet': 48em,
+  'portrait': 48em,
+  'tablet': 56em,
   'desktop': 75em,
   'wide': 100em
 );
@@ -78,7 +80,8 @@ $breakpoints: (
 $media-features: (
   'motion-ok': '(prefers-reduced-motion: no-preference)',
   'hover': '(hover: hover)',
-  'forced-colors': '(forced-colors: active)'
+  'forced-colors': '(forced-colors: active)',
+  'short': '(max-height: 30em)'
 );
 
 @mixin media-feature($name) {
@@ -122,6 +125,9 @@ $space-avatar-lift: $space-base * -9;
 $space-safe-left: unquote("max(#{$space-roomy}, env(safe-area-inset-left))");
 $space-safe-right: unquote("max(#{$space-roomy}, env(safe-area-inset-right))");
 $space-safe-bottom: calc(#{$space-huge} + env(safe-area-inset-bottom));
+
+// Side gutter of the main column. Grows with the viewport from tablet up, so the column never shrinks as the screen widens
+$space-gutter-fluid: unquote("clamp(#{$space-extra-large}, calc(8vw - #{$space-large}), #{$space-wide})");
 
 // Paragraph spacing follows the paragraph's own font size
 $space-paragraph: 1.5em;
@@ -190,7 +196,7 @@ $layout-column-left: 40%;
 $layout-column-right: 60%;
 $layout-cover-aspect-ratio: 2 / 3;
 $layout-cover-columns: 4;
-$layout-cover-columns-mobile: 2;
+$layout-cover-column-min: $space-base * 7.5;
 
 // Border widths
 $border-width-thin: 1px;
@@ -200,7 +206,7 @@ $border-width-thick: 4px;
 // Sizes
 $size-viewport: 100vh;
 $size-avatar: 12rem;
-$size-bullet: $space-base * 1.25;
+$size-avatar-short: 6rem;
 $size-progress-bar-height: 3px;
 
 // Stacking

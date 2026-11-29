@@ -3,7 +3,7 @@
 // ============================================
 
 // Spacing
-$home-section-margin-top-mobile: $space-giant;
+$home-section-margin-top-mobile: $space-large;
 $home-section-margin-top: $space-section;
 $home-more-link-padding: $space-small 0;
 $home-more-link-margin-top: $space-roomy;
@@ -18,6 +18,14 @@ $home-more-link-font-weight: $font-weight-strong;
 
   @include breakpoint('tablet') {
     margin-top: $home-section-margin-top;
+  }
+}
+
+.home-latest-label {
+  display: none;
+
+  @include breakpoint('tablet') {
+    display: block;
   }
 }
 

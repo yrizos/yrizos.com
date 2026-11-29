@@ -6,7 +6,7 @@ import pytest
 
 from sitefiles import PATHS, POSTS, SITE, TALKS, html_of, visit
 
-WIDTHS = [1440, 1200, 1199, 1024, 834, 768, 767, 390, 320]
+WIDTHS = [1440, 1200, 1199, 1024, 896, 895, 834, 390, 320]
 IMAGE_POST = next((p for p in POSTS if "post-cover-img" in html_of(p)), POSTS[0])
 CODE_POST = next((p for p in POSTS if "<pre" in html_of(p)), POSTS[0])
 TABLE_POST = next((p for p in POSTS if "table-scroll" in html_of(p)), POSTS[0])
@@ -31,7 +31,7 @@ def test_no_horizontal_scroll_and_shell_order(page, path, width):
 
     box = lambda sel: page.locator(sel).bounding_box()  # noqa: E731
     header, main, aside = box("header.site-header"), box("main"), box("aside.site-aside")
-    if width < 768:
+    if width < 896:
         assert header["y"] < main["y"] < aside["y"]
         assert aside["y"] >= main["y"] + main["height"] - 1
     else:

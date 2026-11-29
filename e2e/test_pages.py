@@ -289,7 +289,7 @@ def _check_slide_viewer(page) -> None:
     count = int(viewer.get_attribute("data-slide-count"))
     assert count > 0
     assert viewer.locator(".glide__slide:not(.glide__slide--clone) img.slide-image").count() == count
-    assert viewer.locator(".slide-viewer-bullet").count() == count
+    assert viewer.locator("[data-slide-counter]").inner_text() == f"1 of {count}"
     assert viewer.locator(".slide-viewer-arrow").count() == 2
     assert f"{count} slides" in page.locator(".talk-header .talk-meta").inner_text()
 

@@ -4,24 +4,17 @@
 
 // Colors
 $slide-placeholder-bg: $color-stone;
-$slide-bullet-bg: $color-stone-dark;
-$slide-bullet-bg-active: $color-ink;
-$slide-bullet-bg-hover: $color-muted;
 $slide-viewer-arrow-color: $color-link;
-$slide-bullet-bg-forced: $color-forced-inactive;
-$slide-bullet-bg-forced-active: $color-forced-active;
+$slide-counter-color: $color-muted;
 
 // Spacing
 $slide-viewer-margin: $space-extra-large 0;
 $slide-controls-margin-top: $space-normal;
 $slide-controls-gap: $space-normal;
-$slide-bullets-gap: $space-small;
-$slide-viewer-arrow-padding: $space-touch 0;
+$slide-viewer-arrow-padding: $space-cozy 0;
+$slide-pdf-margin: $space-small 0 0;
 
-// Sizes
-$slide-bullet-size: $size-bullet;
-
-// The hover and focus styles of the arrows and bullets live in _base.scss.
+// The hover and focus styles of the arrows live in _base.scss.
 
 .slide-viewer {
   width: 100%;
@@ -42,16 +35,9 @@ $slide-bullet-size: $size-bullet;
   margin-top: $slide-controls-margin-top;
 }
 
-.slide-viewer-bullets {
-  display: flex;
-  flex: 1;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: $slide-bullets-gap;
-}
-
+// Each arrow takes a third of the row, so the whole third is the tap area
 .slide-viewer-arrow {
+  flex: 1;
   padding: $slide-viewer-arrow-padding;
   border: 0;
   background: none;
@@ -60,30 +46,19 @@ $slide-bullet-size: $size-bullet;
   cursor: pointer;
 }
 
-.slide-viewer-bullet {
-  width: $slide-bullet-size;
-  height: $slide-bullet-size;
-  padding: 0;
-  border: 0;
-  background-color: $slide-bullet-bg;
-  cursor: pointer;
-
-  &:hover {
-    background-color: $slide-bullet-bg-hover;
-  }
+.slide-viewer-arrow--left {
+  text-align: left;
 }
 
-.slide-viewer-bullet--active {
-  background-color: $slide-bullet-bg-active;
+.slide-viewer-arrow--right {
+  text-align: right;
 }
 
-@include media-feature('forced-colors') {
-  .slide-viewer-bullet {
-    forced-color-adjust: none;
-    background-color: $slide-bullet-bg-forced;
-  }
+.slide-viewer-counter {
+  flex: none;
+  color: $slide-counter-color;
+}
 
-  .slide-viewer-bullet--active {
-    background-color: $slide-bullet-bg-forced-active;
-  }
+.slide-viewer-pdf {
+  margin: $slide-pdf-margin;
 }

@@ -1,5 +1,5 @@
 {{- /*
-Renders the slide carousel of a talk.
+Renders the slide carousel of a talk, with the link to its slides PDF below the controls.
 
 @context {page} page The talk, with the slides_dir parameter naming a folder under assets/images/.
 */ -}}
@@ -30,13 +30,12 @@ Renders the slide carousel of a talk.
   </div>
   <div class="slide-viewer-controls">
     <button type="button" class="slide-viewer-arrow slide-viewer-arrow--left" aria-label="Previous slide">Previous</button>
-    <div class="slide-viewer-bullets">
-      {{- range $index := (seq 0 (sub $slideCount 1)) -}}
-      <button type="button" class="slide-viewer-bullet" aria-label="Go to slide {{ add $index 1 }}"></button>
-      {{- end -}}
-    </div>
+    <span class="slide-viewer-counter" data-slide-counter>1 of {{ $slideCount }}</span>
     <button type="button" class="slide-viewer-arrow slide-viewer-arrow--right" aria-label="Next slide">Next</button>
   </div>
+  {{- with .page.Params.slides_pdf }}
+  <p class="meta slide-viewer-pdf"><a href="{{ . }}" class="talk-pdf-download__link" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab" aria-label="Download PDF: {{ $.page.Title }}">{{ $.page.Title }}</a></p>
+  {{- end }}
   <p class="visually-hidden" aria-live="polite" data-slide-status></p>
 </div>
 {{- end -}}

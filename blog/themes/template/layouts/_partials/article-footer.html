@@ -1,14 +1,11 @@
 {{- /*
-Renders the footer of a post or talk: canonical notice, slides PDF link and licence.
+Renders the footer of a post or talk: canonical notice and licence.
 
 @context {page} . The post or talk.
 */ -}}
 <footer class="post-footer">
   {{- if .Params.canonical_url }}
   {{ partial "canonical-url-notice.html" (dict "page" .) }}
-  {{- end }}
-  {{- with .Params.slides_pdf }}
-  <p class="meta"><a href="{{ . }}" class="talk-pdf-download__link" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab" aria-label="Download PDF: {{ $.Title }}">{{ $.Title }}</a></p>
   {{- end }}
   <p class="meta post-license"><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab" aria-label="CC BY 4.0: Creative Commons Attribution 4.0 License">CC BY 4.0</a></p>
 </footer>

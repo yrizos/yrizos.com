@@ -122,21 +122,8 @@
     // Wire up controls outside .glide
     const leftArrow = slideViewer.querySelector(".slide-viewer-arrow--left");
     const rightArrow = slideViewer.querySelector(".slide-viewer-arrow--right");
-    const bullets = slideViewer.querySelectorAll(".slide-viewer-bullet");
-
-    function setActiveBullet(activeIndex) {
-      bullets.forEach(function (bullet, index) {
-        const isActive = index === activeIndex;
-        bullet.classList.toggle("slide-viewer-bullet--active", isActive);
-        if (isActive) {
-          bullet.setAttribute("aria-current", "true");
-        } else {
-          bullet.removeAttribute("aria-current");
-        }
-      });
-    }
-
-    setActiveBullet(0);
+    const counter = slideViewer.querySelector("[data-slide-counter]");
+    const slideCount = Number(slideViewer.dataset.slideCount);
 
     if (leftArrow) {
       leftArrow.addEventListener("click", function () {
@@ -150,18 +137,16 @@
       });
     }
 
-    // Update active bullet on slide change
     const status = slideViewer.querySelector("[data-slide-status]");
-
-    glide.on(["mount.after", "run"], function () {
-      setActiveBullet(glide.index);
-    });
 
     // Announce only after the reader changes slides, never on page load
     glide.on("run", function () {
+      const position = glide.index + 1 + " of " + slideCount;
+      if (counter) {
+        counter.textContent = position;
+      }
       if (status) {
-        status.textContent =
-          "Slide " + (glide.index + 1) + " of " + bullets.length;
+        status.textContent = "Slide " + position;
       }
     });
 
@@ -172,13 +157,6 @@
       } else if (event.key === "ArrowRight") {
         glide.go(">");
       }
-    });
-
-    bullets.forEach(function (bullet, index) {
-      bullet.addEventListener("click", function () {
-        setActiveBullet(index);
-        glide.go("=" + index);
-      });
     });
   }
 

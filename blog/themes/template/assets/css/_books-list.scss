@@ -19,8 +19,8 @@ $books-title-margin-top: $space-cozy;
 $books-author-margin-top: $space-extra-small;
 
 // Sizes
-$books-columns-mobile: $layout-cover-columns-mobile;
-$books-columns: $layout-cover-columns;
+// A cover is never narrower than its minimum and the grid never has more than $layout-cover-columns columns
+$books-column-width: unquote("max(#{$layout-cover-column-min}, calc((100% - #{$books-column-gap} * #{$layout-cover-columns - 1}) / #{$layout-cover-columns}))");
 $books-cover-aspect-ratio: $layout-cover-aspect-ratio;
 
 // Typography
@@ -35,7 +35,7 @@ $books-author-line-height: $line-height-heading;
 
 .books-list {
   display: grid;
-  grid-template-columns: repeat($books-columns-mobile, 1fr);
+  grid-template-columns: repeat(auto-fill, minmax($books-column-width, 1fr));
   align-items: start;
   column-gap: $books-column-gap-mobile;
   row-gap: $books-row-gap-mobile;
@@ -44,10 +44,6 @@ $books-author-line-height: $line-height-heading;
   @include breakpoint('tablet') {
     column-gap: $books-column-gap;
     row-gap: $books-row-gap;
-  }
-
-  @include breakpoint('desktop') {
-    grid-template-columns: repeat($books-columns, 1fr);
   }
 }
 

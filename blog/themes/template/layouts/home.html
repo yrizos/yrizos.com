@@ -3,7 +3,7 @@
   {{- $all := partial "content-pages.html" -}}
   {{- if $all }}{{ with index $all 0 }}
   <section class="home-latest">
-    <p class="label">Latest</p>
+    <p class="label home-latest-label">Latest</p>
     <h1 class="page-title"><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h1>
     {{ partial "entry-meta.html" . }}
     {{- with .Params.description | default .Summary }}

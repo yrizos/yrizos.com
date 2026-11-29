@@ -9,14 +9,15 @@ $shell-link-color: $color-link;
 $shell-motto-divider-color: $color-stone-mid;
 
 // Spacing
-$shell-header-padding-mobile: $space-roomy $space-safe-right $space-small $space-safe-left;
+$shell-header-padding-mobile: $space-comfortable $space-safe-right $space-touch $space-safe-left;
+$shell-header-padding-portrait: $space-touch $space-safe-right $space-touch $space-safe-left;
 $shell-header-padding-tablet: $space-giant $space-extra-large $space-extra-large;
 $shell-header-padding-desktop: $space-section $space-gutter $space-huge;
 $shell-header-gap-mobile: $space-cozy;
 $shell-header-gap: $space-large;
-$shell-main-padding-mobile: $space-extra-large $space-safe-right $space-giant $space-safe-left;
-$shell-main-padding-tablet: $space-giant $space-extra-large $space-wide;
-$shell-main-padding-desktop: $space-section $space-wide $space-bottom;
+$shell-main-padding-mobile: $space-comfortable $space-safe-right $space-giant $space-safe-left;
+$shell-main-padding-tablet: $space-giant $space-gutter-fluid $space-wide;
+$shell-main-padding-desktop: $space-section $space-gutter-fluid $space-bottom;
 $shell-aside-padding-mobile: $space-extra-large $space-safe-right $space-safe-bottom $space-safe-left;
 $shell-aside-padding-tablet: 0 $space-extra-large $space-giant;
 $shell-aside-padding-desktop: 0 $space-gutter $space-section;
@@ -81,6 +82,10 @@ $shell-motto-line-height: $line-height-motto;
   grid-area: nav;
   padding: $shell-header-padding-mobile;
 
+  @include breakpoint('portrait') {
+    padding: $shell-header-padding-portrait;
+  }
+
   @include breakpoint('tablet') {
     padding: $shell-header-padding-tablet;
   }
@@ -105,7 +110,16 @@ $shell-motto-line-height: $line-height-motto;
 .site-header-inner {
   gap: $shell-header-gap-mobile;
 
+  @include breakpoint('portrait') {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
   @include breakpoint('tablet') {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
     gap: $shell-header-gap;
   }
 }
@@ -193,8 +207,11 @@ $shell-motto-line-height: $line-height-motto;
 }
 
 .container {
-  max-width: $shell-content-max-width;
   min-width: 0;
+
+  @include breakpoint('tablet') {
+    max-width: $shell-content-max-width;
+  }
 }
 
 .site-aside {
