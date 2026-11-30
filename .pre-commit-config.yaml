@@ -18,6 +18,10 @@ repos:
       - id: check-case-conflict
       - id: check-added-large-files
         args: [--maxkb=5120]
+      - id: check-added-large-files
+        name: Book covers are under 800 KB
+        args: [--maxkb=800, --enforce-all]
+        files: ^blog/assets/images/reading/
       - id: check-yaml
       - id: check-toml
       - id: detect-private-key
