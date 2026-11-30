@@ -4,17 +4,19 @@ title: "Hello!"
 
 I grew up in Thessaloniki, and I was seven the first time I sat in front of an IBM XT. It was slow and it was loud, and I was hooked anyway.
 
-I still am, though these days I'm in Athens, where I live with my wife and our daughter. Most nights end at a keyboard in the hour after she falls asleep. That hour is all the coding my job leaves room for, and I'm not giving it up.
+The first time anyone paid me to program, it was in Perl. That's where I came across Larry Wall's three virtues: **laziness**, **impatience**, and **hubris**. They stayed with me because they say something honest about how developers think.
 
-The rest of the day belongs to [Epignosis](https://www.epignosishq.com/), the company behind [TalentLMS](https://www.talentlms.com/), where I'm Director of Engineering. Most of my time goes where people and systems meet. Some weeks that means engineering standards. Other weeks it means modernizing a platform that more than 20 million people rely on.
-
-A big part of it is [helping strong engineers grow into tech leads](/writing/the-job-before-the-job/). That's a very different job from writing great code, and I had to learn it the slow way myself.
-
-Before Epignosis, I spent almost twenty years building e-commerce, from online stores to multi-vendor marketplaces, along with the websites that sold them. That included a stint as CTO of a restaurant reservations startup that we joked only an act of God could stop, until the pandemic proved us right.
+From there I spent almost twenty years building e-commerce, from online stores to multi-vendor marketplaces, along with the websites that sold them. That included a stint as CTO of a restaurant reservations startup that we joked only an act of God could stop, until the pandemic proved us right.
 
 For most of those years, and longer than I like to admit, I was the fastest engineer in the room. I shipped more than anyone around me and left a wake for everyone else to clean up. When someone finally sat me down and asked me, very politely, to slow down, I was sure the problem was everyone else.
 
 It wasn't. It took me years to see that, and [I wrote about that meeting](/writing/the-fastest-engineer-in-the-room/) once I finally did.
+
+Today I'm Director of Engineering at [Epignosis](https://www.epignosishq.com/), the company behind [TalentLMS](https://www.talentlms.com/). Most of my time goes where people and systems meet. Some weeks that means engineering standards. Other weeks it means modernizing a platform that more than 20 million people rely on.
+
+A big part of it is [helping strong engineers grow into tech leads](/writing/the-job-before-the-job/). That's a very different job from writing great code, and I had to learn it the slow way myself.
+
+I'm still hooked, though. I live in Athens now with my wife and our daughter, and most nights end at a keyboard in the hour after she falls asleep. That hour is all the coding my job leaves room for. I'm not giving it up, because it still feels the way it did when I was seven.
 
 ## Writing
 
