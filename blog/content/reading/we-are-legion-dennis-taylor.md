@@ -1,7 +1,7 @@
 +++
 title = "We are Legion"
 author = "Dennis Taylor"
-order = 1000
+order = 80
 category = "fiction"
 draft = false
 goodreads_url = "https://www.goodreads.com/book/show/35014337"

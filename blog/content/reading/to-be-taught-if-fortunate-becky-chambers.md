@@ -1,7 +1,7 @@
 +++
 title = "To Be Taught, If Fortunate"
 author = "Becky Chambers"
-order = 1000
+order = 120
 category = "fiction"
 draft = false
 goodreads_url = "https://www.goodreads.com/book/show/43190272"

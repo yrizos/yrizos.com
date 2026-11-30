@@ -1,7 +1,7 @@
 +++
 title = "Kings of the Wyld"
 author = "Nicholas Eames"
-order = 1000
+order = 140
 category = "fiction"
 draft = false
 goodreads_url = "https://www.goodreads.com/book/show/30841984"

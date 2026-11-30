@@ -1,7 +1,7 @@
 +++
 title = "A Short Stay in Hell"
 author = "Steven L. Peck"
-order = 1000
+order = 380
 category = "fiction"
 draft = false
 goodreads_url = "https://www.goodreads.com/book/show/13456414"

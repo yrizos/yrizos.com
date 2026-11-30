@@ -1,8 +1,8 @@
 +++
 title = "System Design Interview"
 author = "Alex Xu"
-order = 1000
-category = "currently-reading"
+order = 270
+category = "non-fiction"
 draft = false
 goodreads_url = "https://www.goodreads.com/book/show/54617137"
 goodreads_book_id = "54617137"

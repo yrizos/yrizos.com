@@ -1,7 +1,7 @@
 +++
 title = "Bad Blood: Secrets and Lies in a Silicon Valley Startup"
 author = "John Carreyrou"
-order = 100
+order = 401
 category = "non-fiction"
 draft = false
 goodreads_url = "https://www.goodreads.com/book/show/37976541"

@@ -1,7 +1,7 @@
 +++
 title = "\"You Are Not Expected to Understand This\": How 26 Lines of Code Changed the World"
 author = "Torie Bosch"
-order = 400
+order = 330
 category = "non-fiction"
 draft = false
 goodreads_url = "https://www.goodreads.com/book/show/60254955"

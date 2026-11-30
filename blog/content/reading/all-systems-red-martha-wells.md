@@ -1,7 +1,7 @@
 +++
 title = "All Systems Red"
 author = "Martha Wells"
-order = 1000
+order = 100
 category = "fiction"
 draft = false
 goodreads_url = "https://www.goodreads.com/book/show/33387769"

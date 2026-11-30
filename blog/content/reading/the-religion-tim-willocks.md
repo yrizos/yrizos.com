@@ -1,7 +1,7 @@
 +++
 title = "The Religion"
 author = "Tim Willocks"
-order = 1000
+order = 360
 category = "fiction"
 draft = false
 goodreads_url = "https://www.goodreads.com/book/show/918095"

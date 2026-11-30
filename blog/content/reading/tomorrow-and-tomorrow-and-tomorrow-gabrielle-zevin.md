@@ -1,7 +1,7 @@
 +++
 title = "Tomorrow, and Tomorrow, and Tomorrow"
 author = "Gabrielle Zevin"
-order = 1000
+order = 20
 category = "fiction"
 draft = false
 goodreads_url = "https://www.goodreads.com/book/show/58784521"

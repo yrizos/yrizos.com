@@ -1,7 +1,7 @@
 +++
 title = "The Road: A Graphic Novel Adaptation of Cormac McCarthy’s Post Apocalyptic Classic"
 author = "Manu Larcenet"
-order = 1000
+order = 240
 category = "fiction"
 draft = false
 goodreads_url = "https://www.goodreads.com/book/show/207003520"

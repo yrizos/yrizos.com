@@ -1,7 +1,7 @@
 +++
 title = "The Kaiju Preservation Society"
 author = "John Scalzi"
-order = 1000
+order = 60
 category = "fiction"
 draft = false
 goodreads_url = "https://www.goodreads.com/book/show/60784486"

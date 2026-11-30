@@ -1,7 +1,7 @@
 +++
 title = "Σταθμός Έντεκα"
 author = "Emily St. John Mandel"
-order = 1000
+order = 300
 category = "fiction"
 draft = false
 goodreads_url = "https://www.goodreads.com/book/show/29838754"
