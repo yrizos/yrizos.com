@@ -56,8 +56,19 @@ html {
   }
 
   @include breakpoint('tablet') {
-    background: $base-page-bg;
     font-size: $base-root-font-size-tablet;
+
+    // Fixed backdrop behind the page: the main column's side stays paper while the page is dragged
+    &::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: $layout-column-left;
+      z-index: -1;
+      background: $base-page-bg;
+    }
   }
 
   @include breakpoint('desktop') {
@@ -99,11 +110,11 @@ body {
   left: 0;
   z-index: $base-skip-link-z-index;
   padding: $base-skip-link-padding;
-  background-color: $base-skip-link-bg;
   color: $base-link-color;
   transform: $base-skip-link-transform;
 
   &:focus {
+    background-color: $base-skip-link-bg;
     transform: none;
   }
 }
