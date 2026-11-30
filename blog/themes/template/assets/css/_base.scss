@@ -11,6 +11,7 @@ $base-link-hover-color: $color-link-hover;
 $base-prose-link-underline-color: $color-stone-dark;
 $base-skip-link-bg: $color-paper;
 $base-page-bg: $color-paper;
+$base-band-bg: $color-stone;
 
 // Spacing
 $base-skip-link-padding: $space-small $space-normal;
@@ -47,7 +48,7 @@ $base-label-letter-spacing: $letter-spacing-label;
 
 html {
   scrollbar-gutter: stable;
-  background: $base-page-bg;
+  background: $base-band-bg;
   font-size: $base-root-font-size-mobile;
 
   @include media-feature('motion-ok') {
@@ -55,6 +56,7 @@ html {
   }
 
   @include breakpoint('tablet') {
+    background: $base-page-bg;
     font-size: $base-root-font-size-tablet;
   }
 

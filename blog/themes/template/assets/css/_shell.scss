@@ -4,6 +4,7 @@
 
 // Colors
 $shell-band-bg: $color-stone;
+$shell-main-bg: $color-paper;
 $shell-text-color: $color-ink;
 $shell-link-color: $color-link;
 $shell-motto-divider-color: $color-stone-mid;
@@ -195,6 +196,7 @@ $shell-aside-description-font-size: $font-size-small;
   grid-area: main;
   min-width: 0;
   padding: $shell-main-padding-mobile;
+  background-color: $shell-main-bg;
 
   @include breakpoint('tablet') {
     padding: $shell-main-padding-tablet;
