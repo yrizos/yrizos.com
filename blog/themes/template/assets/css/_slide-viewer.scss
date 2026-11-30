@@ -4,17 +4,27 @@
 
 // Colors
 $slide-placeholder-bg: $color-stone;
-$slide-viewer-arrow-color: $color-link;
+$slide-button-bg: $color-stone;
+$slide-button-hover-bg: $color-stone-deep;
+$slide-button-color: $color-ink;
 $slide-counter-color: $color-muted;
+$slide-focus-color: $color-ink;
 
 // Spacing
 $slide-viewer-margin: $space-extra-large 0;
-$slide-controls-margin-top: $space-normal;
-$slide-controls-gap: $space-normal;
-$slide-viewer-arrow-padding: $space-cozy 0;
-$slide-pdf-margin: $space-small 0 0;
+$slide-controls-margin-top: $space-comfortable;
+$slide-controls-gap: $space-cozy;
+$slide-button-padding: 0 $space-normal;
+$slide-button-gap: $space-small;
 
-// The hover and focus styles of the arrows live in _base.scss.
+// Typography
+$slide-font-size: $font-size-base;
+
+// Sizes
+$slide-button-height: $space-extra-large;
+$slide-icon-size: $font-size-large;
+$slide-focus-width: $border-width-medium;
+$slide-focus-offset: $border-width-medium;
 
 .slide-viewer {
   width: 100%;
@@ -26,39 +36,103 @@ $slide-pdf-margin: $space-small 0 0;
   background-color: $slide-placeholder-bg;
 }
 
+// Pager left and file button right, in one row at every width
 .slide-viewer-controls {
   display: flex;
-  flex-direction: row;
-  align-items: center;
   justify-content: space-between;
   gap: $slide-controls-gap;
   margin-top: $slide-controls-margin-top;
 }
 
-// Each arrow takes a third of the row, so the whole third is the tap area
-.slide-viewer-arrow {
-  flex: 1;
-  padding: $slide-viewer-arrow-padding;
+.slide-viewer-pager {
+  display: flex;
+  align-items: stretch;
+  gap: $slide-controls-gap;
+}
+
+.slide-viewer-arrow,
+.slide-viewer-file {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $slide-button-gap;
+  min-height: $slide-button-height;
+  padding: $slide-button-padding;
   border: 0;
-  background: none;
-  color: $slide-viewer-arrow-color;
+  background-color: $slide-button-bg;
+  color: $slide-button-color;
   font-family: inherit;
+  font-size: $slide-font-size;
+  text-decoration: none;
   cursor: pointer;
 }
 
-.slide-viewer-arrow--left {
-  text-align: left;
-}
-
-.slide-viewer-arrow--right {
-  text-align: right;
-}
-
 .slide-viewer-counter {
-  flex: none;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: $slide-button-padding;
   color: $slide-counter-color;
+  font-size: $slide-font-size;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
-.slide-viewer-pdf {
-  margin: $slide-pdf-margin;
+// The words show from portrait up, below that the icons alone fit the row
+.slide-viewer-label {
+  display: none;
+
+  @include breakpoint('portrait') {
+    display: inline;
+  }
+}
+
+.slide-viewer-file {
+  min-width: 0;
+
+  @include breakpoint('portrait') {
+    max-width: 50%;
+  }
+}
+
+// The title shows from portrait up, below that the icon alone fits the row
+.slide-viewer-file-label {
+  display: none;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  @include breakpoint('portrait') {
+    display: block;
+  }
+}
+
+.slide-viewer-icon {
+  display: block;
+  flex: none;
+  width: $slide-icon-size;
+  height: $slide-icon-size;
+}
+
+// The width follows the cropped artwork, so no empty space sits beside the icon
+.slide-viewer-icon--fit {
+  width: auto;
+}
+
+@include media-feature('hover') {
+  .slide-viewer-arrow:hover,
+  .slide-viewer-file:hover {
+    background-color: $slide-button-hover-bg;
+    color: $slide-button-color;
+    text-decoration: none;
+  }
+}
+
+// The focus ring is ink, like the text
+.slide-viewer-arrow:focus-visible,
+.slide-viewer-file:focus-visible {
+  outline: $slide-focus-width solid $slide-focus-color;
+  outline-offset: $slide-focus-offset;
 }

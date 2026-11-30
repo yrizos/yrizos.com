@@ -1,5 +1,5 @@
 {{- /*
-Renders the slide carousel of a talk, with the link to its slides PDF below the controls.
+Renders the carousel of a talk, with its controls below.
 
 @context {page} page The talk, with the slides_dir parameter naming a folder under assets/images/.
 */ -}}
@@ -29,13 +29,15 @@ Renders the slide carousel of a talk, with the link to its slides PDF below the 
     </div>
   </div>
   <div class="slide-viewer-controls">
-    <button type="button" class="slide-viewer-arrow slide-viewer-arrow--left" aria-label="Previous slide">Previous</button>
-    <span class="slide-viewer-counter" data-slide-counter>1 of {{ $slideCount }}</span>
-    <button type="button" class="slide-viewer-arrow slide-viewer-arrow--right" aria-label="Next slide">Next</button>
+    <div class="slide-viewer-pager">
+      <button type="button" class="slide-viewer-arrow slide-viewer-arrow--left" aria-label="Previous"><svg class="slide-viewer-icon slide-viewer-icon--fit" viewBox="6 0 10 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false"><path d="M15 5L8 12L15 19"/></svg><span class="slide-viewer-label">Previous</span></button>
+      <span class="slide-viewer-counter" data-slide-counter>1 of {{ $slideCount }}</span>
+      <button type="button" class="slide-viewer-arrow slide-viewer-arrow--right" aria-label="Next"><span class="slide-viewer-label">Next</span><svg class="slide-viewer-icon slide-viewer-icon--fit" viewBox="8 0 10 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false"><path d="M9 5L16 12L9 19"/></svg></button>
+    </div>
+    {{- with .page.Params.slides_pdf }}
+    <a href="{{ . }}" class="slide-viewer-file talk-pdf-download__link" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab" aria-label="{{ $.page.Title }}"><svg class="slide-viewer-icon slide-viewer-icon--fit" viewBox="3 0 18 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false"><path d="M12 3V14 M7 9L12 14L17 9 M4 15V20H20V15"/></svg><span class="slide-viewer-file-label">{{ $.page.Title }}</span></a>
+    {{- end }}
   </div>
-  {{- with .page.Params.slides_pdf }}
-  <p class="meta slide-viewer-pdf"><a href="{{ . }}" class="talk-pdf-download__link" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab" aria-label="Download PDF: {{ $.page.Title }}">{{ $.page.Title }}</a></p>
-  {{- end }}
   <p class="visually-hidden" aria-live="polite" data-slide-status></p>
 </div>
 {{- end -}}

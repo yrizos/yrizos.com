@@ -111,8 +111,7 @@ a {
   text-decoration: none;
 }
 
-a:hover,
-.slide-viewer-arrow:hover {
+a:hover {
   color: $base-link-hover-color;
   text-decoration: underline;
   text-underline-offset: $base-link-underline-offset;
@@ -122,7 +121,6 @@ a:hover,
 a:focus-visible,
 pre:focus-visible,
 .table-scroll:focus-visible,
-.slide-viewer-arrow:focus-visible,
 .book-link:hover .book-cover,
 .book-link:focus-visible .book-cover {
   outline: $base-outline-width solid $base-link-color;
