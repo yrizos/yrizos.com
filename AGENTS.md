@@ -41,6 +41,10 @@ Run a target only when the user asked for it or Verification requires it.
 - These Git commands destroy work, so run one only after the user names the exact target: `git restore <path>`, `git checkout -- <path>`, `git clean`, force pushing, deleting a branch the agent does not own, and resetting or rewriting pushed commits. Unstaging with `git restore --staged <path>` keeps the changes and needs no confirmation.
 - Never bypass commit signing (`--no-gpg-sign` or equivalent).
 - Never add AI attribution to a commit message or PR description ("Generated with Claude Code", "Co-Authored-By: Claude" or similar).
+- Never rename a heading the user wrote.
+- Never replace the user's phrasing or approach unless asked.
+- Never treat questions or frustration as requests to act.
+- Never invent citations, quotes or statistics.
 
 ## main.js
 
