@@ -32,6 +32,7 @@ Run a target only when the user asked for it or Verification requires it.
 | Fill every book | `make books-fill` |
 | Import posts | `make fetch-medium`, `make fetch-devto`, `make fetch-talentlms` |
 | PDF slides to images | `make pdf-to-images PDF=path/to.pdf` |
+| Vendor the Mermaid ESM build | `make vendor-mermaid` |
 | Pull or rebuild an image | `make build-hugo-image`, `make build-scripts-image`, `make build-e2e-image` |
 
 ## Boundaries

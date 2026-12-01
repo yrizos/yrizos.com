@@ -2,6 +2,10 @@
 <html lang="{{ site.Language.LanguageCode }}" dir="{{ or site.Language.LanguageDirection `ltr` }}">
 <head>
   {{ partial "head.html" . }}
+  {{- if findRE "(?m)^\\s*```mermaid" .RawContent }}
+  <link rel="modulepreload" href="{{ "vendor/mermaid/11.17.2/mermaid.esm.min.mjs" | relURL }}" data-mermaid>
+  {{ partial "head/vendor.html" "js/mermaid.js" }}
+  {{- end }}
 </head>
 <body{{ if eq .Kind "404" }} class="not-found-page"{{ end }}>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -21,9 +25,6 @@
       {{ partial "aside.html" . }}
     </aside>
   </div>
-  {{- end }}
-  {{- if .Store.Get "hasMermaid" }}
-  {{ partial "head/vendor.html" "vendor/mermaid/mermaid.min.js" }}
   {{- end }}
 </body>
 </html>

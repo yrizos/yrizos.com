@@ -212,7 +212,7 @@ p {
   margin: 0;
 }
 
-.label,
+.label:not(:where(.mermaid .label)),
 .not-found__title {
   color: $base-label-color;
   font-weight: $base-label-font-weight;
@@ -220,7 +220,7 @@ p {
   text-transform: uppercase;
 }
 
-.label {
+.label:not(:where(.mermaid .label)) {
   margin: 0;
   font-size: $base-label-font-size;
   line-height: inherit;

@@ -39,6 +39,8 @@ ARGS ?=
 SINCE ?=
 SINCE_ARG = $(if $(SINCE),--since $(SINCE))
 YES_ARG ?=
+MERMAID_VERSION ?= 11.17.2
+MERMAID_DIR := blog/static/vendor/mermaid/$(MERMAID_VERSION)
 
 .PHONY: help
 help: ## Show this help
@@ -114,6 +116,12 @@ pdf-to-images: $(PYTHON_STAMP) ## Convert PDF slides to images (PDF=path/to.pdf)
 		exit 1; \
 	fi
 	$(PYTHON_RUN) python -m scripts slides $(PDF)
+
+# Vendor
+.PHONY: vendor-mermaid
+vendor-mermaid: docker-check ## Vendor the Mermaid ESM build (MERMAID_VERSION=...)
+	@mkdir -p $(MERMAID_DIR)
+	docker run --rm -v $(CURDIR)/$(MERMAID_DIR):/out -w /tmp node:alpine sh -c 'rm -rf /out/* && npm pack mermaid@$(MERMAID_VERSION) --silent && tar -xzf mermaid-*.tgz && cp package/LICENSE package/dist/mermaid.esm.min.mjs /out/ && mkdir -p /out/chunks/mermaid.esm.min && cp package/dist/chunks/mermaid.esm.min/*.mjs /out/chunks/mermaid.esm.min/'
 
 # Quality
 .PHONY: test-scripts

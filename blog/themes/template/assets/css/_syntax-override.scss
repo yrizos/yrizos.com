@@ -64,7 +64,7 @@ $code-file-font-size: $font-size-small;
   white-space: nowrap;
 }
 
-pre {
+pre:where(:not(.mermaid)) {
   margin: 0;
   padding: $code-pre-padding;
   overflow-x: auto;
@@ -80,7 +80,7 @@ pre {
 }
 
 // Blocks without a language are not highlighted, so they have no lines to carry the padding.
-pre:not(.chroma) {
+pre:not(.chroma, .mermaid) {
   padding: $code-pre-padding-plain;
 }
 

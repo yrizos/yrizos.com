@@ -13,6 +13,8 @@ $post-cover-bleed-left: calc(-1 * #{$space-safe-left});
 $post-cover-bleed-right: calc(-1 * #{$space-safe-right});
 $post-cover-margin-mobile: $space-none $post-cover-bleed-right $space-comfortable $post-cover-bleed-left;
 $post-cover-margin-tablet: $space-none $space-none $space-extra-large;
+// From tablet a diagram extends into half of the side padding of the main column.
+$post-diagram-bleed: calc(-0.5 * #{$space-gutter-fluid});
 $post-footer-margin-top: $space-giant;
 $post-footer-gap: $space-extra-small;
 // The footer flex gap already adds $post-footer-gap, so only the rest is added below the line.
@@ -44,6 +46,12 @@ $post-footer-font-size: $font-size-base;
 
   picture {
     display: block;
+  }
+}
+
+.mermaid {
+  @include breakpoint('tablet') {
+    margin-inline: $post-diagram-bleed;
   }
 }
 
