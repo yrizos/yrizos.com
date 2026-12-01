@@ -26,6 +26,7 @@ Run a target only when the user asked for it or Verification requires it.
 | Python tests | `make test-scripts` |
 | E2E tests on a production build | `make test-e2e` |
 | Pre-commit hooks with autofix | `make fix` |
+| Check-only hooks without autofix | `make lint` |
 | Add a book | `add-book` skill |
 | Fill one book's ISBN and cover | `make book-fill FILE=blog/content/reading/x.md` |
 | Fill every book | `make books-fill` |
@@ -88,6 +89,13 @@ One format per section, only the fields listed.
 - `commit`: before any commit. Commit only when the user asked for it this turn.
 - `add-book`: adding a book.
 - `site-reviewer` agent: theme, accessibility and SEO review. Run it only when the user asks.
+
+## Pre-commit hooks
+
+Applies to the hooks in `.pre-commit-config.yaml` and the `make fix` and `make lint` targets.
+
+- A hook that can fix a problem fixes it, and still stops the commit when errors remain that it cannot fix.
+- Every fixing hook belongs in `make fix`, and every check-only hook that runs at the pre-commit stage belongs in `make lint`, so both can also run manually.
 
 ## Enforced elsewhere
 
