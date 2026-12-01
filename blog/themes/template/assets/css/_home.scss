@@ -7,6 +7,7 @@ $home-section-margin-top-mobile: $space-large;
 $home-section-margin-top: $space-section;
 $home-more-link-padding: $space-small 0;
 $home-more-link-margin-top: $space-roomy;
+$home-lede-paragraph-gap: $space-paragraph;
 
 // Typography
 $home-lede-font-size: $font-size-large;
@@ -32,6 +33,10 @@ $home-more-link-font-weight: $font-weight-strong;
 .lede {
   font-size: $home-lede-font-size;
   line-height: $home-lede-line-height;
+
+  p + p {
+    margin-top: $home-lede-paragraph-gap;
+  }
 }
 
 .more-link {
