@@ -7,11 +7,12 @@ from datetime import date
 
 from . import projects, slides
 from .common import ROOT_DIR, ScriptError, console
-from .posts import devto, importer, medium
+from .posts import devto, importer, medium, talentlms
 
 POST_SOURCES = {
     "medium": (medium.fetch_posts, medium.DEFAULT_FEED),
     "devto": (devto.fetch_posts, devto.DEFAULT_FEED),
+    "talentlms": (talentlms.fetch_posts, talentlms.DEFAULT_FEED),
 }
 
 

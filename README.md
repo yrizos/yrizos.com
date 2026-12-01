@@ -111,6 +111,7 @@ Static site output goes to `blog/public/`.
 | `make fetch` | Runs every fetch command without asking, and `SINCE=YYYY-MM-DD` limits the posts |
 | `make fetch-medium` | Fetches posts from Medium |
 | `make fetch-devto` | Fetches posts from Dev.to |
+| `make fetch-talentlms` | Fetches posts from the TalentLMS engineering blog |
 | `make fetch-projects` | Saves the project mini sites' events and katas feeds to `blog/data` |
 | `make book-add TITLE=... AUTHOR=... ISBN=... ORDER=1000 CATEGORY=...` | Adds a book, where `CATEGORY` is `currently-reading`, `non-fiction` or `fiction` |
 | `make book-fill FILE=blog/content/reading/x.md` | Fills a book's missing ISBN and cover |
@@ -176,6 +177,16 @@ make fetch-devto
 ```
 
 Fetches from: https://dev.to/feed/yrizos
+
+### TalentLMS Posts
+
+Fetches posts from the TalentLMS engineering blog and converts them into Hugo-ready Markdown files. Posts that already exist in `blog/content/writing/` are skipped.
+
+```bash
+make fetch-talentlms
+```
+
+Fetches from: https://blog.talentlms.io/authors/yrizos/feed.xml
 
 ### PDF to Images
 

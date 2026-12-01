@@ -30,7 +30,7 @@ Run a target only when the user asked for it or Verification requires it.
 | Add a book | `add-book` skill |
 | Fill one book's ISBN and cover | `make book-fill FILE=blog/content/reading/x.md` |
 | Fill every book | `make books-fill` |
-| Import posts | `make fetch-medium`, `make fetch-devto` |
+| Import posts | `make fetch-medium`, `make fetch-devto`, `make fetch-talentlms` |
 | PDF slides to images | `make pdf-to-images PDF=path/to.pdf` |
 | Pull or rebuild an image | `make build-hugo-image`, `make build-scripts-image`, `make build-e2e-image` |
 
