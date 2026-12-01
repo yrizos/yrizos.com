@@ -49,6 +49,14 @@ The project includes a Makefile with Docker-based commands that don't require lo
 
 Run `make help` at any time for the full command list.
 
+### Requirements
+
+| Tool | Version | Used for |
+| --- | --- | --- |
+| [Docker](https://www.docker.com/) | Any, with the daemon running | Running Hugo, the Python scripts and the end-to-end tests |
+| [Make](https://www.gnu.org/software/make/) | Any | Running the project commands |
+| [pre-commit](https://pre-commit.com/) | 3.2.0 or later | Git hooks, `make fix` and `make lint` |
+
 ### Development Server
 
 Start the development server with drafts enabled:
