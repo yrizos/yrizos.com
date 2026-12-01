@@ -125,6 +125,14 @@ test-e2e: docker-check $(E2E_STAMP) ## Run e2e tests against a production build
 fix: docker-check ## Run all pre-commit hooks, applying every autofix
 	pre-commit run --all-files
 
+.PHONY: lint
+lint: docker-check ## Run the check-only hooks and report problems without fixing
+	@status=0; \
+	for h in check-merge-conflict check-case-conflict check-added-large-files check-yaml check-toml detect-private-key gitleaks actionlint hugo-build book-goodreads-url book-image front-matter-toml front-matter-yaml front-matter-writing-fields front-matter-speaking-fields front-matter-reading-fields front-matter-reading-index scss-raw-media scss-derived-colors js-markup-strings; do \
+		pre-commit run $$h --all-files || status=1; \
+	done; \
+	exit $$status
+
 .PHONY: hooks-install
 hooks-install: ## Install the pre-commit hooks
 	pre-commit install
