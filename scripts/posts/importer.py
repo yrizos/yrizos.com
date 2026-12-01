@@ -2,6 +2,7 @@
 
 import pathlib
 import re
+import tomllib
 from collections.abc import Callable, Iterable
 from datetime import date
 from enum import StrEnum
@@ -24,6 +25,22 @@ WEB_IMAGE_PREFIX = pathlib.Path("images/writing")
 IMAGE_REFERERS = {"medium.com": "https://medium.com/"}
 
 
+FETCHED_FIELDS = frozenset(
+    {
+        "title",
+        "date",
+        "draft",
+        "type",
+        "canonical_url",
+        "image",
+        "imageAlt",
+        "tags",
+        "series_title",
+        "series_order",
+    }
+)
+
+
 class Decision(StrEnum):
     YES = "yes"
     NO = "no"
@@ -40,8 +57,45 @@ DECISIONS = {
 }
 
 
-def build_front_matter(post: BlogPost, image_web_path: pathlib.Path | None) -> str:
-    """Create the TOML front matter for a post."""
+def read_front_matter(path: pathlib.Path) -> dict[str, object]:
+    """Return the TOML front matter of an existing post, or {} when there is none."""
+    if not path.exists():
+        return {}
+    match = re.match(r"\+\+\+\n(.*?)\n\+\+\+\n", path.read_text(encoding="utf-8"), re.S)
+    return tomllib.loads(match.group(1)) if match else {}
+
+
+def keep_unfetched_fields(
+    fetched: dict[str, object], existing: dict[str, object]
+) -> dict[str, object]:
+    """Add the existing fields the fetch does not set, after the field they followed."""
+    anchored: dict[str | None, dict[str, object]] = {}
+    anchor: str | None = None
+    for key, value in existing.items():
+        if key in FETCHED_FIELDS:
+            anchor = key
+        elif key not in fetched:
+            anchored.setdefault(anchor, {})[key] = value
+
+    merged: dict[str, object] = dict(anchored.pop(None, {}))
+    for key, value in fetched.items():
+        merged[key] = value
+        merged.update(anchored.pop(key, {}))
+    for leftover in anchored.values():
+        merged.update(leftover)
+    return merged
+
+
+def build_front_matter(
+    post: BlogPost,
+    image_web_path: pathlib.Path | None,
+    existing: dict[str, object] | None = None,
+) -> str:
+    """Create the TOML front matter for a post.
+
+    `existing` is the front matter already on disk. Its fields the fetch does not
+    set, such as `description`, are kept.
+    """
     fields: dict[str, object] = {
         "title": post.title,
         "date": post.date.isoformat(),
@@ -58,6 +112,8 @@ def build_front_matter(post: BlogPost, image_web_path: pathlib.Path | None) -> s
         fields["series_title"] = post.series_title
     if post.series_order:
         fields["series_order"] = post.series_order
+    if existing:
+        fields = keep_unfetched_fields(fields, existing)
     return render_front_matter(fields, quote_toml_ascii)
 
 
@@ -138,8 +194,9 @@ def write_post(
         download_image(post.image_url, images_dir / filename, IMAGE_REFERERS)
         image_web_path = WEB_IMAGE_PREFIX / filename
 
-    front_matter = build_front_matter(post, image_web_path)
-    (posts_dir / f"{post.slug}.md").write_text(
+    path = posts_dir / f"{post.slug}.md"
+    front_matter = build_front_matter(post, image_web_path, read_front_matter(path))
+    path.write_text(
         normalize_markdown(
             f"{front_matter}\n\n{normalize_emphasis(post.markdown_body)}"
         ),
