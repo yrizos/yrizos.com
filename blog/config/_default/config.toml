@@ -22,7 +22,7 @@ disableKinds = ['taxonomy', 'term']
     kind = 'section'
 
 [outputs]
-  home = ['HTML', 'Feed', 'Robots', 'Humans']
+  home = ['HTML', 'Feed', 'Robots', 'Humans', 'Llms']
 
 [outputFormats]
   [outputFormats.Feed]
@@ -33,6 +33,10 @@ disableKinds = ['taxonomy', 'term']
     mediaType = 'text/plain'
     baseName = 'humans'
     rel = 'canonical'
+    isPlainText = true
+  [outputFormats.Llms]
+    mediaType = 'text/plain'
+    baseName = 'llms'
     isPlainText = true
 
 [module]

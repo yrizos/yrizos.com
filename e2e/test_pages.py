@@ -494,6 +494,13 @@ def test_humans_txt():
     assert f"URL: {BASE}/" in text
 
 
+def test_llms_txt():
+    text = (SITE / "llms.txt").read_text(encoding="utf-8")
+    assert text.startswith("# Yannis Rizos\n")
+    for path in ["/about/", "/projects/", "/reading/", *POSTS, *TALKS]:
+        assert f"]({BASE}{path})" in text
+
+
 def test_sitemap_excludes_the_404_page():
     assert "/404.html" not in PATHS
     assert (SITE / "404.html").is_file()

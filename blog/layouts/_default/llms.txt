@@ -1,0 +1,19 @@
+# {{ .Site.Title }}
+
+> {{ .Site.Params.description }}
+
+## Pages
+
+- [About]({{ "about/" | absURL }})
+- [Projects]({{ "projects/" | absURL }})
+- [Reading]({{ "reading/" | absURL }})
+
+## Writing
+{{ range where .Site.RegularPages "Type" "posts" }}
+- [{{ .Title }}]({{ .Permalink }}){{ with .Description }}: {{ . }}{{ end }}
+{{- end }}
+
+## Speaking
+{{ range where .Site.RegularPages "Type" "talk" }}
+- [{{ .Title }}]({{ .Permalink }}){{ with .Description }}: {{ . }}{{ end }}
+{{- end }}
