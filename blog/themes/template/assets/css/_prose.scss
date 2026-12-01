@@ -45,12 +45,18 @@ $prose-number-font-weight: $font-weight-strong;
     margin: $prose-paragraph-margin;
   }
 
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
   h2,
   h3,
   h4,
   h5,
   h6 {
     margin: $prose-heading-margin;
+    text-wrap: balance;
   }
 
   h2 {

@@ -12,6 +12,8 @@ $base-prose-link-underline-color: $color-stone-dark;
 $base-skip-link-bg: $color-paper;
 $base-page-bg: $color-paper;
 $base-band-bg: $color-stone;
+$base-selection-bg: $color-link;
+$base-selection-color: $color-paper;
 
 // Spacing
 $base-skip-link-padding: $space-small $space-normal;
@@ -45,6 +47,9 @@ $base-title-letter-spacing: $letter-spacing-title;
 $base-label-font-size: $font-size-small;
 $base-label-font-weight: $font-weight-strong;
 $base-label-letter-spacing: $letter-spacing-label;
+
+// Motion
+$base-link-transition-duration: $motion-link-duration;
 
 html {
   scrollbar-gutter: stable;
@@ -92,6 +97,11 @@ body {
   line-height: $base-line-height;
 }
 
+::selection {
+  background: $base-selection-bg;
+  color: $base-selection-color;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -122,6 +132,10 @@ body {
 a {
   color: $base-link-color;
   text-decoration: none;
+
+  @include media-feature('motion-ok') {
+    transition: color $base-link-transition-duration;
+  }
 }
 
 a:hover {

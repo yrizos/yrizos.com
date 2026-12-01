@@ -217,3 +217,10 @@ $z-index-skip-link: 10000;
 $opacity-hidden: 0;
 $opacity-visible: 1;
 $transform-offscreen: translateY(-100%);
+
+// ============================================
+// MOTION
+// ============================================
+
+// The only motion on the site: links fade to their hover color
+$motion-link-duration: 0.15s;
