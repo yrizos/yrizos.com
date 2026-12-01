@@ -54,7 +54,7 @@ But TalentLMS is not a prototype; it is not something you build at a [3-day hack
 
 AI cannot hold this in its context window. Even the largest models. You cannot fit years of accumulated decisions, trade-offs, and reasons for odd behavior into a prompt. Seeing AI miss a detail that every senior engineer at TalentLMS knew by heart reminded me how much of our system lives outside documentation. Kent Beck frames it clearly in [Programming Deflation](https://tidyfirst.substack.com/p/programming-deflation):
 
-> _In a world of abundant cheap code, what becomes scarce? Understanding. Judgment. The ability to see how pieces fit together. The wisdom to know what not to build._
+> In a world of abundant cheap code, what becomes scarce? Understanding. Judgment. The ability to see how pieces fit together. The wisdom to know what not to build.
 
 ## What We Are Seeing
 

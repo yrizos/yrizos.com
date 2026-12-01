@@ -121,6 +121,30 @@ def test_write_post_saves_the_post_and_its_image(
     assert rendered.endswith("+++\n\n# Header\n\ntext\n")
 
 
+def test_write_post_downloads_body_images_and_links_the_copies(
+    tmp_path: Path, downloads: list[tuple[str, Path]]
+) -> None:
+    cdn = "https://cdn-images-1.medium.com/max/900/0*abc.png"
+    other = "https://example.com/two.jpg"
+    body = f"![one]({cdn})\n\n![two]({other})\n\n![again]({cdn})\n\n[link](https://example.com)"
+
+    importer.write_post(
+        make_post(markdown_body=body), tmp_path / "posts", tmp_path / "images"
+    )
+
+    assert downloads == [
+        (cdn, tmp_path / "images/example-1.png"),
+        (other, tmp_path / "images/example-2.jpg"),
+    ]
+    rendered = (tmp_path / "posts" / "example.md").read_text(encoding="utf-8")
+    assert rendered.endswith(
+        "![one](/images/writing/example-1.png)\n\n"
+        "![two](/images/writing/example-2.jpg)\n\n"
+        "![again](/images/writing/example-1.png)\n\n"
+        "[link](https://example.com)\n"
+    )
+
+
 def test_write_post_without_an_image_downloads_nothing(
     tmp_path: Path, downloads: list[tuple[str, Path]]
 ) -> None:

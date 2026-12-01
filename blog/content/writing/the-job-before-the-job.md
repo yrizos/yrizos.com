@@ -7,7 +7,7 @@ canonical_url = "https://blog.talentlms.io/posts/the-job-before-the-job/"
 image = "images/writing/the-job-before-the-job.png"
 imageAlt = "Painterly planning wall covered with layered papers, loose diagrams, connecting lines, and sticky notes."
 description = "A tech lead told me nobody warns you that writing code stops being the job, or that you will miss it. Tech Lead School was our attempt to give engineers somewhere to practice before a team depends on them."
-tags = ["engineering-leadership", "engineering-management", "professional-development"]
+tags = ["engineering-management", "engineering-leadership", "professional-development"]
 +++
 
 Back in January, I sat across from a tech lead on a video call and asked what had surprised them most about the role. The answer came back without hesitation: “Nobody tells you that writing code stops being the job.” Then they added the part that lingered: “And nobody tells you that you’ll miss it.”
@@ -48,7 +48,7 @@ Before building anything, I needed a map.
 
 The five interviews produced one, and it lined up closely with the formal role definition we already had. Together they named six areas of responsibility that a tech lead has to operate across at the same time.
 
-![Six equal hexagonal panels form a ring around an empty center, showing the six core responsibility areas of a Tech Lead: Technical Leadership, Team Support, Delivery Ownership, Strategic Involvement, Reliability, and Cross-functional Coordination.](/images/writing/the-job-before-the-job-tech-lead-areas.png)
+![Six equal hexagonal panels form a ring around an empty center, showing the six core responsibility areas of a Tech Lead: Technical Leadership, Team Support, Delivery Ownership, Strategic Involvement, Reliability, and Cross-functional Coordination.](/images/writing/the-job-before-the-job-1.png)
 
 The breadth is the whole point. A senior engineer can afford to go deep in one or two of these areas. A tech lead does not get that luxury. Technical Leadership, Team Support, Delivery Ownership, Strategic Involvement, Reliability, and Cross-functional Coordination all land in the same week, and that breadth is exactly what nobody practices before stepping into the role.
 

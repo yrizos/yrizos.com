@@ -30,6 +30,16 @@ def test_normalize_headings_makes_the_top_level_h2(html: str, expected: str) -> 
     assert str(document) == expected
 
 
+def test_remove_quote_emphasis_unwraps_italics_in_blockquotes_only() -> None:
+    tree = soup(
+        "<blockquote><em>Quoted</em> and <i>more</i></blockquote><p><em>Kept</em></p>"
+    )
+
+    medium.remove_quote_emphasis(tree)
+
+    assert str(tree) == "<blockquote>Quoted and more</blockquote><p><em>Kept</em></p>"
+
+
 @pytest.mark.parametrize(
     ("url", "expected"),
     [

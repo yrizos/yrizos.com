@@ -180,12 +180,30 @@ def normalize_markdown(text: str) -> str:
     return "\n".join(cleaned).rstrip("\n") + "\n"
 
 
+BODY_IMAGE = re.compile(r"(!\[[^\]]*\]\()(https?://[^)\s]+)(\))")
+
+
+def localize_body_images(post: BlogPost, images_dir: pathlib.Path) -> str:
+    """Download the images the body links to and point the body at the local copies."""
+    filenames: dict[str, str] = {}
+
+    def replace(match: re.Match[str]) -> str:
+        url = match.group(2)
+        if url not in filenames:
+            filenames[url] = image_filename(f"{post.slug}-{len(filenames) + 1}", url)
+            download_image(url, images_dir / filenames[url], IMAGE_REFERERS)
+        web_path = f"/{WEB_IMAGE_PREFIX.as_posix()}/{filenames[url]}"
+        return f"{match.group(1)}{web_path}{match.group(3)}"
+
+    return BODY_IMAGE.sub(replace, post.markdown_body)
+
+
 def write_post(
     post: BlogPost,
     posts_dir: pathlib.Path = POSTS_DIR,
     images_dir: pathlib.Path = IMAGES_DIR,
 ) -> None:
-    """Write the Hugo content file and download the post image, if it has one."""
+    """Write the Hugo content file and download the post and body images."""
     posts_dir.mkdir(parents=True, exist_ok=True)
 
     image_web_path: pathlib.Path | None = None
@@ -194,12 +212,11 @@ def write_post(
         download_image(post.image_url, images_dir / filename, IMAGE_REFERERS)
         image_web_path = WEB_IMAGE_PREFIX / filename
 
+    body = localize_body_images(post, images_dir)
     path = posts_dir / f"{post.slug}.md"
     front_matter = build_front_matter(post, image_web_path, read_front_matter(path))
     path.write_text(
-        normalize_markdown(
-            f"{front_matter}\n\n{normalize_emphasis(post.markdown_body)}"
-        ),
+        normalize_markdown(f"{front_matter}\n\n{normalize_emphasis(body)}"),
         encoding="utf-8",
     )
 

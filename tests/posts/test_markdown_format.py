@@ -39,7 +39,7 @@ def medium_markdown(html: str) -> str:
         ),
         (
             "<blockquote><p><em>Estimation is not about the number.</em></p></blockquote>",
-            "> _Estimation is not about the number._",
+            "> Estimation is not about the number.",
         ),
         ("<h1>An <em>important</em> day</h1>", "## An _important_ day"),
         (

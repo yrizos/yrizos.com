@@ -42,6 +42,13 @@ def normalize_headings(soup: BeautifulSoup) -> None:
         heading.name = f"h{min(max(int(heading.name[1]) + offset, 2), 6)}"
 
 
+def remove_quote_emphasis(soup: BeautifulSoup) -> None:
+    """Unwrap the italics Medium puts around the text of a blockquote."""
+    for quote in soup.find_all("blockquote"):
+        for emphasis in quote.find_all(["em", "i"]):
+            emphasis.unwrap()
+
+
 def is_tracking_image(url: str) -> bool:
     """Return True if the URL looks like a known tracking pixel."""
     return any(pattern.search(url) for pattern in TRACKING_IMAGE_PATTERNS)
@@ -106,6 +113,7 @@ def parse_entry(entry: Entry) -> BlogPost:
     image_url, image_alt = pop_first_image(soup)
     remove_tracking_images(soup)
     normalize_headings(soup)
+    remove_quote_emphasis(soup)
     markdown_body = (
         UnderscoreEmConverter(heading_style="ATX").convert(str(soup)).strip()
     )

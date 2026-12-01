@@ -20,7 +20,7 @@ I have decided to treat it as the latter and write up what I owe her.
 
 The resistance to a clean answer shows up immediately when you go looking for a definition. The closest thing to a satisfying formulation belongs to Ralph Johnson, one of the four authors of _Design Patterns_, the book that shaped how the industry thinks about software structure. After all that engagement with the problem, Johnson arrived at something that sounds almost flippant:
 
-> _Architecture is about the important stuff, whatever that is._
+> Architecture is about the important stuff, whatever that is.
 
 Martin Fowler, who often returns to this line, treats the deliberate vagueness as a feature rather than a bug. The longer I’ve spent on architectural problems, the more I think he is right.
 
@@ -44,7 +44,7 @@ The third misconception is that architecture lives in a role. One person or a sm
 
 Clearing those misconceptions away is useful, but it still leaves the original question open. What I’ve found myself reaching for, when people push past the misconceptions and ask what architecture actually is, is this:
 
-> _The practice of deciding which tensions to accept and which to release._
+> The practice of deciding which tensions to accept and which to release.
 
 Every structural decision trades something: consistency against availability, deployability against performance, team autonomy against system coherence, and there is no configuration that resolves all of these simultaneously.
 
@@ -74,7 +74,7 @@ Erik Dörnenburg identified this as a [structural information problem](https://e
 
 This leads to a formulation that still surprises people when they hear it:
 
-> _An architect’s value is inversely proportional to the number of decisions they make._
+> An architect’s value is inversely proportional to the number of decisions they make.
 
 The goal of architectural leadership is to build the capacity for good structural decisions to happen across the teams doing the work, not to own those decisions permanently. This often gets misread as architecture without accountability, which couldn’t be further from the truth. It requires far more architectural maturity, not less, because teams need to maintain decision records, argue trade-offs honestly, and hold themselves to a standard.
 
@@ -88,7 +88,7 @@ I run an [Architecture Modernization Enabling Team (AMET)](https://esilva.net/am
 
 Architecture that stays in the engine room is working with half its inputs. Hohpe puts it plainly:
 
-> _Excessive complexity is nature’s punishment for organizations that are unable to make decisions._
+> Excessive complexity is nature’s punishment for organizations that are unable to make decisions.
 
 Architecture is also about options, the right to defer a decision while locking in key parameters. In volatile conditions option value increases, and a system locked by deep coupling has had its options foreclosed. Modernization, in this framing, is not paying off the past. It is rebuilding the capacity to choose.
 
@@ -118,7 +118,7 @@ The same invisible cost applies to the question itself. An engineer without lang
 
 Which brings me to the part where I go against everything in this article and add to the pile:
 
-> _Architecture is the practice of maintaining the conditions under which better decisions remain possible._
+> Architecture is the practice of maintaining the conditions under which better decisions remain possible.
 
 You can probably drill more holes in it than in most short definitions. But it happens to be the one I _like_ the most, and the one I wish I had at the ready four months ago. It would not have been a _satisfactory_ answer, of course.
 
