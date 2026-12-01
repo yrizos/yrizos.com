@@ -42,7 +42,7 @@ YES_ARG ?=
 
 .PHONY: help
 help: ## Show this help
-	@grep -hE '^[a-zA-Z0-9_-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  $(GREEN)%-20s$(RESET) %s\n", $$1, $$2}'
+	@grep -hE '^[a-zA-Z0-9_-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' 'BEGIN { if (system("test -t 1") == 0) { c = "\033[32m"; r = "\033[0m" } } {printf "  %s%-20s%s %s\n", c, $$1, r, $$2}'
 
 .PHONY: docker-check
 docker-check:
