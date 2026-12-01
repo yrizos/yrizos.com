@@ -128,6 +128,12 @@ repos:
         language: pygrep
         args: [--multiline]
         stages: [commit-msg]
+      - id: commit-subject-vague
+        name: Commit subject is not vague
+        entry: '\A[a-z]+(\([a-z]+(-[a-z]+)*\))?: (?i:update|updates|cleanup|fixes|changes|improvements|stuff|misc|wip|tweaks|fix stuff|quick fix|minor fix|small fix|various fixes|minor changes)(?:\n|\Z)'
+        language: pygrep
+        args: [--multiline]
+        stages: [commit-msg]
       - id: e2e
         name: E2E tests
         entry: make test-e2e
