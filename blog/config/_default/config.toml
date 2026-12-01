@@ -70,5 +70,9 @@ url = '/projects/#architectural-katas-workshop'
 name = 'Leadership Micro Katas'
 url = '/projects/#leadership-micro-katas'
 
+[[params.projects]]
+name = 'Hackathons'
+url = '/projects/#hackathons'
+
 [params.analytics]
 goatcounter = 'https://yrizos.goatcounter.com/count'

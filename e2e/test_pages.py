@@ -99,6 +99,7 @@ def test_aside_comes_after_main_with_projects_and_elsewhere(page, path):
     assert labels == [
         "Architectural Katas Workshop",
         "Leadership Micro Katas",
+        "Hackathons",
         "LinkedIn",
         "GitHub",
         "Medium",
@@ -107,6 +108,7 @@ def test_aside_comes_after_main_with_projects_and_elsewhere(page, path):
     assert _hrefs(aside.locator("a").filter(has_not_text=re.compile("LinkedIn|GitHub|Medium|Goodreads"))) == [
         "/projects/#architectural-katas-workshop",
         "/projects/#leadership-micro-katas",
+        "/projects/#hackathons",
     ]
     assert aside.locator('a[href^="/projects/"][target]').count() == 0
     external = aside.locator('a[href^="https://"]')
@@ -391,10 +393,12 @@ def test_projects(page):
     assert content.locator("h2").evaluate_all("els => els.map(e => e.id)") == [
         "architectural-katas-workshop",
         "leadership-micro-katas",
+        "hackathons",
     ]
     _assert_h2_anchors(page, ".page-content")
 
     events = json.loads(Path("blog/data/architectural_katas.json").read_text())
+    events += json.loads(Path("blog/data/hackathons.json").read_text())
     cards = content.locator("a.project-card--split")
     assert cards.locator(".project-card-title").all_inner_texts() == [e["title"] for e in events]
     assert _hrefs(cards) == [e["url"] for e in events]
@@ -402,6 +406,8 @@ def test_projects(page):
     assert cards.locator("time").evaluate_all("els => els.map(e => e.getAttribute('datetime'))") == [e["date"] for e in events]
     for i, event in enumerate(events):
         assert cards.nth(i).locator(".project-card-description").inner_text().strip()
+        if "end_date" in event:
+            assert "–" in cards.nth(i).locator("time").inner_text()
         place = [part for part in (event["venue"], event["city"]) if part]
         venue = cards.nth(i).locator(".project-card-heading .project-card-venue")
         assert venue.all_inner_texts() == place

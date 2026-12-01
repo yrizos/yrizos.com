@@ -1,15 +1,24 @@
 {{- /*
-Renders the architectural kata workshop events as cards, newest first. Each card links to its event page.
+Renders events as cards, newest first. Each card links to its event page.
 
-Data comes from blog/data/architectural_katas.json, saved by `make fetch-projects`.
+The optional `data` parameter names the file in blog/data to read. It defaults to architectural_katas, which `make fetch-projects` saves. The hackathons file, `data="hackathons"`, is written by hand.
 */ -}}
 <div class="project-cards">
-  {{- range site.Data.architectural_katas }}
+  {{- range index site.Data (.Get "data" | default "architectural_katas") }}
   {{- $date := time.AsTime .date }}
+  {{- $end := time.AsTime (.end_date | default .date) }}
   <a class="project-card project-card--split" href="{{ .url }}" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">
     <div class="project-card-heading">
       <h3 class="project-card-title">{{ .title }}</h3>
-      <time class="project-card-date" datetime="{{ $date | time.Format "2006-01-02" }}">{{ $date | time.Format ":date_long" }}</time>
+      <time class="project-card-date" datetime="{{ $date | time.Format "2006-01-02" }}">
+        {{- if eq ($date.Format "2006-01-02") ($end.Format "2006-01-02") -}}
+        {{ $date | time.Format ":date_long" }}
+        {{- else if eq ($date.Format "2006-01") ($end.Format "2006-01") -}}
+        {{ $date | time.Format "January 2" }}–{{ $end | time.Format "2, 2006" }}
+        {{- else -}}
+        {{ $date | time.Format ":date_long" }}–{{ $end | time.Format ":date_long" }}
+        {{- end -}}
+      </time>
       {{- with .venue }}
       <span class="project-card-venue">{{ . }}</span>
       {{- end }}

@@ -1,0 +1,38 @@
+[
+  {
+    "title": "Oπe\\n Hackathon 2026",
+    "date": "2026-09-25",
+    "end_date": "2026-09-27",
+    "venue": "Zone01 Athens",
+    "city": "Athens",
+    "description": "Teams built accessibility solutions, either on an open theme or on a challenge brought by people with disabilities or their caregivers. 21 teams reached the final, with 51 mentors supporting them.",
+    "url": "https://open-hackathon.gr/"
+  },
+  {
+    "title": "Epirus Bank Oπe\\n Hackathon",
+    "date": "2026-05-22",
+    "end_date": "2026-05-24",
+    "venue": "University of Ioannina",
+    "city": "Ioannina",
+    "description": "A fintech hackathon run with Epirus Bank. Teams of two to five people either picked an open fintech topic or took one of the bank's challenges, which covered accessible e-banking, AI customer modeling, digitizing paperwork and financial literacy. They pitched to the judges on the final day.",
+    "url": "https://open-hackathon.gr/epirus-bank-open-hackathon/"
+  },
+  {
+    "title": "{Re}solve Hackathon",
+    "date": "2025-09-12",
+    "end_date": "2025-09-14",
+    "venue": "Thessaloniki International Fair",
+    "city": "Thessaloniki",
+    "description": "Part of {Re}Think Digital 2K25, under the banner AI + Blockchain: Code the Future. Developers, startups and designers built apps that pair analytics and decentralized security with accessibility, including one that helps blind people apply makeup.",
+    "url": "https://open-hackathon.gr/resolve-hackathon/"
+  },
+  {
+    "title": "Oπe\\n Hackathon 2025",
+    "date": "2025-06-13",
+    "end_date": "2025-06-15",
+    "venue": "Innovathens",
+    "city": "Athens",
+    "description": "The theme was Innovate for Accessibility. Teams built solutions that make technology more accessible to everyone, and the judges and mentors included the very people those solutions were for.",
+    "url": "https://open-hackathon.gr/2025-open-hackathon/"
+  }
+]

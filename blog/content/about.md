@@ -32,18 +32,17 @@ Now and then I get on a stage, usually to share something my team learned the ha
 - [What We Learned Building AI Features for TalentLMS](/speaking/ai-features-talentlms/), Mindstone Practical AI Meetup, June 2025
 - [Breaking Down the Monolith](/speaking/breaking-down-the-monolith/), Devoxx Greece 2023, May 2023, with Vassilis Poursalidis
 
-## Hackathons
+## Projects
 
-I got hooked on hackathons in 2025, at an [Oπe\n](https://open-hackathon.gr/) event built around accessibility. What did it was who else was in the room. Among the judges, mentors and experts were the very people the teams were building for, and hearing their feedback changed how I think about the work.
+A few things outside the day job keep me busy, and [the projects page](/projects/) has all of them.
 
-So when the organizers wanted me back that summer, the answer was easy. Getting the question to me was the hard part. I had missed their call, and it took a chance meeting in a parking lot at Epidaurus to deliver it. I came home from [the weekend that followed](/writing/from-ancient-theater-to-modern-hackathlon/) exhausted, and happy about it.
+Aggelos Bellos and I started the [Architectural Katas Workshop](/projects/#architectural-katas-workshop) inside our teams at Epignosis. Teams get a brief, sketch an architecture and defend the trade-offs without writing any code. Once it worked for us, we started running it at tech events.
 
-Much of that is down to the Oπe\n team, who run everything as volunteers behind a non-profit. The work they put in is a big part of why I keep coming back, and so far I've been a primary mentor at four of their hackathons:
+The [Leadership Micro Katas](/projects/#leadership-micro-katas) are short written exercises for new tech leads. Each one practices a habit that no code review will teach you, like explaining a blocker to someone outside engineering.
 
-- [Oπe\n Hackathon 2026](https://open-hackathon.gr/), September 2026
-- [Epirus Bank Oπe\n Hackathon](https://open-hackathon.gr/epirus-bank-open-hackathon/), May 2026
-- [{Re}solve Hackathon](https://open-hackathon.gr/resolve-hackathon/), September 2025
-- [Oπe\n Hackathon 2025](https://open-hackathon.gr/2025-open-hackathon/), June 2025
+I also mentor at [hackathons](/projects/#hackathons) run by Oπe\n. I got hooked at their accessibility hackathon in June 2025, because the judges and mentors included the very people the teams were building for. Hearing their feedback changed how I think about the work.
+
+The second invitation nearly missed me. I had missed the organizers' call, and it took a chance meeting in a parking lot at Epidaurus to deliver it. I came home from [that weekend in Thessaloniki](/writing/from-ancient-theater-to-modern-hackathlon/) exhausted, and happy about it.
 
 ## Reading
 

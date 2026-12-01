@@ -18,7 +18,7 @@ $project-cards-margin: 0 0 $space-paragraph;
 $project-cards-gap: $space-normal;
 $project-cards-padding: $space-normal $space-roomy;
 $project-cards-title-margin: 0 0 $space-extra-small;
-$project-cards-date-margin-bottom: $space-normal;
+$project-cards-split-title-gap: $space-normal;
 $project-cards-split-gap: $space-roomy;
 $project-cards-kata-gap: $space-small;
 
@@ -33,7 +33,6 @@ $project-cards-title-font-size: $font-size-large;
 $project-cards-title-font-weight: $font-weight-strong;
 $project-cards-title-line-height: $line-height-heading;
 $project-cards-date-font-size: $font-size-small;
-$project-cards-split-description-font-size: $font-size-small;
 
 // Nested selectors outrank the .prose link, heading and paragraph rules.
 // The focus outline comes from _base.scss.
@@ -76,10 +75,6 @@ $project-cards-split-description-font-size: $font-size-small;
     font-size: $project-cards-date-font-size;
   }
 
-  .project-card-date:has(+ .project-card-venue) {
-    margin-bottom: $project-cards-date-margin-bottom;
-  }
-
   .project-card-description {
     margin: 0;
   }
@@ -90,8 +85,8 @@ $project-cards-split-description-font-size: $font-size-small;
     grid-template-columns: $project-cards-split-columns;
     column-gap: $project-cards-split-gap;
 
-    .project-card-description {
-      font-size: $project-cards-split-description-font-size;
+    .project-card-title {
+      margin: 0 0 $project-cards-split-title-gap;
     }
   }
 

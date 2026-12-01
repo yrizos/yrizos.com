@@ -2,7 +2,7 @@
 title: "Projects"
 ---
 
-Both of these projects are about practice. The first is for designing systems, and the second is for leading the people who build them.
+All three projects are about practice. The first is for designing systems, the second is for leading the people who build them, and the third is for building something real in a weekend.
 
 ## Architectural Katas Workshop
 
@@ -27,3 +27,11 @@ You'll find the catalog on [the Leadership Micro Katas site](https://leadership-
 {{< random-kata >}}
 
 If you try one and see a way to make it better, or a moment the catalog misses, [open an issue or a pull request on GitHub](https://github.com/yrizos/leadership-micro-katas). Every kata started as someone's habit, and the next one could be yours.
+
+## Hackathons
+
+Hackathons give teams a weekend to turn an idea into a working prototype. As a primary mentor I'm there to guide them, and I've done it at four so far.
+
+All four were run by [Oπe\n](https://open-hackathon.gr/), a volunteer non-profit that also runs [Open Conf](https://open-conf.gr/), the annual tech conference in Athens. If you want to know what one of those weekends feels like, it feels like [a thousand freddo espressos](/writing/from-ancient-theater-to-modern-hackathlon/).
+
+{{< project-events data="hackathons" >}}

@@ -106,18 +106,30 @@ def test_project_cards_respond_to_hover(page):
 
 
 @pytest.mark.parametrize("width", WIDTHS)
-def test_event_cards_split_name_and_date_left_text_right(page, width):
+def test_event_cards_split_title_and_meta_left_text_right(page, width):
     page.set_viewport_size({"width": width, "height": 900})
     visit(page, "/projects/")
     card = page.locator(".project-card--split").first
     heading = card.locator(".project-card-heading").bounding_box()
+    title = card.locator(".project-card-title")
     text = card.locator(".project-card-description").bounding_box()
 
     assert text["x"] >= heading["x"] + heading["width"]
     assert text["y"] == heading["y"]
+
     size = "el => parseFloat(getComputedStyle(el).fontSize)"
     base = page.evaluate("parseFloat(getComputedStyle(document.documentElement).fontSize)")
-    assert card.locator(".project-card-description").evaluate(size) < base
+    kata = page.locator(".random-kata-item").first
+    assert title.evaluate(size) == kata.locator(".project-card-title").evaluate(size)
+    assert card.locator(".project-card-description").evaluate(size) == kata.locator(".project-card-description").first.evaluate(size)
+    assert int(title.evaluate("el => getComputedStyle(el).fontWeight")) >= 600
+    for selector in (".project-card-date", ".project-card-venue"):
+        assert card.locator(selector).first.evaluate(size) < base
+
+    title_box = title.bounding_box()
+    date = card.locator(".project-card-date").bounding_box()
+    venue = card.locator(".project-card-venue").first.bounding_box()
+    assert date["y"] - (title_box["y"] + title_box["height"]) > venue["y"] - (date["y"] + date["height"])
 
 
 NO_IMAGE_POST = next((p for p in POSTS if "post-cover-img" not in html_of(p) and "post-series" not in html_of(p)), None)
