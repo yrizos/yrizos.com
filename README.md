@@ -57,6 +57,17 @@ Run `make help` at any time for the full command list.
 | [Make](https://www.gnu.org/software/make/) | Any | Running the project commands |
 | [pre-commit](https://pre-commit.com/) | 3.2.0 or later | Git hooks, `make fix` and `make lint` |
 
+### Getting Started
+
+Clone the repository, install the Git hooks and start the development server:
+
+```bash
+git clone git@github.com:yrizos/yrizos.com.git
+cd yrizos.com
+make hooks-install
+make serve
+```
+
 ### Development Server
 
 Start the development server with drafts enabled:
@@ -121,9 +132,7 @@ Install [pre-commit](https://pre-commit.com/) and enable the repository hooks:
 
 ```bash
 brew install pre-commit
-pre-commit install --hook-type pre-commit
-pre-commit install --hook-type commit-msg
-pre-commit install --hook-type pre-push
+make hooks-install
 ```
 
 This installs checks for staged files, Conventional Commit messages, and the end-to-end tests before a push.
