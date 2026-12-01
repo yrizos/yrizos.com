@@ -179,3 +179,64 @@
     tryInit();
   }
 })();
+
+// Random leadership kata on the projects page.
+// Katas come from a shuffled queue, so none repeats until all have been shown.
+(function () {
+  "use strict";
+
+  function initRandomKata() {
+    const root = document.querySelector(".random-kata");
+    if (!root) return;
+
+    const items = root.querySelectorAll(".random-kata-item");
+    if (items.length < 2) return;
+
+    const button = root.querySelector(".random-kata-refresh");
+    const status = root.querySelector("[data-kata-status]");
+    let queue = [];
+    let current = -1;
+
+    // Fisher-Yates shuffle, never starting a new round with the kata on screen
+    function shuffled() {
+      const order = Array.from({ length: items.length }, function (_, i) {
+        return i;
+      });
+      for (let i = order.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [order[i], order[j]] = [order[j], order[i]];
+      }
+      if (order[0] === current) {
+        [order[0], order[order.length - 1]] = [order[order.length - 1], order[0]];
+      }
+      return order;
+    }
+
+    function showNext() {
+      if (queue.length === 0) queue = shuffled();
+      current = queue.shift();
+      items.forEach(function (item, index) {
+        item.classList.toggle("is-current", index === current);
+      });
+    }
+
+    showNext();
+
+    if (button) {
+      button.addEventListener("click", function () {
+        showNext();
+        const title = items[current].querySelector(".project-card-title");
+        if (status && title) {
+          status.textContent = "Showing " + title.textContent;
+        }
+      });
+      root.classList.add("is-ready");
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initRandomKata);
+  } else {
+    initRandomKata();
+  }
+})();

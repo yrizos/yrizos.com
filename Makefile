@@ -82,6 +82,10 @@ fetch-medium: $(PYTHON_STAMP) ## Fetch posts from Medium
 fetch-devto: $(PYTHON_STAMP) ## Fetch posts from Dev.to
 	$(PYTHON_RUN) python -m scripts posts devto $(SINCE_ARG) $(YES_ARG)
 
+.PHONY: fetch-projects
+fetch-projects: $(PYTHON_STAMP) ## Save the project mini sites' events and katas feeds to blog/data
+	$(subst -it ,,$(PYTHON_RUN)) python -m scripts projects
+
 .PHONY: book-add
 book-add: $(PYTHON_STAMP) ## Add a book (TITLE=... AUTHOR=... ISBN=... ORDER=1000 CATEGORY=currently-reading|non-fiction|fiction)
 	@$(subst -it ,,$(PYTHON_RUN)) python scripts/book.py --title "$$TITLE" --author "$$AUTHOR" --isbn "$$ISBN" --order "$$ORDER" --category "$$CATEGORY"

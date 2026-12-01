@@ -1,0 +1,23 @@
+{{- /*
+Renders the architectural kata workshop events as cards, newest first. Each card links to its event page.
+
+Data comes from blog/data/architectural_katas.json, saved by `make fetch-projects`.
+*/ -}}
+<div class="project-cards">
+  {{- range site.Data.architectural_katas }}
+  {{- $date := time.AsTime .date }}
+  <a class="project-card project-card--split" href="{{ .url }}" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">
+    <div class="project-card-heading">
+      <h3 class="project-card-title">{{ .title }}</h3>
+      <time class="project-card-date" datetime="{{ $date | time.Format "2006-01-02" }}">{{ $date | time.Format ":date_long" }}</time>
+      {{- $place := slice }}
+      {{- with .venue }}{{ $place = $place | append . }}{{ end }}
+      {{- with .city }}{{ $place = $place | append . }}{{ end }}
+      {{- with $place }}
+      <span class="project-card-venue">{{ delimit . ", " }}</span>
+      {{- end }}
+    </div>
+    <p class="project-card-description">{{ .description }}</p>
+  </a>
+  {{- end }}
+</div>

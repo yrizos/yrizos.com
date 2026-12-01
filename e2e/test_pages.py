@@ -104,6 +104,11 @@ def test_aside_comes_after_main_with_projects_and_elsewhere(page, path):
         "Medium",
         "Goodreads",
     ]
+    assert _hrefs(aside.locator("a").filter(has_not_text=re.compile("LinkedIn|GitHub|Medium|Goodreads"))) == [
+        "/projects/#architectural-katas-workshop",
+        "/projects/#leadership-micro-katas",
+    ]
+    assert aside.locator('a[href^="/projects/"][target]').count() == 0
     external = aside.locator('a[href^="https://"]')
     for i in range(external.count()):
         assert external.nth(i).get_attribute("target") == "_blank"
@@ -377,6 +382,43 @@ def test_about(page):
     assert page.locator("article.page h1.page-title").text_content().strip()
     assert page.locator(".page-content").inner_text().strip()
     _assert_h2_anchors(page, ".page-content")
+
+
+def test_projects(page):
+    visit(page, "/projects/")
+
+    content = page.locator(".page-content")
+    assert content.locator("h2").evaluate_all("els => els.map(e => e.id)") == [
+        "architectural-katas-workshop",
+        "leadership-micro-katas",
+    ]
+    _assert_h2_anchors(page, ".page-content")
+
+    events = json.loads(Path("blog/data/architectural_katas.json").read_text())
+    cards = content.locator("a.project-card--split")
+    assert cards.locator(".project-card-title").all_inner_texts() == [e["title"] for e in events]
+    assert _hrefs(cards) == [e["url"] for e in events]
+    assert content.locator(".project-cards > li").count() == 0
+    assert cards.locator("time").evaluate_all("els => els.map(e => e.getAttribute('datetime'))") == [e["date"] for e in events]
+    for i, event in enumerate(events):
+        assert cards.nth(i).locator(".project-card-description").inner_text().strip()
+        place = ", ".join(part for part in (event["venue"], event["city"]) if part)
+        venue = cards.nth(i).locator(".project-card-heading .project-card-venue")
+        if place:
+            assert venue.inner_text() == place
+        else:
+            assert venue.count() == 0
+
+    katas = json.loads(Path("blog/data/leadership_katas.json").read_text())
+    assert content.locator(".random-kata-item").count() == len(katas)
+    first = content.locator(".random-kata-item").first
+    assert first.get_attribute("href") == katas[0]["url"]
+    for text in [katas[0]["title"], katas[0]["behavior"], katas[0]["trigger"], katas[0]["principle"]]:
+        assert text in first.inner_text()
+    assert first.locator(".random-kata-steps li").count() == len(katas[0]["steps"])
+    for href in ["https://architectural-katas.yrizos.com/", "https://leadership-katas.yrizos.com/",
+                 "/writing/leadership-micro-katas/", "https://github.com/yrizos/leadership-micro-katas"]:
+        assert content.locator(f'a[href="{href}"]').count() == 1
 
 
 def test_404_page(page):

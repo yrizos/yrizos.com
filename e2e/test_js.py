@@ -148,3 +148,54 @@ def test_slide_viewer_ignores_arrow_keys_outside_it(page, path):
 
     expect(viewer.locator("[data-slide-counter]")).to_have_text(f"1 of {count}")
     expect(viewer.locator("[data-slide-status]")).to_have_text("")
+
+
+# Random kata
+
+
+def test_random_kata_shows_exactly_one(page):
+    visit(page, "/projects/")
+
+    items = page.locator(".random-kata-item")
+    assert items.count() > 1
+    assert page.locator(".random-kata-item:visible").count() == 1
+    assert page.locator(".random-kata-item.is-current").count() == 1
+
+
+def test_random_kata_varies_across_loads(page):
+    seen = set()
+    for _ in range(20):
+        visit(page, "/projects/")
+        seen.add(page.locator(".random-kata-item.is-current .project-card-title").inner_text())
+    assert len(seen) > 1
+
+
+def test_random_kata_refresh_sits_in_the_cards_top_right_corner(page):
+    visit(page, "/projects/")
+
+    button = page.locator(".random-kata-refresh")
+    expect(button).to_be_visible()
+    assert button.get_attribute("aria-label") == "Show another kata"
+    card = page.locator(".random-kata-item.is-current").bounding_box()
+    box = button.bounding_box()
+    assert abs(box["y"] - card["y"]) <= 1
+    assert abs((box["x"] + box["width"]) - (card["x"] + card["width"])) <= 1
+
+
+def test_random_kata_refresh_shows_every_kata_before_repeating(page):
+    visit(page, "/projects/")
+    items = page.locator(".random-kata-item")
+    current = lambda: page.locator(".random-kata-item.is-current .project-card-title").inner_text()  # noqa: E731
+
+    count = items.count()
+    for _ in range(3):
+        seen = [current()]
+        for _ in range(count - 1):
+            page.locator(".random-kata-refresh").click()
+            assert page.locator(".random-kata-item:visible").count() == 1
+            seen.append(current())
+        assert sorted(seen) == sorted(items.locator(".project-card-title").all_inner_texts())
+        previous = current()
+        page.locator(".random-kata-refresh").click()
+        assert current() != previous
+    expect(page.locator("[data-kata-status]")).to_have_text(f"Showing {current()}")

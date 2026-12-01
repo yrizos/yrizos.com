@@ -64,11 +64,11 @@ goodreads = 'https://www.goodreads.com/user/show/68793210-yannis-rizos'
 
 [[params.projects]]
 name = 'Architectural Katas Workshop'
-url = 'https://architectural-katas.yrizos.com/'
+url = '/projects/#architectural-katas-workshop'
 
 [[params.projects]]
 name = 'Leadership Micro Katas'
-url = 'https://leadership-katas.yrizos.com/'
+url = '/projects/#leadership-micro-katas'
 
 [params.analytics]
 goatcounter = 'https://yrizos.goatcounter.com/count'

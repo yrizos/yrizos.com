@@ -10,7 +10,7 @@ WIDTHS = [1440, 1200, 1199, 1024, 896, 895, 834, 390, 320]
 IMAGE_POST = next((p for p in POSTS if "post-cover-img" in html_of(p)), POSTS[0])
 CODE_POST = next((p for p in POSTS if "<pre" in html_of(p)), POSTS[0])
 TABLE_POST = next((p for p in POSTS if "table-scroll" in html_of(p)), POSTS[0])
-PAGES = ["/", "/writing/", IMAGE_POST, CODE_POST, TABLE_POST, TALKS[0], "/reading/", "/about/"]
+PAGES = ["/", "/writing/", IMAGE_POST, CODE_POST, TABLE_POST, TALKS[0], "/reading/", "/about/", "/projects/"]
 TOKENS = {"#FFFFFF", "#E5E1DB", "#D9D4CC", "#B5B0AA", "#918D89", "#211E1C", "#5F5952", "#6E1F27", "#4A1219"}
 
 
@@ -89,3 +89,32 @@ def test_markup_has_no_rules_or_arrows(path):
     assert "<hr" not in html
     assert not re.search(r"[←→↗↘]", html)
     assert "<br" not in re.search(r"<h1.*?</h1>", html, re.S).group(0)
+
+
+def test_project_cards_respond_to_hover(page):
+    visit(page, "/projects/")
+    card = page.locator(".project-card").first
+    title = card.locator(".project-card-title")
+    style = "(el, prop) => getComputedStyle(el)[prop]"
+    before = (card.evaluate(style, "backgroundColor"), title.evaluate(style, "color"))
+
+    card.hover()
+
+    assert card.evaluate(style, "backgroundColor") != before[0]
+    assert title.evaluate(style, "color") != before[1]
+    assert card.evaluate(style, "textDecorationLine") == "none"
+
+
+@pytest.mark.parametrize("width", WIDTHS)
+def test_event_cards_split_name_and_date_left_text_right(page, width):
+    page.set_viewport_size({"width": width, "height": 900})
+    visit(page, "/projects/")
+    card = page.locator(".project-card--split").first
+    heading = card.locator(".project-card-heading").bounding_box()
+    text = card.locator(".project-card-description").bounding_box()
+
+    assert text["x"] >= heading["x"] + heading["width"]
+    assert text["y"] == heading["y"]
+    size = "el => parseFloat(getComputedStyle(el).fontSize)"
+    base = page.evaluate("parseFloat(getComputedStyle(document.documentElement).fontSize)")
+    assert card.locator(".project-card-description").evaluate(size) < base

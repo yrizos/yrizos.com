@@ -5,7 +5,7 @@ import pathlib
 from collections.abc import Sequence
 from datetime import date
 
-from . import slides
+from . import projects, slides
 from .common import ROOT_DIR, ScriptError, console
 from .posts import devto, importer, medium
 
@@ -85,6 +85,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="Prefix for output filenames (default: PDF filename without extension)",
     )
     slide_parser.set_defaults(handler=_run_slides)
+
+    project_parser = commands.add_parser(
+        "projects", help="Save the project mini sites' feeds as Hugo data"
+    )
+    project_parser.set_defaults(handler=lambda _args: projects.fetch_projects())
     return parser
 
 

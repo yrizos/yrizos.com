@@ -9,7 +9,7 @@ Renders the aside: projects and elsewhere links.
     <h2 class="label">Projects</h2>
     <ul class="aside-list" role="list">
       {{- range . }}
-      <li><a href="{{ .url }}" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">{{ .name }}</a>
+      <li><a href="{{ .url }}"{{ if hasPrefix .url "https://" }} target="_blank" rel="noopener noreferrer" aria-describedby="new-tab"{{ end }}>{{ .name }}</a>
         {{- with .description }}
         <p class="aside-description">{{ . }}</p>
         {{- end }}

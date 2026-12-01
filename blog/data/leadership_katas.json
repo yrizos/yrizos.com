@@ -1,0 +1,108 @@
+[
+  {
+    "title": "Assumption Inventory",
+    "behavior": "Surface hidden assumptions before they become surprises",
+    "trigger": "A ticket lands for refinement.",
+    "steps": [
+      "List every unstated assumption",
+      "Flag any that would invalidate the approach"
+    ],
+    "principle": "Most mid-sprint surprises were visible before the sprint started.",
+    "url": "https://leadership-katas.yrizos.com/katas/001-assumption-inventory/"
+  },
+  {
+    "title": "Pre-Mortem Minute",
+    "behavior": "Anticipate failure before momentum silences doubt",
+    "trigger": "You are about to commit to a technical approach.",
+    "steps": [
+      "Write: \"This has failed in production. Why?\"",
+      "List 3 specific reasons",
+      "Check if your plan addresses the most plausible one"
+    ],
+    "principle": "Risk is visible before momentum makes it impolite to raise it.",
+    "url": "https://leadership-katas.yrizos.com/katas/002-pre-mortem-minute/"
+  },
+  {
+    "title": "Opinion or Observation",
+    "behavior": "Ground feedback in evidence, not preference",
+    "trigger": "Your review comment uses \"should,\" \"better,\" or \"prefer.\"",
+    "steps": [
+      "Replace it with something observable",
+      "Name a failure mode, principle, or cost",
+      "If you cannot, soften it to a question"
+    ],
+    "principle": "The discipline is knowing why you hold the position you hold.",
+    "url": "https://leadership-katas.yrizos.com/katas/003-opinion-or-observation/"
+  },
+  {
+    "title": "The Blocker Brief",
+    "behavior": "Explain a technical constraint so a non-engineer can act on it",
+    "trigger": "You need to communicate a technical constraint to a non-engineer.",
+    "steps": [
+      "Write it before you send it",
+      "Sentence 1: _What_",
+      "Sentence 2: _Why_",
+      "Sentence 3: _Options_",
+      "Remove any word they would need to look up"
+    ],
+    "principle": "If they cannot act on what you said, you did not communicate.",
+    "url": "https://leadership-katas.yrizos.com/katas/004-blocker-brief/"
+  },
+  {
+    "title": "The Tradeoff Statement",
+    "behavior": "Articulate what a decision costs, not just what it gains",
+    "trigger": "You make or advocate for a technical decision.",
+    "steps": [
+      "Write one sentence naming what you give up",
+      "Not the gain. The cost."
+    ],
+    "principle": "If you cannot name the cost, you do not understand the decision.",
+    "url": "https://leadership-katas.yrizos.com/katas/005-tradeoff-statement/"
+  },
+  {
+    "title": "The Question Before the Answer",
+    "behavior": "Develop others by resisting the urge to solve for them",
+    "trigger": "A teammate brings you a problem you already know how to solve.",
+    "steps": [
+      "Ask one question first",
+      "Answer only if they are genuinely stuck"
+    ],
+    "principle": "The reflex to be useful by being right blocks growth.",
+    "url": "https://leadership-katas.yrizos.com/katas/006-question-before-answer/"
+  },
+  {
+    "title": "The Line Before the Pressure",
+    "behavior": "Turn escalation from a stress response into a deliberate decision",
+    "trigger": "You are uncertain whether to escalate or handle it yourself.",
+    "steps": [
+      "Write the condition that makes escalation correct",
+      "Make it measurable",
+      "Check if it is true"
+    ],
+    "principle": "Escalation should be a decision, not a stress response.",
+    "url": "https://leadership-katas.yrizos.com/katas/007-line-before-pressure/"
+  },
+  {
+    "title": "The Thing You Did Not Say",
+    "behavior": "Say on paper what you would not say out loud",
+    "trigger": "A standup, planning session, or retro just ended.",
+    "steps": [
+      "Write one thing you noticed but did not say",
+      "Write why you did not say it"
+    ],
+    "principle": "Writing it down makes the reason for your silence visible.",
+    "url": "https://leadership-katas.yrizos.com/katas/008-thing-you-did-not-say/"
+  },
+  {
+    "title": "The Debt Sentence",
+    "behavior": "Write down what is wrong before you ship it",
+    "trigger": "You are about to ship code you know is not right.",
+    "steps": [
+      "Write what specifically is wrong",
+      "Write what it will cost to fix later",
+      "If you cannot write both, you cannot ship it responsibly"
+    ],
+    "principle": "What you do not name, you forget.",
+    "url": "https://leadership-katas.yrizos.com/katas/009-debt-sentence/"
+  }
+]

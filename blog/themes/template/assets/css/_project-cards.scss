@@ -1,0 +1,150 @@
+// ============================================
+// PROJECT CARDS
+// Workshop events and the random kata on the projects page.
+// ============================================
+
+// Colors
+$project-cards-bg: $color-stone;
+$project-cards-hover-bg: $color-stone-deep;
+$project-cards-text-color: $color-ink;
+$project-cards-title-hover-color: $color-link;
+$project-cards-refresh-color: $color-ink;
+$project-cards-refresh-hover-color: $color-link;
+$project-cards-refresh-focus-color: $color-ink;
+$project-cards-date-color: $color-muted;
+
+// Spacing
+$project-cards-margin: 0 0 $space-paragraph;
+$project-cards-gap: $space-normal;
+$project-cards-padding: $space-normal $space-roomy;
+$project-cards-title-margin: 0 0 $space-extra-small;
+$project-cards-split-gap: $space-roomy;
+$project-cards-kata-gap: $space-small;
+
+// Sizes
+$project-cards-split-columns: $layout-card-column-left $layout-card-column-right;
+$project-cards-refresh-size: $space-extra-large;
+$project-cards-refresh-icon-size: $font-size-large;
+$project-cards-refresh-focus-width: $border-width-medium;
+
+// Typography
+$project-cards-title-font-size: $font-size-large;
+$project-cards-title-font-weight: $font-weight-strong;
+$project-cards-title-line-height: $line-height-heading;
+$project-cards-date-font-size: $font-size-small;
+$project-cards-split-description-font-size: $font-size-small;
+
+// Nested selectors outrank the .prose link, heading and paragraph rules.
+// The focus outline comes from _base.scss.
+.project-cards {
+  display: grid;
+  gap: $project-cards-gap;
+  margin: $project-cards-margin;
+
+  .project-card {
+    display: block;
+    padding: $project-cards-padding;
+    background: $project-cards-bg;
+    color: $project-cards-text-color;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      background: $project-cards-hover-bg;
+      color: $project-cards-text-color;
+    }
+
+    &:hover .project-card-title,
+    &:focus-visible .project-card-title {
+      color: $project-cards-title-hover-color;
+    }
+  }
+
+  .project-card-title {
+    margin: $project-cards-title-margin;
+    font-size: $project-cards-title-font-size;
+    font-weight: $project-cards-title-font-weight;
+    line-height: $project-cards-title-line-height;
+    text-wrap: balance;
+  }
+
+  .project-card-date,
+  .project-card-venue {
+    display: block;
+    color: $project-cards-date-color;
+    font-size: $project-cards-date-font-size;
+  }
+
+  .project-card-description {
+    margin: 0;
+  }
+
+  // Event cards: name and date on the left, description on the right, at every width.
+  .project-card--split {
+    display: grid;
+    grid-template-columns: $project-cards-split-columns;
+    column-gap: $project-cards-split-gap;
+
+    .project-card-description {
+      font-size: $project-cards-split-description-font-size;
+    }
+  }
+
+  // The whole kata: summary, trigger, steps and principle, one under the other.
+  .random-kata-item {
+    display: grid;
+    gap: $project-cards-kata-gap;
+
+    .project-card-title {
+      margin: 0;
+      padding-right: $project-cards-refresh-size;
+    }
+  }
+
+  .random-kata-steps {
+    margin: 0;
+  }
+
+  .random-kata-item:not(.is-current) {
+    display: none;
+  }
+}
+
+// The refresh button sits over the kata card's top right corner, outside its link.
+// main.js reveals it by adding is-ready, so it never shows without JS.
+.random-kata {
+  position: relative;
+}
+
+.random-kata-refresh {
+  display: none;
+  position: absolute;
+  top: 0;
+  right: 0;
+  align-items: center;
+  justify-content: center;
+  width: $project-cards-refresh-size;
+  height: $project-cards-refresh-size;
+  padding: 0;
+  border: none;
+  background: none;
+  color: $project-cards-refresh-color;
+  cursor: pointer;
+
+  &:hover {
+    color: $project-cards-refresh-hover-color;
+  }
+
+  &:focus-visible {
+    outline: $project-cards-refresh-focus-width solid $project-cards-refresh-focus-color;
+  }
+
+  .random-kata.is-ready & {
+    display: flex;
+  }
+}
+
+.random-kata-refresh-icon {
+  width: $project-cards-refresh-icon-size;
+  height: $project-cards-refresh-icon-size;
+}

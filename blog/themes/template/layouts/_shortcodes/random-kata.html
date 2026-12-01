@@ -1,0 +1,25 @@
+{{- /*
+Renders every leadership micro kata in full as a card linking to its page. Without JS the first one shows.
+main.js shows one at random and wires the refresh button, which it reveals by adding is-ready.
+
+Data comes from blog/data/leadership_katas.json, saved by `make fetch-projects`.
+*/ -}}
+<div class="random-kata">
+  <div class="project-cards">
+    {{- range $i, $kata := site.Data.leadership_katas }}
+    <a class="project-card random-kata-item{{ if eq $i 0 }} is-current{{ end }}" href="{{ $kata.url }}" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">
+      <h3 class="project-card-title">{{ $kata.title }}</h3>
+      <p class="project-card-description">{{ $kata.behavior }}</p>
+      <p class="project-card-description">{{ $kata.trigger }}</p>
+      <ol class="random-kata-steps" role="list">
+        {{- range $kata.steps }}
+        <li>{{ . | markdownify }}</li>
+        {{- end }}
+      </ol>
+      <p class="project-card-description"><strong>{{ $kata.principle }}</strong></p>
+    </a>
+    {{- end }}
+  </div>
+  <button type="button" class="random-kata-refresh" aria-label="Show another kata"><svg class="random-kata-refresh-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false"><path d="M20 12A8 8 0 1 1 17.66 6.34 M20 3V8H15"/></svg></button>
+  <p class="visually-hidden" aria-live="polite" data-kata-status></p>
+</div>
