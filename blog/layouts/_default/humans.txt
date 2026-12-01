@@ -7,4 +7,3 @@ Medium: https://medium.com/@yrizos
 /* SITE */
 Site: {{ .Site.Title }}
 URL: {{ .Site.BaseURL }}
-Generator: Hugo
