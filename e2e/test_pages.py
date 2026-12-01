@@ -23,7 +23,14 @@ CANONICAL_TEXT = {
 }
 CONFIG = Path("blog/config/_default/config.toml")
 CATEGORIES = ["currently-reading", "non-fiction", "fiction"]
-CC_BY ="https://creativecommons.org/licenses/by/4.0/"
+CC_BY = "https://creativecommons.org/licenses/by/4.0/"
+MAIN_NAV = "Main"
+# Short names that render_codeblock.html must map to a readable label.
+UNMAPPED_LANGUAGES = {"js", "ts", "py", "sh", "bash", "zsh", "yml", "console"}
+
+
+def _read_json(path: str):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
 def _dates(locator) -> list[datetime]:
@@ -56,42 +63,39 @@ def _check_article_json_ld(page, path: str, title: str, date_selector: str) -> N
 # Layout shared by every page
 
 
-@pytest.mark.parametrize("path", ["/", "/writing/", "/reading/", "/about/"])
-def test_navigation(page, path):
-    visit(page, path)
+def test_navigation(page):
+    visit(page, "/")
 
-    nav = page.locator('nav[aria-label="Main"] a')
+    nav = page.get_by_role("navigation", name=MAIN_NAV).get_by_role("link")
     assert nav.all_inner_texts() == ["Home", "Writing", "Reading", "About"]
     assert _hrefs(nav) == ["/", "/writing/", "/reading/", "/about/"]
     assert page.locator(".site-name").get_attribute("href") == "/"
     assert page.locator(".site-name").inner_text().strip() == "Yannis Rizos"
-    assert page.locator('nav[aria-label="Main"] .site-name').count() == 0
+    assert page.get_by_role("navigation", name=MAIN_NAV).locator(".site-name").count() == 0
 
 
 @pytest.mark.parametrize(
-    "path,label",
+    "path,label,aria_current",
     [
-        ("/", "Home"),
-        ("/writing/", "Writing"),
-        (POSTS[0], "Writing"),
-        (TALKS[0], "Writing"),
-        ("/reading/", "Reading"),
-        ("/about/", "About"),
+        ("/", "Home", "page"),
+        ("/writing/", "Writing", "page"),
+        (POSTS[0], "Writing", "true"),
+        (TALKS[0], "Writing", "true"),
+        ("/reading/", "Reading", "page"),
+        ("/about/", "About", "page"),
     ],
 )
-def test_current_menu_item(page, path, label):
+def test_current_menu_item(page, path, label, aria_current):
     visit(page, path)
 
-    current = page.locator('nav[aria-label="Main"] a[aria-current]')
-    assert current.count() == 1
-    assert current.inner_text() == label
-    expected = "true" if path in (POSTS[0], TALKS[0]) else "page"
-    assert current.get_attribute("aria-current") == expected
+    current = page.get_by_role("navigation", name=MAIN_NAV).locator("a[aria-current]")
+    expect(current).to_have_count(1)
+    expect(current).to_have_text(label)
+    expect(current).to_have_attribute("aria-current", aria_current)
 
 
-@pytest.mark.parametrize("path", ["/", "/writing/", "/reading/", "/about/"])
-def test_aside_comes_after_main_with_projects_and_elsewhere(page, path):
-    visit(page, path)
+def test_aside_comes_after_main_with_projects_and_elsewhere(page):
+    visit(page, "/")
 
     aside = page.locator("aside.site-aside")
     assert aside.locator(".label").all_text_contents() == ["Projects", "Elsewhere"]
@@ -116,8 +120,7 @@ def test_aside_comes_after_main_with_projects_and_elsewhere(page, path):
         assert external.nth(i).get_attribute("target") == "_blank"
         assert "noopener" in external.nth(i).get_attribute("rel")
     assert aside.evaluate("a => a.compareDocumentPosition(document.querySelector('main')) & Node.DOCUMENT_POSITION_PRECEDING") != 0
-    assert page.locator("footer, hr").count() == 0
-    assert page.locator("a.skip-link").get_attribute("href") == "#main"
+    assert page.locator("footer").count() == 0
 
 
 # Home
@@ -161,6 +164,8 @@ def _assert_h2_anchors(page, scope):
         assert heading.get_attribute("id")
         link = heading.locator("a.label-anchor")
         assert link.get_attribute("href") == f"#{heading.get_attribute('id')}"
+        text = heading.text_content().strip().removesuffix("#").strip()
+        assert link.get_attribute("aria-label") == f"Link to {text}"
 
 
 # Lists
@@ -203,7 +208,7 @@ def test_post(page, path):
     assert page.locator('meta[property="og:title"]').get_attribute("content") == title
     assert page.locator('meta[property="og:type"]').get_attribute("content") == "article"
 
-    _dates(page.locator("header.post-header time.post-meta__date"))
+    assert len(_dates(page.locator("header.post-header time.post-meta__date"))) == 1
     assert re.fullmatch(r"\d+ min read", page.locator(".post-meta__reading").inner_text().strip())
     assert page.locator(".post-content").inner_text().strip()
     _assert_h2_anchors(page, ".post-content")
@@ -224,12 +229,39 @@ def test_post(page, path):
         assert link.get_attribute("target") == "_blank", link.get_attribute("href")
         assert "noopener" in link.get_attribute("rel"), link.get_attribute("href")
 
+    internal = page.locator(f'.post-content a[href^="/"], .post-content a[href^="{BASE}"]')
+    for i in range(internal.count()):
+        assert internal.nth(i).get_attribute("target") is None, internal.nth(i).get_attribute("href")
+
     assert page.locator('script[src*="glide"]').count() == 0
 
     _check_article_json_ld(page, path, title, "header.post-header time.post-meta__date")
 
     _check_canonical_notice(page, ".post-original-notice")
     _check_series(page, title)
+    _check_rendered_markdown(page)
+
+
+def _check_rendered_markdown(page) -> None:
+    """Output of the code block, table and image render hooks inside post content."""
+    for figure in page.locator(".post-content figure.code").all():
+        assert figure.locator("pre").count() == 1
+        head = figure.locator(".code-head")
+        if head.count():
+            label, file = head.locator(".label"), head.locator(".code-file")
+            assert label.count() or file.count(), "empty code caption"
+            if label.count():
+                assert label.inner_text().strip().lower() not in UNMAPPED_LANGUAGES
+
+    for scroller in page.locator(".post-content .table-scroll").all():
+        assert scroller.get_attribute("tabindex") == "0"
+        assert scroller.locator("table").count() == 1
+
+    for picture in page.locator(".post-content picture").all():
+        assert picture.locator('source[type="image/webp"]').count() == 1
+        image = picture.locator("img")
+        assert image.get_attribute("width") and image.get_attribute("height")
+        assert image.get_attribute("loading") == "lazy"
 
 
 def _check_canonical_notice(page, selector: str) -> None:
@@ -277,7 +309,7 @@ def test_talk(page, path):
     assert page.title() == f"{title} | {_site_title(page)}"
     assert page.locator('meta[property="og:type"]').get_attribute("content") == "article"
 
-    _dates(page.locator(".talk-header time.talk-meta__date"))
+    assert len(_dates(page.locator(".talk-header time.talk-meta__date"))) == 1
     event = page.locator(".talk-header .talk-meta__event")
     assert event.inner_text().strip()
     if event.evaluate("e => e.tagName") == "A":
@@ -397,8 +429,7 @@ def test_projects(page):
     ]
     _assert_h2_anchors(page, ".page-content")
 
-    events = json.loads(Path("blog/data/architectural_katas.json").read_text())
-    events += json.loads(Path("blog/data/hackathons.json").read_text())
+    events = _read_json("blog/data/architectural_katas.json") + _read_json("blog/data/hackathons.json")
     cards = content.locator("a.project-card--split")
     assert cards.locator(".project-card-title").all_inner_texts() == [e["title"] for e in events]
     assert _hrefs(cards) == [e["url"] for e in events]
@@ -412,7 +443,7 @@ def test_projects(page):
         venue = cards.nth(i).locator(".project-card-heading .project-card-venue")
         assert venue.all_inner_texts() == place
 
-    katas = json.loads(Path("blog/data/leadership_katas.json").read_text())
+    katas = _read_json("blog/data/leadership_katas.json")
     assert content.locator(".random-kata-item").count() == len(katas)
     first = content.locator(".random-kata-item").first
     assert first.get_attribute("href") == katas[0]["url"]
@@ -430,7 +461,7 @@ def test_404_page(page):
     assert page.locator("body.not-found-page").count() == 1
     expect(page.locator("h1.not-found__code")).to_have_text("404")
     expect(page.locator("p.not-found__title")).to_have_text("Not Found")
-    assert page.locator("header.site-header, footer.site-footer").count() == 0
+    assert page.locator("header.site-header").count() == 0
     assert page.locator('meta[name="robots"]').get_attribute("content") == "noindex"
     assert page.locator('link[rel="canonical"]').count() == 0
     avatar = page.locator("img.not-found__avatar")

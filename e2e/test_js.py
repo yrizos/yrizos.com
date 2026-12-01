@@ -12,7 +12,6 @@ LOADED = re.compile(r"\bloaded\b")
 SETTLE_MS = 100
 VIEWER_TALKS = [path for path in TALKS if "slide-viewer-controls" in html_of(path)]
 
-PROGRESS_DISPLAY = "getComputedStyle(document.getElementById('reading-progress')).display"
 PROGRESS_WIDTH = "parseFloat(document.getElementById('reading-progress').style.width)"
 
 
@@ -23,14 +22,14 @@ PROGRESS_WIDTH = "parseFloat(document.getElementById('reading-progress').style.w
 def test_reading_progress_is_hidden_on_lists(page, path):
     visit(page, path)
 
-    assert page.evaluate(PROGRESS_DISPLAY) == "none"
+    expect(page.locator("#reading-progress")).to_have_css("display", "none")
 
 
 @pytest.mark.parametrize("path", [POSTS[0], *TALKS[:1], "/about/", "/reading/"])
 def test_reading_progress_is_shown_on_content_pages(page, path):
     visit(page, path)
 
-    assert page.evaluate(PROGRESS_DISPLAY) != "none"
+    expect(page.locator("#reading-progress")).not_to_have_css("display", "none")
 
 
 def test_reading_progress_follows_scroll(page):
@@ -153,29 +152,24 @@ def test_slide_viewer_ignores_arrow_keys_outside_it(page, path):
 # Random kata
 
 
-def test_random_kata_shows_exactly_one(page):
-    visit(page, "/projects/")
-
-    items = page.locator(".random-kata-item")
-    assert items.count() > 1
-    assert page.locator(".random-kata-item:visible").count() == 1
-    assert page.locator(".random-kata-item.is-current").count() == 1
+def _current_kata(page) -> str:
+    return page.locator(".random-kata-item.is-current .project-card-title").inner_text()
 
 
 def test_random_kata_varies_across_loads(page):
     seen = set()
     for _ in range(20):
         visit(page, "/projects/")
-        seen.add(page.locator(".random-kata-item.is-current .project-card-title").inner_text())
+        seen.add(_current_kata(page))
     assert len(seen) > 1
 
 
 def test_random_kata_refresh_sits_in_the_cards_top_right_corner(page):
     visit(page, "/projects/")
 
-    button = page.locator(".random-kata-refresh")
+    button = page.get_by_role("button", name="Show another kata")
     expect(button).to_be_visible()
-    assert button.get_attribute("aria-label") == "Show another kata"
+    expect(page.locator(".random-kata")).to_have_class(re.compile(r"\bis-ready\b"))
     card = page.locator(".random-kata-item.is-current").bounding_box()
     box = button.bounding_box()
     assert abs(box["y"] - card["y"]) <= 1
@@ -185,17 +179,20 @@ def test_random_kata_refresh_sits_in_the_cards_top_right_corner(page):
 def test_random_kata_refresh_shows_every_kata_before_repeating(page):
     visit(page, "/projects/")
     items = page.locator(".random-kata-item")
-    current = lambda: page.locator(".random-kata-item.is-current .project-card-title").inner_text()  # noqa: E731
+    button = page.get_by_role("button", name="Show another kata")
 
     count = items.count()
+    assert count > 1
+    expect(page.locator(".random-kata-item.is-current")).to_have_count(1)
+    expect(page.locator(".random-kata-item:visible")).to_have_count(1)
     for _ in range(3):
-        seen = [current()]
+        seen = [_current_kata(page)]
         for _ in range(count - 1):
-            page.locator(".random-kata-refresh").click()
-            assert page.locator(".random-kata-item:visible").count() == 1
-            seen.append(current())
+            button.click()
+            expect(page.locator(".random-kata-item:visible")).to_have_count(1)
+            seen.append(_current_kata(page))
         assert sorted(seen) == sorted(items.locator(".project-card-title").all_inner_texts())
-        previous = current()
-        page.locator(".random-kata-refresh").click()
-        assert current() != previous
-    expect(page.locator("[data-kata-status]")).to_have_text(f"Showing {current()}")
+        previous = _current_kata(page)
+        button.click()
+        assert _current_kata(page) != previous
+    expect(page.locator("[data-kata-status]")).to_have_text(f"Showing {_current_kata(page)}")

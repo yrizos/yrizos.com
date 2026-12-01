@@ -3,6 +3,7 @@
 import re
 
 import pytest
+from playwright.sync_api import expect
 
 from sitefiles import PATHS, POSTS, SITE, TALKS, html_of, visit
 
@@ -18,19 +19,21 @@ def _css() -> str:
     return next((SITE / "css").glob("main*.css")).read_text(encoding="utf-8")
 
 
+def _box(page, selector: str) -> dict:
+    return page.locator(selector).bounding_box()
+
+
 @pytest.mark.parametrize("width", WIDTHS)
 @pytest.mark.parametrize("path", PAGES)
 def test_no_horizontal_scroll_and_shell_order(page, path, width):
     page.set_viewport_size({"width": width, "height": 900})
     visit(page, path)
-    page.wait_for_load_state("load")
 
     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
-    for link in page.locator('nav[aria-label="Main"] a').all():
+    for link in page.get_by_role("navigation", name="Main").get_by_role("link").all():
         assert link.is_visible()
 
-    box = lambda sel: page.locator(sel).bounding_box()  # noqa: E731
-    header, main, aside = box("header.site-header"), box("main"), box("aside.site-aside")
+    header, main, aside = (_box(page, sel) for sel in ("header.site-header", "main", "aside.site-aside"))
     if width < 896:
         assert header["y"] < main["y"] < aside["y"]
         assert aside["y"] >= main["y"] + main["height"] - 1
@@ -53,21 +56,20 @@ def test_fonts_load_including_greek(page):
     assert code_family.startswith('"Source Code Pro"')
 
 
-def test_skip_link_is_first_focus_stop(page):
+def test_skip_link_is_first_focus_stop_and_moves_focus_to_main(page):
     visit(page, "/")
+    skip_link = page.locator("a.skip-link")
+    assert skip_link.get_attribute("href") == "#main"
+
     page.keyboard.press("Tab")
 
-    assert page.evaluate("document.activeElement.className") == "skip-link"
-    box = page.locator("a.skip-link").bounding_box()
+    expect(skip_link).to_be_focused()
+    box = skip_link.bounding_box()
     assert box["x"] >= 0 and box["y"] >= 0
 
-
-def test_skip_link_moves_focus_to_main(page):
-    visit(page, "/")
-    page.keyboard.press("Tab")
     page.keyboard.press("Enter")
 
-    assert page.evaluate("document.activeElement.id") == "main"
+    expect(page.locator("#main")).to_be_focused()
 
 
 def test_stylesheet_follows_the_spec():
@@ -111,25 +113,29 @@ def test_event_cards_split_title_and_meta_left_text_right(page, width):
     visit(page, "/projects/")
     card = page.locator(".project-card--split").first
     heading = card.locator(".project-card-heading").bounding_box()
-    title = card.locator(".project-card-title")
+    title = card.locator(".project-card-title").bounding_box()
     text = card.locator(".project-card-description").bounding_box()
+    date = card.locator(".project-card-date").bounding_box()
+    venue = card.locator(".project-card-venue").first.bounding_box()
 
     assert text["x"] >= heading["x"] + heading["width"]
     assert text["y"] == heading["y"]
+    assert date["y"] - (title["y"] + title["height"]) > venue["y"] - (date["y"] + date["height"])
 
+
+def test_event_cards_match_kata_typography(page):
+    visit(page, "/projects/")
+    card = page.locator(".project-card--split").first
+    kata = page.locator(".random-kata-item").first
     size = "el => parseFloat(getComputedStyle(el).fontSize)"
     base = page.evaluate("parseFloat(getComputedStyle(document.documentElement).fontSize)")
-    kata = page.locator(".random-kata-item").first
+
+    title = card.locator(".project-card-title")
     assert title.evaluate(size) == kata.locator(".project-card-title").evaluate(size)
     assert card.locator(".project-card-description").evaluate(size) == kata.locator(".project-card-description").first.evaluate(size)
     assert int(title.evaluate("el => getComputedStyle(el).fontWeight")) >= 600
     for selector in (".project-card-date", ".project-card-venue"):
         assert card.locator(selector).first.evaluate(size) < base
-
-    title_box = title.bounding_box()
-    date = card.locator(".project-card-date").bounding_box()
-    venue = card.locator(".project-card-venue").first.bounding_box()
-    assert date["y"] - (title_box["y"] + title_box["height"]) > venue["y"] - (date["y"] + date["height"])
 
 
 NO_IMAGE_POST = next((p for p in POSTS if "post-cover-img" not in html_of(p) and "post-series" not in html_of(p)), None)
@@ -143,9 +149,8 @@ def test_gap_after_the_date_looks_the_same_everywhere(page, path, width):
     """Text starts below empty line-height space, so images and boxes get 0.5rem more box gap to look equally far."""
     page.set_viewport_size({"width": width, "height": 900})
     visit(page, path)
-    page.wait_for_load_state("load")
 
-    gap = page.evaluate(
+    gap =page.evaluate(
         """() => {
             const meta = document.querySelector('.home-latest .meta, .post-header .meta');
             const next = meta.nextElementSibling || meta.parentElement.nextElementSibling;
