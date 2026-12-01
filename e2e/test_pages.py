@@ -535,3 +535,13 @@ def test_llms_txt():
 def test_sitemap_excludes_the_404_page():
     assert "/404.html" not in PATHS
     assert (SITE / "404.html").is_file()
+
+
+@pytest.mark.parametrize("path", [p for p in POSTS if re.search(r"<pre class=\"?mermaid", html_of(p))])
+def test_post_renders_mermaid_diagrams(page, path):
+    visit(page, path)
+
+    diagrams = page.locator("pre.mermaid")
+    for i in range(diagrams.count()):
+        expect(diagrams.nth(i).locator("svg")).to_have_count(1)
+        expect(diagrams.nth(i)).not_to_contain_text("Syntax error")

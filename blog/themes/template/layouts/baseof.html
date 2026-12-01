@@ -22,5 +22,8 @@
     </aside>
   </div>
   {{- end }}
+  {{- if .Store.Get "hasMermaid" }}
+  {{ partial "head/vendor.html" "vendor/mermaid/mermaid.min.js" }}
+  {{- end }}
 </body>
 </html>
