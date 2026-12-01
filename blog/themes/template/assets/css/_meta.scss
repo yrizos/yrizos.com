@@ -5,10 +5,25 @@
 // Colors
 $meta-text-color: $color-muted;
 
+// Spacing
+// The gap after the date is the same on the front page and in every article header.
+// When more of the header follows, its flex gap already adds $space-normal of it.
+$meta-gap-after: $space-roomy;
+$meta-gap-after-stacked: $space-roomy - $space-normal;
+
 // Typography
 $meta-font-size: $font-size-small;
 
 .meta {
   color: $meta-text-color;
   font-size: $meta-font-size;
+}
+
+.home-latest .meta,
+.post .post-header .meta {
+  margin-bottom: $meta-gap-after-stacked;
+
+  &:last-child {
+    margin-bottom: $meta-gap-after;
+  }
 }

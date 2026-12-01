@@ -8,10 +8,11 @@ $post-footer-eyebrow-color: $color-stone-dark;
 
 // Spacing
 // On mobile the cover cancels the side padding of the main column so it reaches both screen edges.
+// The gap above the cover comes from the date, see _meta.scss.
 $post-cover-bleed-left: calc(-1 * #{$space-safe-left});
 $post-cover-bleed-right: calc(-1 * #{$space-safe-right});
-$post-cover-margin-mobile: $space-comfortable $post-cover-bleed-right $space-comfortable $post-cover-bleed-left;
-$post-cover-margin-tablet: $space-extra-large $space-none;
+$post-cover-margin-mobile: $space-none $post-cover-bleed-right $space-comfortable $post-cover-bleed-left;
+$post-cover-margin-tablet: $space-none $space-none $space-extra-large;
 $post-footer-margin-top: $space-giant;
 $post-footer-gap: $space-extra-small;
 // The footer flex gap already adds $post-footer-gap, so only the rest is added below the line.

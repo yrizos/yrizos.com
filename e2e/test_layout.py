@@ -118,3 +118,27 @@ def test_event_cards_split_name_and_date_left_text_right(page, width):
     size = "el => parseFloat(getComputedStyle(el).fontSize)"
     base = page.evaluate("parseFloat(getComputedStyle(document.documentElement).fontSize)")
     assert card.locator(".project-card-description").evaluate(size) < base
+
+
+NO_IMAGE_POST = next((p for p in POSTS if "post-cover-img" not in html_of(p) and "post-series" not in html_of(p)), None)
+SERIES_POST = next((p for p in POSTS if "post-series" in html_of(p)), None)
+DATE_GAP_PATHS = ["/", IMAGE_POST, *[p for p in (NO_IMAGE_POST, SERIES_POST) if p]]
+
+
+@pytest.mark.parametrize("width", WIDTHS)
+@pytest.mark.parametrize("path", DATE_GAP_PATHS)
+def test_gap_after_the_date_is_the_same_everywhere(page, path, width):
+    page.set_viewport_size({"width": width, "height": 900})
+    visit(page, path)
+    page.wait_for_load_state("load")
+
+    gap = page.evaluate(
+        """() => {
+            const meta = document.querySelector('.home-latest .meta, .post-header .meta');
+            const next = meta.nextElementSibling || meta.parentElement.nextElementSibling;
+            const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+            return [next.getBoundingClientRect().top - meta.getBoundingClientRect().bottom, rem * 1.5];
+        }"""
+    )
+
+    assert abs(gap[0] - gap[1]) <= 1

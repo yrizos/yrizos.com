@@ -8,8 +8,7 @@ $series-border-color: $color-stone;
 // Spacing
 $series-item-padding: $space-small $space-normal;
 $series-item-gap: $space-small;
-$series-margin-bottom: $space-normal;
-$series-cover-margin-top: $space-none;
+$series-margin-bottom: $space-roomy;
 
 // Sizes
 $series-border-width: $border-width-thin;
@@ -20,11 +19,6 @@ $series-current-font-weight: $font-weight-strong;
 .post-series {
   margin-bottom: $series-margin-bottom;
   border: $series-border-width solid $series-border-color;
-}
-
-// The box margin alone sets the gap after the box, so it matches the gap before it.
-.post-header:has(.post-series) + .post-cover {
-  margin-top: $series-cover-margin-top;
 }
 
 .post-series-list {
