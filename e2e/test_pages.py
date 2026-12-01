@@ -402,12 +402,9 @@ def test_projects(page):
     assert cards.locator("time").evaluate_all("els => els.map(e => e.getAttribute('datetime'))") == [e["date"] for e in events]
     for i, event in enumerate(events):
         assert cards.nth(i).locator(".project-card-description").inner_text().strip()
-        place = ", ".join(part for part in (event["venue"], event["city"]) if part)
+        place = [part for part in (event["venue"], event["city"]) if part]
         venue = cards.nth(i).locator(".project-card-heading .project-card-venue")
-        if place:
-            assert venue.inner_text() == place
-        else:
-            assert venue.count() == 0
+        assert venue.all_inner_texts() == place
 
     katas = json.loads(Path("blog/data/leadership_katas.json").read_text())
     assert content.locator(".random-kata-item").count() == len(katas)

@@ -127,7 +127,8 @@ DATE_GAP_PATHS = ["/", IMAGE_POST, *[p for p in (NO_IMAGE_POST, SERIES_POST) if 
 
 @pytest.mark.parametrize("width", WIDTHS)
 @pytest.mark.parametrize("path", DATE_GAP_PATHS)
-def test_gap_after_the_date_is_the_same_everywhere(page, path, width):
+def test_gap_after_the_date_looks_the_same_everywhere(page, path, width):
+    """Text starts below empty line-height space, so images and boxes get 0.5rem more box gap to look equally far."""
     page.set_viewport_size({"width": width, "height": 900})
     visit(page, path)
     page.wait_for_load_state("load")
@@ -137,7 +138,8 @@ def test_gap_after_the_date_is_the_same_everywhere(page, path, width):
             const meta = document.querySelector('.home-latest .meta, .post-header .meta');
             const next = meta.nextElementSibling || meta.parentElement.nextElementSibling;
             const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-            return [next.getBoundingClientRect().top - meta.getBoundingClientRect().bottom, rem * 1.5];
+            const edge = next.matches(".post-cover, .post-series");
+            return [next.getBoundingClientRect().top - meta.getBoundingClientRect().bottom, rem * (edge ? 2 : 1.5)];
         }"""
     )
 

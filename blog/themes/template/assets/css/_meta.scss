@@ -6,10 +6,14 @@
 $meta-text-color: $color-muted;
 
 // Spacing
-// The gap after the date is the same on the front page and in every article header.
-// When more of the header follows, its flex gap already adds $space-normal of it.
+// The gap after the date looks the same on the front page and in every article header.
+// Text has empty space above its first line from line height, so it needs less box gap than
+// an image or a box, which start at their edge. $space-large is $space-roomy plus that space.
+// When more of the header follows, its flex gap already adds $space-normal of the gap.
 $meta-gap-after: $space-roomy;
 $meta-gap-after-stacked: $space-roomy - $space-normal;
+$meta-gap-after-edge: $space-large;
+$meta-gap-after-edge-stacked: $space-large - $space-normal;
 
 // Typography
 $meta-font-size: $font-size-small;
@@ -26,4 +30,13 @@ $meta-font-size: $font-size-small;
   &:last-child {
     margin-bottom: $meta-gap-after;
   }
+}
+
+// A series box or a cover image follows the date.
+.post-header:has(.post-series) .meta {
+  margin-bottom: $meta-gap-after-edge-stacked;
+}
+
+.post-header:has(+ .post-cover) .meta:last-child {
+  margin-bottom: $meta-gap-after-edge;
 }

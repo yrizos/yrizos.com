@@ -6,9 +6,9 @@ Both of these projects are about practice. The first is for designing systems, a
 
 ## Architectural Katas Workshop
 
-Designing a system from scratch is something most engineers get to do only a handful of times in a career. An architectural kata, a format Ted Neward came up with, gives you as many rounds as you like. Your team gets a brief for a system that doesn't exist, sketches an architecture for it, and defends the trade-offs without writing a line of code.
+Most engineers design a system from scratch only a handful of times in a career. An [architectural kata](https://architectural-katas.yrizos.com/), a format Ted Neward came up with, gives you as many rounds as you like. Your team sketches an architecture for a brief and defends the trade-offs without writing code.
 
-Aggelos Bellos and I started running katas inside our own teams at Epignosis. Once they had settled in there, we wondered whether the format would survive a table of strangers, so we began bringing it to tech events.
+Aggelos Bellos and I started running katas inside our teams at [Epignosis](https://www.epignosishq.com/). Once they settled in, we brought the format to tech events to see if it would survive a table of strangers.
 
 We've run it at these events:
 

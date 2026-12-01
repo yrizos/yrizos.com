@@ -18,6 +18,7 @@ $project-cards-margin: 0 0 $space-paragraph;
 $project-cards-gap: $space-normal;
 $project-cards-padding: $space-normal $space-roomy;
 $project-cards-title-margin: 0 0 $space-extra-small;
+$project-cards-date-margin-bottom: $space-normal;
 $project-cards-split-gap: $space-roomy;
 $project-cards-kata-gap: $space-small;
 
@@ -73,6 +74,10 @@ $project-cards-split-description-font-size: $font-size-small;
     display: block;
     color: $project-cards-date-color;
     font-size: $project-cards-date-font-size;
+  }
+
+  .project-card-date:has(+ .project-card-venue) {
+    margin-bottom: $project-cards-date-margin-bottom;
   }
 
   .project-card-description {

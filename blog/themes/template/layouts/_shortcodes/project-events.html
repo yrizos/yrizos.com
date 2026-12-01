@@ -10,11 +10,11 @@ Data comes from blog/data/architectural_katas.json, saved by `make fetch-project
     <div class="project-card-heading">
       <h3 class="project-card-title">{{ .title }}</h3>
       <time class="project-card-date" datetime="{{ $date | time.Format "2006-01-02" }}">{{ $date | time.Format ":date_long" }}</time>
-      {{- $place := slice }}
-      {{- with .venue }}{{ $place = $place | append . }}{{ end }}
-      {{- with .city }}{{ $place = $place | append . }}{{ end }}
-      {{- with $place }}
-      <span class="project-card-venue">{{ delimit . ", " }}</span>
+      {{- with .venue }}
+      <span class="project-card-venue">{{ . }}</span>
+      {{- end }}
+      {{- with .city }}
+      <span class="project-card-venue">{{ . }}</span>
       {{- end }}
     </div>
     <p class="project-card-description">{{ .description }}</p>
