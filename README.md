@@ -79,10 +79,33 @@ make build ENV=production
 
 Static site output goes to `blog/public/`.
 
-### Other Commands
+### Commands
 
-- `make clean` - Remove build artifacts
-- `make help` - Show all available commands
+| Command | What it does |
+| --- | --- |
+| `make help` | Lists the available commands |
+| `make serve` | Starts the development server with drafts |
+| `make build` | Builds the site for development |
+| `make clean` | Removes build artifacts |
+| `make hugo ARGS="--help"` | Runs any Hugo command |
+| `make hugo-shell` | Opens a shell in the Hugo container |
+| `make fetch` | Runs every fetch command without asking, and `SINCE=YYYY-MM-DD` limits the posts |
+| `make fetch-medium` | Fetches posts from Medium |
+| `make fetch-devto` | Fetches posts from Dev.to |
+| `make fetch-projects` | Saves the project mini sites' events and katas feeds to `blog/data` |
+| `make book-add TITLE=... AUTHOR=... ISBN=... ORDER=1000 CATEGORY=...` | Adds a book, where `CATEGORY` is `currently-reading`, `non-fiction` or `fiction` |
+| `make book-fill FILE=blog/content/reading/x.md` | Fills a book's missing ISBN and cover |
+| `make books-fill` | Fills the missing ISBN and cover of every book |
+| `make pdf-to-images PDF=path/to.pdf` | Converts PDF slides to images |
+| `make test-scripts` | Runs the Python tests |
+| `make test-e2e` | Runs the end-to-end tests against a production build |
+| `make fix` | Runs all pre-commit hooks and applies every autofix |
+| `make lint` | Runs the check-only hooks and reports problems without fixing |
+| `make hooks-install` | Installs the pre-commit hooks |
+| `make hooks-uninstall` | Uninstalls the pre-commit hooks |
+| `make build-hugo-image` | Pulls the Hugo Docker image |
+| `make build-scripts-image` | Builds the scripts Docker image |
+| `make build-e2e-image` | Builds the end-to-end Docker image |
 
 ### Pre-commit Hooks
 
