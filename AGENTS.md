@@ -37,7 +37,8 @@ Run a target only when the user asked for it or Verification requires it.
 
 - Never edit generated output: `blog/public/`, `blog/resources/`, `.ruff_cache/`.
 - Never automate, bypass or auto-answer the confirmation prompt in `make fetch-medium` or `make fetch-devto`. It is the only guard against duplicate or unwanted content. The user runs both. `make fetch` skips the prompt, so never use it.
-- Never run `git reset --hard`. Discard a file's changes with `git restore <file>` and unstage with `git restore --staged <file>`. When the user explicitly asks for a hard reset, warn about permanent data loss and offer those two instead.
+- Never run `git reset --hard`. When the user explicitly asks for a hard reset, warn about permanent data loss.
+- These Git commands destroy work, so run one only after the user names the exact target: `git restore <path>`, `git checkout -- <path>`, `git clean`, force pushing, deleting a branch the agent does not own, and resetting or rewriting pushed commits. Unstaging with `git restore --staged <path>` keeps the changes and needs no confirmation.
 - Never bypass commit signing (`--no-gpg-sign` or equivalent).
 - Never add AI attribution to a commit message or PR description ("Generated with Claude Code", "Co-Authored-By: Claude" or similar).
 
